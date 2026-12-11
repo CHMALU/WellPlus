@@ -1,0 +1,31 @@
+# well-plus.pl — CLAUDE.md
+
+Strona marki opon ciężarowych WellPlus (importer: Hurtownia Ogumienia i Szyb Chmal, Żary). Next.js 16.5,
+statyczny eksport do `out/`, wgrywany na Apache (serwer `chmal`, `~/domains/well-plus.pl/public_html`).
+Spec: `docs/SPEC.md`, plan: `docs/PLAN.md`, mapa plików: `filemap.md`, kierunek wyglądu: `docs/design/kierunek.md`.
+Stara strona: gałąź `legacy` (tag `legacy-2023`).
+
+## Zasady
+- Nic nie zmyślamy o produktach ani firmie. Dane opon tylko z `src/dane/modele.ts` (źródło w nagłówku pliku).
+- Polszczyzna: „cudzysłowy”, półpauza w zakresach, twarda spacja po jednoliterowych spójnikach i między liczbą
+  a jednostką (`nbsp` w danych, `&nbsp;` w JSX).
+- Ciężkie polecenia (build, zrzuty, Lighthouse, `next dev`) przez
+  `systemd-run --user --scope --slice=ciezkie.slice <polecenie>`.
+- **Nie uruchamiaj `npm run wdrozenie` na serwerze** (bez `--dry-run`) bez zgody Dawida; pilnuje tego hook
+  w `.claude/settings.json`.
+- Commity bez atrybucji AI.
+
+## Wygląd
+Known model defaults (reviewed 2026-12-10) — do not use unless this project's design docs ask for them:
+cream/off-white backgrounds near #F4F1EA, serif display with one italic accent word, terracotta near #D97757;
+near-black with one acid accent; hairline "broadsheet" layouts with zero radius;
+identical rounded cards with one radius and one soft shadow, cards inside cards;
+tracked ALL-CAPS eyebrow labels, monospace for labels and ordinary numbers, "A · B · C" meta, "→" on links,
+01/02/03 on non-sequences; Inter/Space Grotesk/Geist/Instrument Serif by reflex; purple/indigo gradients,
+glows, pulsing dots, emoji icons; invented names, metrics and testimonials.
+Swapping one default for another (cream -> sage, cards -> zero-radius hairlines) is not a fix.
+Every visual decision must trace to this project's design direction; ask when it does not.
+A report that something is fixed is not evidence: verify with a screenshot, a scan or a test.
+
+Wyjątki projektu: kolory klas etykiety UE (A–E) tylko przy wartościach etykiety; czerwień marki (#e60013 z logo)
+dla akcji i oznaczeń modelu, nie dla błędów.

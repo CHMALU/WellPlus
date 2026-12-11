@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Tokeny: docs/design/kierunek.md. Domyślna paleta Tailwinda wyłączona, żeby w kodzie istniały tylko te kolory. */
+@theme {
+  --color-*: initial;
+  --color-papier: #fafaf9;
+  --color-bialy: #ffffff;
+  --color-tekst: #1c1917;
+  --color-cichy: #57534e;
+  --color-linia: #e7e5e4;
+  --color-linia-mocna: #a8a29e;
+  --color-tlo-2: #f2f1ef;
+  --color-marka: #e60013;
+  --color-marka-ciemna: #b8000f;
+  --color-noc: #1c1917;
+  --color-noc-tekst: #d6d3d1;
+  --color-eu-a: #00a651;
+  --color-eu-b: #8cc63f;
+  --color-eu-c: #ffe100;
+  --color-eu-d: #fdb913;
+  --color-eu-e: #ed1c24;
+
+  --font-*: initial;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-maly: 0.875rem;
+  --text-maly--line-height: 1.4;
+  --text-tabela: 0.9375rem;
+  --text-tabela--line-height: 1.35;
+  --text-tresc: 1rem;
+  --text-tresc--line-height: 1.55;
+  --text-wiekszy: 1.1875rem;
+  --text-wiekszy--line-height: 1.45;
+  --text-naglowek: 1.75rem;
+  --text-naglowek--line-height: 1.1;
+  --text-tytul: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-tytul--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-chip: 2px;
+  --radius-przycisk: 6px;
+
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  /* <picture> z komponentu Obraz nie tworzy własnego pudełka: wymiary ustawia klasa na <img>. */
+  picture {
+    display: contents;
+  }
+  html {
+    background: var(--color-papier);
+    color: var(--color-tekst);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-tresc);
+    line-height: 1.55;
+    font-kerning: normal;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marka);
+    outline-offset: 2px;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: var(--color-marka);
+    color: var(--color-bialy);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

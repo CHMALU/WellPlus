@@ -1,0 +1,58 @@
+# well-plus.pl — Apache (DirectAdmin). Strona statyczna z `next build` (out/).
+# Sprawdzone lokalnie na httpd 2.4 w Dockerze (scripts/apache-test.sh).
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# www -> bez www (https wymusza już serwer)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Stare adresy z 2023
+RewriteRule "^assets/WellPlus Katalog\.pdf$" /katalog/wellplus-katalog-2023.pdf [R=301,L]
+RewriteRule ^index(\.html)?$ / [R=301,L]
+
+# /strona.html -> /strona (tak samo działała stara strona)
+RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# /strona/ -> /strona, gdy istnieje strona.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /strona -> strona.html (wewnętrznie)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+<If "%{REQUEST_URI} =~ m#^/_next/static/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+<ElseIf "%{REQUEST_URI} =~ m#^/(obrazy|fonty|katalog)/#">
+Header set Cache-Control "public, max-age=604800"
+</ElseIf>
+<ElseIf "%{REQUEST_URI} =~ m#\.(ico|png|svg|webmanifest|xml|txt)$#">
+Header set Cache-Control "public, max-age=86400"
+</ElseIf>
+<Else>
+Header set Cache-Control "no-cache"
+</Else>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/xml application/manifest+json
+</IfModule>
+
+AddType image/avif .avif
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest

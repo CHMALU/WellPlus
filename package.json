@@ -1,0 +1,39 @@
+{
+  "name": "wellplus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Strona marki opon ciężarowych WellPlus (well-plus.pl): Next.js, statyczny eksport",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run obrazy && next dev",
+    "obrazy": "node scripts/obrazy.mjs",
+    "build": "npm run obrazy && next build && node scripts/po-buildzie.mjs",
+    "lint": "eslint . && tsc --noEmit",
+    "podglad": "bash scripts/apache-test.sh",
+    "zrzuty": "node scripts/zrzuty.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "wdrozenie": "bash scripts/wdrozenie.sh"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "playwright": "1.66.0",
+    "lighthouse": "13.8.0",
+    "@axe-core/playwright": "^4",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

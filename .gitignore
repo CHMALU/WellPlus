@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+# generowane przy buildzie (scripts/obrazy.mjs)
+public/obrazy/
+src/generated/
+# lokalne
+.env*
+.DS_Store
+docs/lighthouse/*.html
+/tmp/
