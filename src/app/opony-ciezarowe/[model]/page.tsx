@@ -59,7 +59,7 @@ export default async function StronaModelu({ params }: Props) {
           </Link>
           <span aria-hidden="true"> / </span>
           <Link href="/opony-ciezarowe" className="hover:underline">
-            Opony ciężarowe
+            Rozmiary
           </Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{m.nazwa}</span>
@@ -92,7 +92,7 @@ export default async function StronaModelu({ params }: Props) {
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-linia py-4 sm:grid-cols-4">
               <div>
                 <dt className="text-maly text-cichy">Rozmiary</dt>
-                <dd className="font-semibold">{rozmiarow(m.rozmiary)}</dd>
+                <dd className="font-semibold">{new Set(m.rozmiary.map((r) => r.rozmiar)).size}</dd>
               </div>
               <div>
                 <dt className="text-maly text-cichy">Obręcze</dt>
@@ -100,7 +100,7 @@ export default async function StronaModelu({ params }: Props) {
               </div>
               <div>
                 <dt className="text-maly text-cichy">Oś</dt>
-                <dd className="font-semibold">{OS_NAZWA[m.os]}</dd>
+                <dd className="font-semibold">{OS_NAZWA[m.os].replace(/^oś /, "")}</dd>
               </div>
               <div>
                 <dt className="text-maly text-cichy">Oznaczenia</dt>
@@ -112,7 +112,7 @@ export default async function StronaModelu({ params }: Props) {
               {m.cechy.map((c) => (
                 <li
                   key={c}
-                  className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-0.5 before:w-2.5 before:bg-marka"
+                  className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-0.5 before:w-2.5 before:bg-linia-mocna"
                 >
                   {sierotki(c)}
                 </li>
@@ -135,7 +135,7 @@ export default async function StronaModelu({ params }: Props) {
           <p className="mt-1 mb-5 text-cichy">
             {rozmiarow(m.rozmiary)}
             {wiersze.length > new Set(wiersze.map((r) => r.rozmiar)).size &&
-              `, ${pozycji(wiersze.length)}: ten sam rozmiar bywa w kilku wersjach PR i indeksu`}
+              `, ${pozycji(wiersze.length)}: ten sam rozmiar bywa w\u00a0kilku wersjach PR i\u00a0indeksu`}
             .
           </p>
           <TabelaRozmiarow wiersze={wiersze} podpis={`Rozmiary opony WellPlus ${m.nazwa}`} zWariantem={zWariantem} />
@@ -146,7 +146,7 @@ export default async function StronaModelu({ params }: Props) {
         </div>
       </div>
 
-      <Kontakt tytul={`Zapytaj o ${m.nazwa}`} />
+      <Kontakt tytul={`Zapytaj o\u00a0${m.nazwa}`} />
 
       <nav aria-labelledby="inne" className="mx-auto max-w-strona px-5 py-12 md:px-8">
         <h2 id="inne" className="text-naglowek font-semibold">

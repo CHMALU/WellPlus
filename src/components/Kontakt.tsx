@@ -1,5 +1,6 @@
 import { Obraz } from "@/components/Obraz";
 import { IMPORTER } from "@/lib/strona";
+import { sierotki } from "@/lib/typografia";
 
 /** Pasek kontaktu z importerem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
 export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) {
@@ -11,18 +12,23 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
             {tytul}
           </h2>
           <p className="mt-3 max-w-[46ch]">
-            Opony WellPlus sprowadza do Polski {IMPORTER.nazwa} z&nbsp;Żar. Zadzwoń albo napisz: pomożemy dobrać bieżnik
-            do osi i&nbsp;trasy.
+            Opony WellPlus sprowadza do Polski {sierotki(IMPORTER.nazwa)} z&nbsp;Żar. Zadzwoń albo napisz: pomożemy
+            dobrać bieżnik do osi i&nbsp;trasy.
           </p>
           <ul className="mt-8 space-y-3">
-            {IMPORTER.telefony.map((t) => (
-              <li key={t.href}>
+            {IMPORTER.telefony.map((t, i) => (
+              <li key={t.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <a
                   href={t.href}
-                  className="inline-flex min-h-12 items-center rounded-przycisk bg-marka px-5 text-wiekszy font-semibold text-bialy tabular-nums hover:bg-marka-ciemna"
+                  className={`inline-flex min-h-12 min-w-[13rem] items-center justify-center rounded-przycisk px-5 text-wiekszy font-semibold tabular-nums max-sm:w-full ${
+                    i === 0
+                      ? "bg-marka text-bialy hover:bg-marka-ciemna"
+                      : "border border-linia-mocna bg-bialy hover:border-tekst"
+                  }`}
                 >
                   {t.wyswietl}
                 </a>
+                <span className="text-cichy">{t.opis}</span>
               </li>
             ))}
           </ul>
@@ -44,7 +50,7 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
           />
           <figcaption className="mt-3 text-cichy">
             <address className="not-italic">
-              {IMPORTER.nazwa}
+              {sierotki(IMPORTER.nazwa)}
               <br />
               {IMPORTER.ulica}, {IMPORTER.kodMiasto}
             </address>

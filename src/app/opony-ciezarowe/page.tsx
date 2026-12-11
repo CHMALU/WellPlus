@@ -26,7 +26,7 @@ export default function Rozmiary() {
     <>
       <div className="mx-auto max-w-strona px-5 md:px-8">
         <div className="pt-10 pb-6 md:pt-14">
-          <h1 className="text-tytul font-semibold tracking-[-0.02em] leading-[1.02]">Rozmiary</h1>
+          <h1 className="text-tytul font-semibold tracking-[-0.02em] leading-[1.02]">Rozmiary opon WellPlus</h1>
           <p className="mt-4 max-w-[60ch] text-wiekszy">
             Wszystkie opony WellPlus z&nbsp;katalogu producenta 2023. Rozmiar znajdziesz na boku opony, np.
             315/80&nbsp;R22.5.

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { MODELE, obrecz, wszystkieRozmiary } from "@/dane/modele";
 import { ModeleRzad } from "@/components/ModeleRzad";
 import { Kontakt } from "@/components/Kontakt";
-import { cale, kotwicaObreczy, kotwicaRozmiaru, pokazRozmiar } from "@/lib/format";
-import { KATALOG_PDF, STRONA } from "@/lib/strona";
+import { cale, kotwicaObreczy, kotwicaRozmiaru, odmiana, pokazRozmiar, rozmiarow } from "@/lib/format";
+import { IMPORTER, KATALOG_PDF, STRONA } from "@/lib/strona";
+import { sierotki } from "@/lib/typografia";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -29,56 +30,32 @@ export default function StronaGlowna() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        <section
-          aria-labelledby="tytul"
-          className="grid gap-10 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16"
-        >
-          <div>
-            <h1 id="tytul" className="max-w-[16ch] text-tytul font-semibold tracking-[-0.02em] leading-[1.02]">
-              Opony ciężarowe WellPlus
-            </h1>
-            <p className="mt-5 max-w-[52ch] text-wiekszy">
-              {MODELE.length}&nbsp;bieżników na oś prowadzącą, napędową, naczepę i&nbsp;do jazdy w&nbsp;terenie.
-              W&nbsp;tabelach rozmiarów: indeks nośności, głębokość bieżnika i&nbsp;wartości z&nbsp;etykiety UE.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/opony-ciezarowe"
-                className="inline-flex min-h-12 items-center rounded-przycisk bg-marka px-6 font-semibold text-bialy hover:bg-marka-ciemna"
-              >
-                Znajdź swój rozmiar
-              </Link>
-              <a
-                href={KATALOG_PDF.href}
-                className="inline-flex min-h-12 items-center rounded-przycisk border border-linia-mocna bg-bialy px-6 font-semibold hover:border-tekst"
-              >
-                Katalog producenta (PDF)
-              </a>
-            </div>
-          </div>
+        <section aria-labelledby="tytul" className="pt-8 pb-10 md:pt-12 md:pb-12">
+          <h1 id="tytul" className="max-w-[16ch] text-tytul leading-[1.02] font-semibold tracking-[-0.02em]">
+            Opony ciężarowe WellPlus
+          </h1>
           {/* Liczby z danych (src/dane/modele.ts), nie wpisane ręcznie. */}
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-linia pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-            <div>
-              <dt className="text-maly text-cichy">Modele</dt>
-              <dd className="text-naglowek tabular-nums">{MODELE.length}</dd>
-            </div>
-            <div>
-              <dt className="text-maly text-cichy">Rozmiary</dt>
-              <dd className="text-naglowek tabular-nums">{liczbaRozmiarow}</dd>
-            </div>
-            <div>
-              <dt className="text-maly text-cichy">Obręcze</dt>
-              <dd className="text-naglowek tabular-nums">
-                {obrecze[0].replace(".", ",")}–{cale(obrecze.at(-1)!)}
-              </dd>
-            </div>
-            {MODELE.every((m) => m.mPlusS && m.pmsf) && (
-              <div>
-                <dt className="text-maly text-cichy">Na każdym modelu</dt>
-                <dd className="text-naglowek">M+S, 3PMSF</dd>
-              </div>
-            )}
-          </dl>
+          <p className="mt-5 max-w-[56ch] text-wiekszy">
+            {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])} na oś prowadzącą, napędową, naczepę i&nbsp;do
+            jazdy w&nbsp;terenie, {rozmiarow(liczbaRozmiarow)} na obręcze {obrecze[0].replace(".", ",")}–
+            {cale(obrecze.at(-1)!)}
+            {MODELE.every((m) => m.mPlusS && m.pmsf) ? ", każdy z\u00a0oznaczeniami M+S i\u00a03PMSF" : ""}. Do Polski
+            sprowadza je {sierotki(IMPORTER.nazwa)} z&nbsp;Żar.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/opony-ciezarowe"
+              className="inline-flex min-h-12 items-center justify-center rounded-przycisk bg-marka px-6 font-semibold text-bialy hover:bg-marka-ciemna"
+            >
+              Znajdź swój rozmiar
+            </Link>
+            <a
+              href={KATALOG_PDF.href}
+              className="inline-flex min-h-12 items-center justify-center rounded-przycisk border border-linia-mocna bg-bialy px-6 font-semibold hover:border-tekst"
+            >
+              Katalog producenta (PDF)
+            </a>
+          </div>
         </section>
 
         <section id="modele" aria-labelledby="modele-tytul" className="scroll-mt-4 border-t border-tekst pt-6 pb-16">

@@ -1,6 +1,7 @@
 // Dane opon WellPlus. Źródło wartości: katalog producenta „wellplus 欧洲tbr折页 2023.4.13”
 // (assets/WellPlus Katalog.pdf ze starej strony, w repo: public/katalog/wellplus-katalog-2023.pdf).
-// Zestaw modeli i opisy po polsku: stara strona well-plus.pl (2023-08). Rozmiary oznaczone w katalogu
+// Zestaw modeli: stara strona well-plus.pl (2023-08). Opisy cech: tłumaczenie punktów z katalogu (2026-12) bez
+// zdań o niskim oporze toczenia i oszczędności paliwa, bo etykieta UE tych modeli tego nie potwierdza (klasy C–D). Rozmiary oznaczone w katalogu
 // jako „Developing” pominięte. Puste pola = katalog nie podaje wartości. Niczego tu nie dopisujemy z głowy.
 
 export type Klasa = "A" | "B" | "C" | "D" | "E";
@@ -54,12 +55,12 @@ export const OS_NA: Record<Os, string> = {
 /** „opona … do transportu regionalnego”. */
 export const ZASTOSOWANIE_DO: Record<Zastosowanie, string> = {
   regionalne: "do transportu regionalnego",
-  "on-off": "do jazdy po drogach i w terenie",
+  "on-off": "do jazdy po drogach i\u00a0w\u00a0terenie",
 };
 
 export const ZASTOSOWANIE_NAZWA: Record<Zastosowanie, string> = {
   regionalne: "transport regionalny",
-  "on-off": "drogi i teren (on/off road)",
+  "on-off": "drogi i teren",
 };
 
 const s = (rozmiar: string, pr: string, indeks: string, reszta: Partial<Rozmiar> = {}): Rozmiar => ({
@@ -76,10 +77,10 @@ export const MODELE: Model[] = [
     os: "prowadząca",
     zastosowanie: "regionalne",
     cechy: [
-      "Niskie opory toczenia, dobra przyczepność na mokrej nawierzchni i wysokie przebiegi dzięki zmodernizowanej mieszance.",
-      "Wielokątowe rowki dla lepszej sztywności bieżnika i niższego hałasu.",
-      "Unikalne lamele na bieżniku zapewniają lepszą przyczepność na mokrej nawierzchni i skuteczność hamowania na śniegu.",
-      "Zoptymalizowana szerokość żeber dla równomiernego zużycia.",
+      "Wielokątne rowki usztywniają bieżnik i zmniejszają hałas toczenia.",
+      "Lamele na bieżniku poprawiają przyczepność na mokrej nawierzchni i hamowanie na śniegu.",
+      "Żebra o dobranej szerokości zużywają się równomiernie.",
+      "Zmodernizowana mieszanka bieżnika na wysoki przebieg.",
     ],
     zdjecia: [
       { obraz: "power-s-3-rowki", podpis: "3 rowki" },
@@ -199,10 +200,10 @@ export const MODELE: Model[] = [
     os: "napędowa",
     zastosowanie: "regionalne",
     cechy: [
-      "Ulepszone lamele 3D zapewniają lepszą przyczepność na mokrej nawierzchni i większą sztywność bieżnika.",
-      "Równomierne zużycie i niski hałas dzięki starannie wykonanym rowkom bocznym.",
-      "Lepsza przyczepność na mokrej nawierzchni, wysokie przebiegi dzięki nowej mieszance.",
-      "Zoptymalizowana kierunkowa rzeźba bieżnika ze specjalnie zaprojektowanymi lamelami zapewnia niezawodną trakcję na mokrym podłożu i śniegu.",
+      "Lamele 3D usztywniają bieżnik i poprawiają przyczepność na mokrej nawierzchni.",
+      "Rowki boczne dają równomierne zużycie i cichszą jazdę.",
+      "Kierunkowa rzeźba bieżnika z lamelami trzyma trakcję na mokrym podłożu i śniegu.",
+      "Nowa mieszanka bieżnika na wysoki przebieg.",
     ],
     zdjecia: [
       { obraz: "power-d-6-blokow", podpis: "6 bloków" },
@@ -264,11 +265,11 @@ export const MODELE: Model[] = [
     os: "naczepa",
     zastosowanie: "regionalne",
     cechy: [
-      "Opona przeznaczona do transportu drogowego.",
-      "Konstrukcja osnowy z super stalowego pasa zwiększa wytrzymałość karkasu i maksymalizuje nośność opony.",
-      "Wysoce odporna na zużycie mieszanka bieżnika znacznie poprawia jego trwałość.",
-      "Specjalnie wzmocnione barki zwiększają trwałość opony.",
-      "Unikalne rowkowanie dla lepszego rozpraszania ciepła.",
+      "Szeroka opona pojedyncza (wide base) do transportu drogowego.",
+      "Opasanie ze stali o podwyższonej wytrzymałości wzmacnia karkas i zwiększa nośność.",
+      "Mieszanka bieżnika odporna na ścieranie wydłuża żywotność bieżnika.",
+      "Wzmocnione barki opony.",
+      "Rowki w środkowej części bieżnika odprowadzają ciepło.",
     ],
     zdjecia: [{ obraz: "power-t" }],
     mPlusS: true,
@@ -287,11 +288,10 @@ export const MODELE: Model[] = [
     os: "wszystkie",
     zastosowanie: "on-off",
     cechy: [
-      "Unikalna konstrukcja bieżnika poprawiająca trakcję i zużycie bieżnika.",
-      "Oszczędność paliwa dzięki niższym oporom toczenia.",
-      "Ulepszona struktura karkasu dla lepszego prowadzenia w trudnych warunkach.",
-      "Zaawansowana mieszanka odporna na ścieranie i niski współczynnik pustej przestrzeni dla większego przebiegu.",
-      "Zygzakowaty wzór bieżnika poprawia trakcję.",
+      "Rzeźba bieżnika zaprojektowana pod trakcję i równomierne zużycie.",
+      "Wzmocniony karkas dla prowadzenia i stabilnego śladu opony.",
+      "Mieszanka odporna na ścieranie i gęsta rzeźba (mało pustych przestrzeni) na większy przebieg.",
+      "Zygzakowate rowki poprawiają trakcję.",
     ],
     zdjecia: [{ obraz: "power-a" }],
     mPlusS: true,
@@ -307,11 +307,11 @@ export const MODELE: Model[] = [
     os: "napędowa",
     zastosowanie: "on-off",
     cechy: [
-      "Poprawiona nośność dzięki wzmocnionej konstrukcji stopki.",
-      "Mocna budowa dzięki karkasowi o dużej wytrzymałości.",
-      "Długie przebiegi, doskonała wytrzymałość dzięki gumie o wysokiej odporności na zużycie, odpryski i przecięcia.",
-      "Dobra odporność na kamienie i przecięcia dzięki masywnym blokom bieżnika i unikalnym blokadom.",
-      "Niezawodna przyczepność dzięki poszerzonemu bieżnikowi i specjalnie zaprojektowanemu wzorowi bieżnika.",
+      "Wzmocniona stopka zwiększa nośność.",
+      "Karkas i opasanie o wysokiej wytrzymałości.",
+      "Guma odporna na ścieranie, wykruszanie i przecięcia, na długi przebieg.",
+      "Masywne bloki z mostkami chronią przed kamieniami i przecięciami.",
+      "Poszerzony bieżnik o specjalnej rzeźbie dla pewnej trakcji.",
     ],
     zdjecia: [{ obraz: "power-d-plus" }],
     mPlusS: true,

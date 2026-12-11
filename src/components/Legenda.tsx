@@ -1,11 +1,11 @@
 /** Jak czytać oznaczenia w tabelach. Definicje ogólne (norma i etykieta UE), bez twierdzeń o produkcie. */
 export function Legenda() {
   return (
-    <section aria-labelledby="legenda" className="text-maly">
-      <h2 id="legenda" className="text-wiekszy font-semibold">
+    <section aria-labelledby="legenda" className="scroll-mt-36 text-maly">
+      <h2 id="legenda" className="scroll-mt-36 text-wiekszy font-semibold">
         Jak czytać oznaczenia
       </h2>
-      <dl className="mt-3 grid gap-x-10 gap-y-3 md:grid-cols-2">
+      <dl className="mt-3 gap-x-10 md:columns-2 [&>div]:mb-3 [&>div]:break-inside-avoid">
         <div>
           <dt className="font-semibold">315/80 R22.5</dt>
           <dd className="text-cichy">

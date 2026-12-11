@@ -10,7 +10,8 @@ if (!etykieta || !adresy.length) {
   console.error("Użycie: node scripts/lighthouse.mjs <etykieta> <adres> [adres...]");
   process.exit(2);
 }
-const chrome = process.env.CHROME_PATH || `${process.env.HOME}/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`;
+const chrome =
+  process.env.CHROME_PATH || `${process.env.HOME}/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`;
 fs.mkdirSync("docs/lighthouse/raporty", { recursive: true });
 const wiersze = [];
 for (const adres of adresy) {
@@ -41,5 +42,6 @@ for (const adres of adresy) {
 const naglowek =
   "| Wersja | Adres | Tryb | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | Waga |\n|---|---|---|---|---|---|---|---|---|---|\n";
 const plik = "docs/lighthouse/wyniki.md";
-if (!fs.existsSync(plik)) fs.writeFileSync(plik, `# Lighthouse ${new Date().toISOString().slice(0, 10)}\n\n${naglowek}`);
+if (!fs.existsSync(plik))
+  fs.writeFileSync(plik, `# Lighthouse ${new Date().toISOString().slice(0, 10)}\n\n${naglowek}`);
 fs.appendFileSync(plik, wiersze.join("\n") + "\n");

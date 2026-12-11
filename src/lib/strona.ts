@@ -14,8 +14,8 @@ export const IMPORTER = {
   kod: "68-200",
   miasto: "Żary",
   telefony: [
-    { wyswietl: "+48 68 479 22 22", href: "tel:+48684792222" },
-    { wyswietl: "+48 600 931 000", href: "tel:+48600931000" },
+    { wyswietl: "+48 68 479 22 22", href: "tel:+48684792222", opis: "stacjonarny" },
+    { wyswietl: "+48 600 931 000", href: "tel:+48600931000", opis: "komórkowy" },
   ],
   email: "wellplus@chmal.pl",
   www: "https://chmal.pl",

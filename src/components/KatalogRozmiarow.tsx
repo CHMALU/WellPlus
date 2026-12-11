@@ -23,40 +23,46 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
 
   return (
     <>
-      <div className="-mx-5 md:sticky md:top-0 md:z-10 border-b border-linia bg-papier px-5 py-3 md:-mx-8 md:px-8">
-        <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <legend className="sr-only">Pokaż opony na</legend>
-          <span aria-hidden="true" className="text-maly text-cichy">
-            Oś:
+      {/* Pasek filtrów w kolumnie treści (bez wystawania poza nią); przyklejony od md. */}
+      <div className="border-b border-linia bg-papier py-3 md:sticky md:top-0 md:z-10">
+        <div className="grid items-center gap-x-3 gap-y-1.5 md:grid-cols-[4.5rem_1fr] md:gap-y-2">
+          <span id="filtr-os" className="text-maly text-cichy">
+            Oś
           </span>
-          <div className="flex flex-wrap gap-2">
+          <div role="group" aria-labelledby="filtr-os" className="flex flex-wrap gap-2">
             {FILTRY.map((f) => (
               <button
                 key={f}
                 type="button"
                 aria-pressed={os === f}
                 onClick={() => ustawOs(f)}
-                className="min-h-11 rounded-chip border border-linia-mocna bg-bialy px-3 font-medium aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy hover:border-tekst"
+                className="min-h-11 rounded-chip border border-linia-mocna bg-bialy px-3 font-medium hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy"
               >
                 {f === "wszystkie-filtr" ? "wszystkie" : OS_NAZWA[f]}
               </button>
             ))}
           </div>
-          <span className="text-maly text-cichy" aria-live="polite">
-            {pozycji(ile)}
+          <span id="filtr-obrecz" className="text-maly text-cichy max-md:mt-2">
+            Obręcz
           </span>
-        </fieldset>
-        <nav aria-label="Obręcze" className="mt-2 flex gap-4 text-maly">
-          {grupy.map((g) => (
-            <a
-              key={g.obrecz}
-              href={`#${kotwicaObreczy(g.obrecz)}`}
-              className="underline underline-offset-2 hover:text-marka"
-            >
-              {cale(g.obrecz)}
-            </a>
-          ))}
-        </nav>
+          <nav aria-labelledby="filtr-obrecz" className="flex flex-wrap items-center gap-2">
+            {grupy.map((g) => (
+              <a
+                key={g.obrecz}
+                href={`#${kotwicaObreczy(g.obrecz)}`}
+                className="inline-flex min-h-11 items-center rounded-chip border border-linia-mocna bg-bialy px-3 font-medium tabular-nums hover:border-tekst"
+              >
+                {cale(g.obrecz)}
+              </a>
+            ))}
+            <span className="ml-2 text-maly text-cichy" aria-live="polite">
+              {pozycji(ile)},{" "}
+              <a href="#legenda" className="underline underline-offset-2 hover:text-tekst">
+                jak czytać oznaczenia
+              </a>
+            </span>
+          </nav>
+        </div>
       </div>
 
       {widoczne.map((g) => (

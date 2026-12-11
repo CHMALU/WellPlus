@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IMPORTER, KATALOG_PDF } from "@/lib/strona";
+import { sierotki } from "@/lib/typografia";
 
 /** Stopka. Pełny kontakt jest w sekcji Kontakt nad nią (na każdej stronie), tu tylko skrót i linki. */
 export function Stopka() {
@@ -10,9 +11,10 @@ export function Stopka() {
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
           <img src="/logo-jasne.svg" alt="WellPlus" width={168} height={25} className="h-6 w-auto" />
           <p className="mt-4 max-w-[40ch]">
-            {IMPORTER.nazwa}
-            <br />
-            {IMPORTER.ulica}, {IMPORTER.kodMiasto}
+            Importer: {sierotki(IMPORTER.nazwa)}, Żary.{" "}
+            <a href={IMPORTER.mapa} className="underline underline-offset-2 hover:text-bialy">
+              Mapa
+            </a>
           </p>
         </div>
         <ul className="space-y-1">

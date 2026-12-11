@@ -55,6 +55,9 @@ for (const s of sciezki) {
       }
       window.scrollTo(0, 0);
     });
+    // Leniwe obrazy muszą się doczytać, inaczej na długich zrzutach zostają dziury.
+    await strona.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager")));
+    await strona.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 });
     await strona.waitForTimeout(300);
     // PNG z paletą: tekst zostaje ostry, a plik jest kilka razy mniejszy (zrzuty są w repo).
     const zrzut = await strona.screenshot({ fullPage: true });
