@@ -12,3 +12,5 @@
 | nowa | http://localhost:8091/opony-ciezarowe | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 613 KiB |
 | nowa | http://localhost:8091/opony-ciezarowe/power-s | telefon | 91 | 100 | 100 | 100 | 2.9 s | 0 | Total size was 619 KiB |
 | nowa | http://localhost:8091/opony-ciezarowe/power-s | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 | Total size was 629 KiB |
+| nowa (lokalnie, po poprawkach) | http://localhost:8091/opony-ciezarowe/power-s | telefon | 100 | 100 | 100 | 100 | 1.4 s | 0 | Total size was 621 KiB |
+| nowa (lokalnie, po poprawkach) | http://localhost:8091/opony-ciezarowe/power-s | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 631 KiB |
