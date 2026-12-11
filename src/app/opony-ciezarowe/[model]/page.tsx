@@ -68,7 +68,7 @@ export default async function StronaModelu({ params }: Props) {
         <div className="grid gap-10 pt-6 pb-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pt-10">
           {/* Stała wysokość: na telefonie zdjęcia nie spychają nazwy modelu poza pierwszy ekran. */}
           <div className="flex items-end justify-center gap-6">
-            {m.zdjecia.map((z, i) => (
+            {m.zdjecia.map((z) => (
               <figure key={z.obraz} className="flex flex-col items-center">
                 <div className="flex h-52 items-end sm:h-72 md:h-[26rem]">
                   <Obraz
