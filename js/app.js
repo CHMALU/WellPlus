@@ -9,6 +9,7 @@ const ml_counters = document.querySelectorAll(".number span");
 
 const links = document.querySelectorAll(".nav-link");
 
+const hamburger = document.querySelector(".hamburger");
 
 const tyres = document.querySelectorAll(".switch-link");
 const img = document.querySelectorAll(".tyre");
@@ -34,7 +35,6 @@ var tyrestxt = ['<li class="text">Niskie opory toczenia, dobra przyczepność na
 
 
 // ---------------- Open&Close Navbar Menu ----------------
-const hamburger = document.querySelector(".hamburger");
 
 hamburger.addEventListener('click', () => {
     document.body.classList.toggle("open");

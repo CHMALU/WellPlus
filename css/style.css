@@ -729,9 +729,10 @@ body.open .hamburger .bar:last-child {
 
 .srv-card{
     grid-area: 1 / 2 / 3 / 2;
-    min-height: 400px;
+    /* min-height: 400px; */
     display: grid;
     grid-template-rows: 1fr auto;
+    height: min-content;
 }
 
 .tyre{
@@ -751,7 +752,7 @@ body.open .hamburger .bar:last-child {
     display: grid;
     position: relative;
     align-content: baseline;
-    height: auto;
+    height: min-content;
 }
 
 .navigation {
@@ -1283,7 +1284,7 @@ textarea.form-input{
     }
 
     .tyre {
-        padding: 2rem 4rem;
+        padding: 2rem 5rem 2.5rem 5rem;
     }
 
     .modal {
@@ -1679,7 +1680,7 @@ textarea.form-input{
 
 @media (max-width: 378px) {
     .tyre {
-        padding: 1.5rem 2.5rem;
+        padding: 2rem 5rem 2.5rem 5rem;
     }
     .services .cta2 {
         width: 100%;
