@@ -72,7 +72,8 @@ export default function StronaGlowna() {
                 Rozmiary
               </h2>
               <p className="mt-2 text-cichy">
-                Wybierz rozmiar z&nbsp;boku opony. Zobaczysz, które modele go mają, z&nbsp;indeksem i&nbsp;etykietą UE.
+                Rozmiar znajdziesz na boku opony. Po kliknięciu zobaczysz modele w&nbsp;tym rozmiarze, z&nbsp;indeksem
+                i&nbsp;etykietą UE.
               </p>
             </div>
             <div className="space-y-6">

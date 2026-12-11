@@ -16,8 +16,9 @@ export function Legenda() {
         <div>
           <dt className="font-semibold">156/150L (154/150M)</dt>
           <dd className="text-cichy">
-            Indeks nośności dla koła pojedynczego i&nbsp;bliźniaczego oraz symbol prędkości: 156 to 4000&nbsp;kg, 150 to
-            3350&nbsp;kg, L to 120&nbsp;km/h. W&nbsp;nawiasie drugi dopuszczalny zestaw (M to 130&nbsp;km/h).
+            Indeks nośności dla koła pojedynczego i&nbsp;bliźniaczego oraz symbol prędkości:
+            156&nbsp;=&nbsp;4000&nbsp;kg, 150&nbsp;=&nbsp;3350&nbsp;kg, L&nbsp;=&nbsp;do 120&nbsp;km/h. W&nbsp;nawiasie
+            drugi dopuszczalny zestaw (M&nbsp;=&nbsp;do 130&nbsp;km/h).
           </dd>
         </div>
         <div>
