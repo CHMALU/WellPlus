@@ -61,7 +61,6 @@
     background: var(--color-papier);
     color: var(--color-tekst);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
   }
   body {
     font-family: var(--font-sans);

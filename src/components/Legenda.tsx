@@ -1,8 +1,8 @@
 /** Jak czytać oznaczenia w tabelach. Definicje ogólne (norma i etykieta UE), bez twierdzeń o produkcie. */
 export function Legenda() {
   return (
-    <section aria-labelledby="legenda" className="scroll-mt-36 text-maly">
-      <h2 id="legenda" className="scroll-mt-36 text-wiekszy font-semibold">
+    <section aria-labelledby="legenda" className="scroll-mt-4 text-maly md:scroll-mt-36">
+      <h2 id="legenda" className="scroll-mt-4 text-wiekszy font-semibold md:scroll-mt-36">
         Jak czytać oznaczenia
       </h2>
       <dl className="mt-3 gap-x-10 md:columns-2 [&>div]:mb-3 [&>div]:break-inside-avoid">

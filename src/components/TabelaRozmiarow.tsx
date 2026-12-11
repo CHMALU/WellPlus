@@ -101,7 +101,7 @@ export function TabelaRozmiarow({
               key={i}
               id={id}
               role="row"
-              className="scroll-mt-36 border-b border-linia last:border-b-0 target:bg-marka/5 hover:bg-tlo-2 max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1.5 max-md:py-3.5 max-md:last:border-b"
+              className="scroll-mt-4 border-b border-linia last:border-b-0 hover:bg-tlo-2 target:bg-bialy target:outline target:outline-1 target:outline-tekst md:scroll-mt-40 max-md:grid max-md:grid-cols-4 max-md:gap-x-3 max-md:gap-y-1.5 max-md:py-3.5 max-md:last:border-b"
             >
               <th
                 role="rowheader"

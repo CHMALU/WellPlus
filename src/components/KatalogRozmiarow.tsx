@@ -70,7 +70,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
           key={g.obrecz}
           id={kotwicaObreczy(g.obrecz)}
           aria-labelledby={`${kotwicaObreczy(g.obrecz)}-t`}
-          className="scroll-mt-32 pt-10"
+          className="scroll-mt-4 pt-10 md:scroll-mt-32"
         >
           <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-4 text-naglowek font-semibold">
             Obręcz {cale(g.obrecz)}
