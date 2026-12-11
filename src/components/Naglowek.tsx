@@ -11,7 +11,7 @@ export function Naglowek() {
   const tel = IMPORTER.telefony[0];
   return (
     <header className="border-b border-linia bg-bialy">
-      <div className="mx-auto flex max-w-[76rem] flex-wrap items-center gap-x-8 gap-y-2 px-5 py-4 md:px-8">
+      <div className="mx-auto flex max-w-strona flex-wrap items-center gap-x-8 gap-y-2 px-5 py-4 md:px-8">
         <Link href="/" className="shrink-0" aria-label="WellPlus, strona główna">
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
           <img src="/logo.svg" alt="" width={168} height={25} className="h-[22px] w-auto md:h-[26px]" />

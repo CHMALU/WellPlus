@@ -5,7 +5,7 @@ import { IMPORTER } from "@/lib/strona";
 export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) {
   return (
     <section id="kontakt" aria-labelledby="kontakt-tytul" className="scroll-mt-4 border-t border-linia bg-tlo-2">
-      <div className="mx-auto grid max-w-[76rem] gap-10 px-5 py-14 md:grid-cols-2 md:gap-16 md:px-8 md:py-20">
+      <div className="mx-auto grid max-w-strona gap-10 px-5 py-14 md:grid-cols-2 md:gap-16 md:px-8 md:py-20">
         <div>
           <h2 id="kontakt-tytul" className="text-naglowek font-semibold">
             {tytul}

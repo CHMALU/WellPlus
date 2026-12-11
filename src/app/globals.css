@@ -20,6 +20,9 @@
   --color-eu-d: #fdb913;
   --color-eu-e: #ed1c24;
 
+  /* Szerokość treści strony (max-w-strona). */
+  --container-strona: 76rem;
+
   --font-*: initial;
   --font-sans: var(--font-barlow), system-ui, sans-serif;
 

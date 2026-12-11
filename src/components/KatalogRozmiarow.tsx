@@ -23,7 +23,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
 
   return (
     <>
-      <div className="-mx-5 md:sticky md:top-0 md:z-10 border-b border-linia bg-papier/95 px-5 py-3 backdrop-blur-sm md:-mx-8 md:px-8">
+      <div className="-mx-5 md:sticky md:top-0 md:z-10 border-b border-linia bg-papier px-5 py-3 md:-mx-8 md:px-8">
         <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <legend className="sr-only">Pokaż opony na</legend>
           <span aria-hidden="true" className="text-maly text-cichy">

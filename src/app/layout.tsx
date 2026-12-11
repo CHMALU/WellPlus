@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
+// Kolor paska przeglądarki = --color-noc (metadane wymagają wartości, nie zmiennej CSS).
 export const viewport: Viewport = { themeColor: "#1c1917" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

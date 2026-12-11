@@ -24,7 +24,7 @@ export default function Rozmiary() {
 
   return (
     <>
-      <div className="mx-auto max-w-[76rem] px-5 md:px-8">
+      <div className="mx-auto max-w-strona px-5 md:px-8">
         <div className="pt-10 pb-6 md:pt-14">
           <h1 className="text-tytul font-semibold tracking-[-0.02em] leading-[1.02]">Rozmiary</h1>
           <p className="mt-4 max-w-[60ch] text-wiekszy">

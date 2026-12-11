@@ -28,7 +28,7 @@ export default function StronaGlowna() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-[76rem] px-5 md:px-8">
+      <div className="mx-auto max-w-strona px-5 md:px-8">
         <section
           aria-labelledby="tytul"
           className="grid gap-10 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16"

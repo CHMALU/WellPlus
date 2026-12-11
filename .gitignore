@@ -9,5 +9,5 @@ src/generated/
 # lokalne
 .env*
 .DS_Store
-docs/lighthouse/*.html
+docs/lighthouse/raporty/
 /tmp/

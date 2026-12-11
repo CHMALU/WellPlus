@@ -52,7 +52,7 @@ export default async function StronaModelu({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-[76rem] px-5 md:px-8">
+      <div className="mx-auto max-w-strona px-5 md:px-8">
         <nav aria-label="Ścieżka" className="pt-6 text-maly text-cichy">
           <Link href="/" className="hover:underline">
             WellPlus
@@ -75,7 +75,7 @@ export default async function StronaModelu({ params }: Props) {
                     nazwa={z.obraz}
                     alt={`Opona WellPlus ${m.nazwa}${z.podpis ? `, bieżnik: ${z.podpis}` : ""}`}
                     sizes="(min-width: 48rem) 16rem, 8rem"
-                    priorytet={i === 0}
+                    priorytet
                     className="h-full w-auto max-w-none"
                   />
                 </div>
@@ -148,7 +148,7 @@ export default async function StronaModelu({ params }: Props) {
 
       <Kontakt tytul={`Zapytaj o ${m.nazwa}`} />
 
-      <nav aria-labelledby="inne" className="mx-auto max-w-[76rem] px-5 py-12 md:px-8">
+      <nav aria-labelledby="inne" className="mx-auto max-w-strona px-5 py-12 md:px-8">
         <h2 id="inne" className="text-naglowek font-semibold">
           Inne modele
         </h2>

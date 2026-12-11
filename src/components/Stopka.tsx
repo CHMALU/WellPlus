@@ -5,7 +5,7 @@ import { IMPORTER, KATALOG_PDF } from "@/lib/strona";
 export function Stopka() {
   return (
     <footer className="bg-noc text-noc-tekst">
-      <div className="mx-auto flex max-w-[76rem] flex-col gap-8 px-5 py-10 md:flex-row md:items-start md:justify-between md:px-8">
+      <div className="mx-auto flex max-w-strona flex-col gap-8 px-5 py-10 md:flex-row md:items-start md:justify-between md:px-8">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
           <img src="/logo-jasne.svg" alt="WellPlus" width={168} height={25} className="h-6 w-auto" />

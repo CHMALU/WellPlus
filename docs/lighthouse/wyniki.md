@@ -1,0 +1,14 @@
+# Lighthouse 2026-12-11
+
+| Wersja | Adres | Tryb | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | Waga |
+|---|---|---|---|---|---|---|---|---|---|
+| stara | https://well-plus.pl/ | telefon | 72 | 72 | 73 | 82 | 8.1 s | 0 | Total size was 7,670 KiB |
+| stara | https://well-plus.pl/ | desktop | 89 | 72 | 69 | 82 | 1.8 s | 0 | Total size was 7,186 KiB |
+| stara | https://well-plus.pl/opony-ciezarowe | telefon | 95 | 76 | 100 | 82 | 2.1 s | 0 | Total size was 6,766 KiB |
+| stara | https://well-plus.pl/opony-ciezarowe | desktop | 92 | 76 | 96 | 82 | 1.6 s | 0.002 | Total size was 6,766 KiB |
+| nowa | http://localhost:8091/ | telefon | 96 | 100 | 100 | 100 | 0.8 s | 0 | Total size was 700 KiB |
+| nowa | http://localhost:8091/ | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 719 KiB |
+| nowa | http://localhost:8091/opony-ciezarowe | telefon | 94 | 100 | 100 | 100 | 0.8 s | 0 | Total size was 594 KiB |
+| nowa | http://localhost:8091/opony-ciezarowe | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 613 KiB |
+| nowa | http://localhost:8091/opony-ciezarowe/power-s | telefon | 91 | 100 | 100 | 100 | 2.9 s | 0 | Total size was 619 KiB |
+| nowa | http://localhost:8091/opony-ciezarowe/power-s | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 | Total size was 629 KiB |
