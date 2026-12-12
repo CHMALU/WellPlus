@@ -2,13 +2,20 @@ import { Obraz } from "@/components/Obraz";
 import { IMPORTER } from "@/lib/strona";
 import { sierotki } from "@/lib/typografia";
 
-/** Pasek kontaktu z importerem. Ten sam układ na każdej stronie (WCAG 3.2.6). */
-export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) {
+/** Kontakt z importerem. Ten sam układ na każdej stronie (WCAG 3.2.6), nad ciemną stopką. */
+export function Kontakt({
+  tytul = "Kontakt z importerem",
+  tlo = "tint",
+}: {
+  tytul?: string;
+  /** Tło pasa: tint (domyślnie) albo papier, gdy sekcja nad nim jest już w tincie. */
+  tlo?: "tint" | "papier";
+}) {
   return (
-    <section id="kontakt" aria-labelledby="kontakt-tytul" className="scroll-mt-4 border-t border-linia bg-tlo-2">
-      <div className="mx-auto grid max-w-strona gap-10 px-5 py-14 md:grid-cols-2 md:gap-16 md:px-8 md:py-20">
+    <section id="kontakt" aria-labelledby="kontakt-tytul" className={`scroll-mt-4 ${tlo === "tint" ? "bg-tint" : "bg-papier"}`}>
+      <div className="mx-auto grid max-w-strona gap-10 px-5 pt-14 pb-24 md:grid-cols-2 md:items-center md:gap-16 md:px-8 md:pt-20 md:pb-32">
         <div>
-          <h2 id="kontakt-tytul" className="text-naglowek font-semibold">
+          <h2 id="kontakt-tytul" className="text-naglowek">
             {tytul}
           </h2>
           <p className="mt-3 max-w-[46ch]">
@@ -20,7 +27,7 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
               <li key={t.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <a
                   href={t.href}
-                  className={`inline-flex min-h-12 min-w-[13rem] items-center justify-center rounded-przycisk px-5 text-wiekszy font-semibold tabular-nums max-sm:w-full ${
+                  className={`inline-flex min-h-12 min-w-[14rem] items-center justify-center rounded-pigulka px-6 font-marka text-wiekszy font-medium tabular-nums max-sm:w-full ${
                     i === 0
                       ? "bg-marka text-bialy hover:bg-marka-ciemna"
                       : "border border-linia-mocna bg-bialy hover:border-tekst"
@@ -35,26 +42,32 @@ export function Kontakt({ tytul = "Kontakt z importerem" }: { tytul?: string }) 
           <p className="mt-6">
             <a
               href={`mailto:${IMPORTER.email}`}
-              className="text-wiekszy underline underline-offset-4 hover:no-underline"
+              className="font-marka text-wiekszy underline decoration-marka decoration-2 underline-offset-[6px] hover:text-marka"
             >
               {IMPORTER.email}
             </a>
           </p>
         </div>
         <figure>
-          <Obraz
-            nazwa="siedziba-zary"
-            alt="Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi"
-            sizes="(min-width: 76rem) 36rem, (min-width: 48rem) 45vw, 90vw"
-            className="h-auto w-full rounded-przycisk"
-          />
-          <figcaption className="mt-3 text-cichy">
+          {/* Rama jak zdjęcie na pierwszym ekranie: zaokrąglony dół i czerwona krawędź. */}
+          <div className="overflow-hidden rounded-t-karta rounded-b-[56px] border-b-[6px] border-marka">
+            <Obraz
+              nazwa="siedziba-zary"
+              alt="Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi"
+              sizes="(min-width: 76rem) 36rem, (min-width: 48rem) 45vw, 90vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="mt-4 text-cichy">
             <address className="not-italic">
               {sierotki(IMPORTER.nazwa)}
               <br />
               {IMPORTER.ulica}, {IMPORTER.kodMiasto}
             </address>
-            <a href={IMPORTER.mapa} className="mt-1 inline-block underline underline-offset-4 hover:no-underline">
+            <a
+              href={IMPORTER.mapa}
+              className="mt-1 inline-block underline underline-offset-4 hover:text-tekst hover:no-underline"
+            >
               Pokaż na mapie Google
             </a>
           </figcaption>

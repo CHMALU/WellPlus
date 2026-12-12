@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow } from "next/font/google";
+import { Barlow, Poppins } from "next/font/google";
 import { Naglowek } from "@/components/Naglowek";
 import { Stopka } from "@/components/Stopka";
 import { STRONA } from "@/lib/strona";
 import "./globals.css";
 
-// Barlow: grotesk wywiedziony ze znaków drogowych (docs/design/kierunek.md). Jeden krój, trzy grubości.
-// latin-ext = ąćęłńśźż (w latin jest tylko ó).
+// Kierunek v2 (docs/design/kierunek.md): Poppins jak na starej stronie (nagłówki, marka), Barlow do tekstu
+// i tabel (Poppins ma cyfry proporcjonalne). latin-ext = ąćęłńśźż (w latin jest tylko ó).
+const poppins = Poppins({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 const barlow = Barlow({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],
@@ -30,11 +36,11 @@ export const metadata: Metadata = {
 };
 
 // Kolor paska przeglądarki = --color-noc (metadane wymagają wartości, nie zmiennej CSS).
-export const viewport: Viewport = { themeColor: "#1c1917" };
+export const viewport: Viewport = { themeColor: "#1a1318" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" className={barlow.variable}>
+    <html lang="pl" className={`${poppins.variable} ${barlow.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <a
           href="#tresc"

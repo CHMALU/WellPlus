@@ -2,18 +2,23 @@
 
 /* Tokeny: docs/design/kierunek.md. Domyślna paleta Tailwinda wyłączona, żeby w kodzie istniały tylko te kolory. */
 @theme {
+  /* v2: ciepła biel z tintem czerwieni jak stara strona (2023), ciemna „noc” ze zdjęć katalogu użyta 2 razy. */
   --color-*: initial;
-  --color-papier: #fafaf9;
+  --color-papier: #fdf9f8;
   --color-bialy: #ffffff;
-  --color-tekst: #1c1917;
-  --color-cichy: #57534e;
-  --color-linia: #e7e5e4;
-  --color-linia-mocna: #8c8782; /* 3,4:1 na papierze: granica przycisków i chipów widoczna także w słońcu */
-  --color-tlo-2: #f2f1ef;
+  --color-tint: #fbefee; /* pasma sekcji, koło pod oponą */
+  --color-tint-mocny: #f6dedd;
+  --color-tekst: #1d1517;
+  --color-cichy: #5f5457; /* 7:1 na papierze */
+  --color-linia: #eadfdf;
+  --color-linia-mocna: #8f8285; /* 3,6:1 na papierze: obrysy pól i chipów */
+  --color-tlo-2: #f7eeed;
   --color-marka: #e60013;
   --color-marka-ciemna: #b8000f;
-  --color-noc: #1c1917;
-  --color-noc-tekst: #d6d3d1;
+  --color-noc: #1a1318;
+  --color-noc-2: #2a2027;
+  --color-noc-tekst: #e8dfe2;
+  --color-noc-cichy: #b9aeb3; /* 8:1 na nocy */
   --color-eu-a: #00a651;
   --color-eu-b: #8cc63f;
   --color-eu-c: #ffe100;
@@ -24,6 +29,8 @@
   --container-strona: 76rem;
 
   --font-*: initial;
+  /* Poppins: krój starej strony, nagłówki i elementy marki. Barlow: tekst i tabele (cyfry tabelaryczne). */
+  --font-marka: var(--font-poppins), system-ui, sans-serif;
   --font-sans: var(--font-barlow), system-ui, sans-serif;
 
   --text-*: initial;
@@ -31,20 +38,26 @@
   --text-maly--line-height: 1.4;
   --text-tabela: 0.9375rem;
   --text-tabela--line-height: 1.35;
-  --text-tresc: 1rem;
+  --text-tresc: 1.0625rem;
   --text-tresc--line-height: 1.55;
   --text-wiekszy: 1.1875rem;
-  --text-wiekszy--line-height: 1.45;
-  --text-naglowek: 1.75rem;
-  --text-naglowek--line-height: 1.1;
-  --text-tytul: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
-  --text-tytul--line-height: 0.95;
+  --text-wiekszy--line-height: 1.5;
+  --text-naglowek: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --text-naglowek--line-height: 1.15;
+  --text-tytul: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+  --text-tytul--line-height: 1;
 
+  /* Promienie według ról (kierunek v2). */
   --radius-*: initial;
-  --radius-chip: 2px;
-  --radius-przycisk: 6px;
+  --radius-klasa: 3px;
+  --radius-pole: 12px;
+  --radius-karta: 28px;
+  --radius-pigulka: 999px;
 
+  /* Jeden cień: pod kartą opony w przełączniku modeli (jak na starej stronie). */
   --shadow-*: initial;
+  --shadow-karta: 0 24px 48px -20px rgb(90 20 25 / 0.28), 0 2px 6px rgb(90 20 25 / 0.06);
+
   --breakpoint-*: initial;
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
@@ -72,12 +85,46 @@
     outline: 3px solid var(--color-marka);
     outline-offset: 2px;
   }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-marka);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
   table {
     font-variant-numeric: tabular-nums;
   }
   ::selection {
     background: var(--color-marka);
     color: var(--color-bialy);
+  }
+}
+
+/* Siatka kropek przy zdjęciu na pierwszym ekranie: jeden ślad dekoracji starej strony. */
+.kropki {
+  background-image: radial-gradient(var(--color-marka) 2.5px, transparent 3px);
+  background-size: 16px 16px;
+  opacity: 0.6;
+}
+
+/* Pasek czasu pod aktywną zakładką przełącznika modeli (jedyny zaplanowany ruch strony). */
+@keyframes pasek-czasu {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.pasek-czasu {
+  animation-name: pasek-czasu;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pasek-czasu {
+    animation: none;
   }
 }
 

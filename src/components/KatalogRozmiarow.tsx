@@ -36,7 +36,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
                 type="button"
                 aria-pressed={os === f}
                 onClick={() => ustawOs(f)}
-                className="min-h-11 rounded-chip border border-linia-mocna bg-bialy px-3 font-medium hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy"
+                className="min-h-11 rounded-pigulka border border-linia-mocna bg-bialy px-4 font-medium hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy"
               >
                 {f === "wszystkie-filtr" ? "wszystkie" : OS_NAZWA[f]}
               </button>
@@ -50,7 +50,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
               <a
                 key={g.obrecz}
                 href={`#${kotwicaObreczy(g.obrecz)}`}
-                className="inline-flex min-h-11 items-center rounded-chip border border-linia-mocna bg-bialy px-3 font-medium tabular-nums hover:border-tekst"
+                className="inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna bg-bialy px-4 font-medium tabular-nums hover:border-tekst"
               >
                 {cale(g.obrecz)}
               </a>
@@ -72,16 +72,18 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
           aria-labelledby={`${kotwicaObreczy(g.obrecz)}-t`}
           className="scroll-mt-4 pt-10 md:scroll-mt-32"
         >
-          <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-4 text-naglowek font-semibold">
+          <h2 id={`${kotwicaObreczy(g.obrecz)}-t`} className="mb-4 text-naglowek">
             Obręcz {cale(g.obrecz)}
           </h2>
           {g.wiersze.length ? (
-            <TabelaRozmiarow
-              wiersze={g.wiersze}
-              podpis={`Opony WellPlus na obręcz ${cale(g.obrecz)}`}
-              zModelem
-              kotwice
-            />
+            <div className="rounded-karta border border-linia bg-bialy px-4 py-2 md:px-6 md:py-4">
+              <TabelaRozmiarow
+                wiersze={g.wiersze}
+                podpis={`Opony WellPlus na obręcz ${cale(g.obrecz)}`}
+                zModelem
+                kotwice
+              />
+            </div>
           ) : (
             <p className="text-cichy">Brak rozmiarów na tę oś.</p>
           )}

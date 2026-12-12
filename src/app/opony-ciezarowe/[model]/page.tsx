@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Zastosowanie } from "@/dane/modele";
 import { MODELE, OS_NA, OS_NAZWA, ZASTOSOWANIE_DO, model as znajdz } from "@/dane/modele";
 import { Obraz } from "@/components/Obraz";
+import { OponaNaKole } from "@/components/OponaNaKole";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
 import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
@@ -11,6 +13,19 @@ import { sierotki } from "@/lib/typografia";
 import { KATALOG_PDF, STRONA } from "@/lib/strona";
 
 export const dynamicParams = false;
+
+const ZDJECIE_ZASTOSOWANIA: Record<Zastosowanie, { obraz: string; alt: string; podpis: string }> = {
+  regionalne: {
+    obraz: "trasa-zmierzch",
+    alt: "Ciągnik siodłowy z naczepą na drodze o zmierzchu",
+    podpis: "Zdjęcie z katalogu WellPlus 2023",
+  },
+  "on-off": {
+    obraz: "budowa-zmierzch",
+    alt: "Wywrotka na żwirowym placu budowy o zmierzchu",
+    podpis: "Zdjęcie z katalogu WellPlus 2023",
+  },
+};
 export const generateStaticParams = () => MODELE.map((m) => ({ model: m.slug }));
 
 type Props = { params: Promise<{ model: string }> };
@@ -49,11 +64,12 @@ export default async function StronaModelu({ params }: Props) {
     url: `${STRONA.url}/opony-ciezarowe/${m.slug}`,
   };
 
+  const zdjecie = ZDJECIE_ZASTOSOWANIA[m.zastosowanie];
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        <nav aria-label="Ścieżka" className="pt-6 text-maly text-cichy">
+        <nav aria-label="Ścieżka" className="pt-4 text-maly text-cichy">
           <Link href="/" className="hover:underline">
             WellPlus
           </Link>
@@ -65,55 +81,34 @@ export default async function StronaModelu({ params }: Props) {
           <span aria-current="page">{m.nazwa}</span>
         </nav>
 
-        <div className="grid gap-10 pt-6 pb-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pt-10">
-          {/* Stała wysokość: na telefonie zdjęcia nie spychają nazwy modelu poza pierwszy ekran. */}
-          <div className="flex items-end justify-center gap-6">
-            {m.zdjecia.map((z) => (
-              <figure key={z.obraz} className="flex flex-col items-center">
-                <div className="flex h-52 items-end sm:h-72 md:h-[26rem]">
-                  <Obraz
-                    nazwa={z.obraz}
-                    alt={`Opona WellPlus ${m.nazwa}${z.podpis ? `, bieżnik: ${z.podpis}` : ""}`}
-                    sizes="(min-width: 48rem) 16rem, 8rem"
-                    priorytet
-                    className="h-full w-auto max-w-none"
-                  />
-                </div>
-                {z.podpis && <figcaption className="mt-2 text-maly text-cichy">{z.podpis}</figcaption>}
-              </figure>
-            ))}
-          </div>
-
+        <div className="grid gap-10 pt-6 pb-14 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-center md:gap-14 md:pt-10 md:pb-20">
           <div>
-            <h1 className="text-tytul font-semibold tracking-[-0.02em]">{m.nazwa}</h1>
-            <p className="mt-3 text-wiekszy">
-              Opona na {OS_NA[m.os]} {ZASTOSOWANIE_DO[m.zastosowanie]}.
+            <p className="flex items-center gap-3 font-marka font-medium">
+              <span aria-hidden="true" className="h-6 w-1 rounded-pigulka bg-marka" />
+              Bieżnik na {OS_NA[m.os]}
             </p>
-            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-linia py-4 sm:grid-cols-4">
-              <div>
-                <dt className="text-maly text-cichy">Rozmiary</dt>
-                <dd className="font-semibold">{new Set(m.rozmiary.map((r) => r.rozmiar)).size}</dd>
-              </div>
-              <div>
-                <dt className="text-maly text-cichy">Obręcze</dt>
-                <dd className="font-semibold">{zakresObreczy(m.rozmiary)}</dd>
-              </div>
-              <div>
-                <dt className="text-maly text-cichy">Oś</dt>
-                <dd className="font-semibold">{OS_NAZWA[m.os].replace(/^oś /, "")}</dd>
-              </div>
-              <div>
-                <dt className="text-maly text-cichy">Oznaczenia</dt>
-                <dd className="font-semibold">{[m.mPlusS && "M+S", m.pmsf && "3PMSF"].filter(Boolean).join(", ")}</dd>
-              </div>
+            <h1 className="mt-3 text-tytul leading-[0.95] tracking-[-0.03em] text-marka">{m.nazwa}</h1>
+            <p className="mt-4 text-wiekszy">
+              Opona ciężarowa WellPlus {ZASTOSOWANIE_DO[m.zastosowanie]}.
+            </p>
+            <dl className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                ["Rozmiary", String(new Set(m.rozmiary.map((r) => r.rozmiar)).size)],
+                ["Obręcze", zakresObreczy(m.rozmiary)],
+                ["Oś", OS_NAZWA[m.os].replace(/^oś /, "")],
+                ["Oznaczenia", [m.mPlusS && "M+S", m.pmsf && "3PMSF"].filter(Boolean).join(", ")],
+              ].map(([t, w]) => (
+                <div key={t} className="rounded-pole bg-tint px-4 py-3">
+                  <dt className="text-maly text-cichy">{t}</dt>
+                  <dd className="font-marka font-medium">{w}</dd>
+                </div>
+              ))}
             </dl>
             <h2 className="sr-only">Cechy</h2>
-            <ul className="mt-6 max-w-[60ch] space-y-2.5">
+            <ul className="mt-7 max-w-[60ch] space-y-3">
               {m.cechy.map((c) => (
-                <li
-                  key={c}
-                  className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-0.5 before:w-2.5 before:bg-linia-mocna"
-                >
+                <li key={c} className="relative pl-6">
+                  <span aria-hidden="true" className="absolute top-[0.55em] left-0 size-2.5 rounded-pigulka bg-marka" />
                   {sierotki(c)}
                 </li>
               ))}
@@ -126,43 +121,68 @@ export default async function StronaModelu({ params }: Props) {
               .
             </p>
           </div>
+          <div className="max-md:order-first">
+            <OponaNaKole m={m} priorytet />
+          </div>
         </div>
+      </div>
 
-        <section aria-labelledby="rozmiary" className="pb-12">
-          <h2 id="rozmiary" className="text-naglowek font-semibold">
+      {/* Zdjęcie z katalogu dla zastosowania modelu: pas z zaokrąglonymi rogami, nachodzi na sekcję tabeli. */}
+      <div className="mx-auto max-w-strona px-3 md:px-8">
+        <figure className="relative overflow-hidden rounded-karta">
+          <Obraz nazwa={zdjecie.obraz} alt={zdjecie.alt} sizes="(min-width: 76rem) 72rem, 96vw" className="h-44 w-full object-cover sm:h-64 md:h-80" />
+          <figcaption className="absolute bottom-3 left-4 rounded-pigulka bg-noc/75 px-3 py-1 text-maly text-noc-tekst">
+            {zdjecie.podpis}
+          </figcaption>
+        </figure>
+      </div>
+
+      <section aria-labelledby="rozmiary" className="-mt-16 bg-tint pt-28 pb-14 md:-mt-24 md:pt-36">
+        <div className="mx-auto max-w-strona px-5 md:px-8">
+          <h2 id="rozmiary" className="text-naglowek">
             Rozmiary {m.nazwa}
           </h2>
-          <p className="mt-1 mb-5 text-cichy">
+          <p className="mt-2 mb-6 text-cichy">
             {rozmiarow(m.rozmiary)}
             {wiersze.length > new Set(wiersze.map((r) => r.rozmiar)).size &&
               `, ${pozycji(wiersze.length)}: ten sam rozmiar bywa w\u00a0kilku wersjach PR i\u00a0indeksu`}
             .
           </p>
-          <TabelaRozmiarow wiersze={wiersze} podpis={`Rozmiary opony WellPlus ${m.nazwa}`} zWariantem={zWariantem} />
-        </section>
+          <div className="rounded-karta bg-bialy px-4 py-3 md:px-7 md:py-5">
+            <TabelaRozmiarow wiersze={wiersze} podpis={`Rozmiary opony WellPlus ${m.nazwa}`} zWariantem={zWariantem} />
+          </div>
+          <div className="mt-6 rounded-karta bg-bialy p-6 md:p-8">
+            <Legenda />
+          </div>
 
-        <div className="border-t border-linia py-10">
-          <Legenda />
+          <nav aria-labelledby="inne" className="pt-14">
+            <h2 id="inne" className="text-naglowek">
+              Inne modele
+            </h2>
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {inne.map((x) => (
+                <li key={x.slug}>
+                  <Link
+                    href={`/opony-ciezarowe/${x.slug}`}
+                    className="group flex h-full items-center gap-4 rounded-karta bg-bialy p-3 pr-4 hover:shadow-karta"
+                  >
+                    <span className="relative flex h-24 w-16 shrink-0 items-end justify-center">
+                      <span aria-hidden="true" className="absolute inset-x-0 top-1/2 aspect-square -translate-y-1/2 rounded-full bg-tint" />
+                      <Obraz nazwa={x.zdjecia[0].obraz} alt="" sizes="4rem" className="relative h-full w-auto max-w-none" />
+                    </span>
+                    <span>
+                      <span className="block font-marka font-medium text-marka group-hover:underline">{x.nazwa}</span>
+                      <span className="block text-maly text-cichy">{OS_NAZWA[x.os]}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-      </div>
+      </section>
 
-      <Kontakt tytul={`Zapytaj o\u00a0${m.nazwa}`} />
-
-      <nav aria-labelledby="inne" className="mx-auto max-w-strona px-5 py-12 md:px-8">
-        <h2 id="inne" className="text-naglowek font-semibold">
-          Inne modele
-        </h2>
-        <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-          {inne.map((x) => (
-            <li key={x.slug}>
-              <Link href={`/opony-ciezarowe/${x.slug}`} className="group block">
-                <span className="text-wiekszy font-semibold text-marka group-hover:underline">{x.nazwa}</span>
-                <span className="block text-maly text-cichy">{OS_NAZWA[x.os]}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <Kontakt tytul={`Zapytaj o\u00a0${m.nazwa}`} tlo="papier" />
     </>
   );
 }
