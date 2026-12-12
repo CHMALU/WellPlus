@@ -43,6 +43,27 @@ sprawdz /robots.txt 200
 sprawdz /nie-ma-takiej 404
 sprawdz /opony-ciezarowe/power-x 404
 sprawdz /.htaccess 403
+# Wersje językowe: out/en.html + katalog out/en/ (te same reguły co pl)
+sprawdz /en 200
+sprawdz /en/ 301 /en
+sprawdz /en.html 301 /en
+sprawdz /en/truck-tyres 200
+sprawdz /en/truck-tyres/ 301 /en/truck-tyres
+sprawdz /en/truck-tyres.html 301 /en/truck-tyres
+sprawdz /en/truck-tyres/power-s 200
+sprawdz /en/truck-tyres/power-s.html 301 /en/truck-tyres/power-s
+sprawdz /de 200
+sprawdz /de/ 301 /de
+sprawdz /de/lkw-reifen 200
+sprawdz /de/lkw-reifen/ 301 /de/lkw-reifen
+sprawdz /de/lkw-reifen/power-d-plus 200
+sprawdz /de/lkw-reifen/power-s.html 301 /de/lkw-reifen/power-s
+sprawdz /en/lkw-reifen 404
+sprawdz /en/opony-ciezarowe 404
+sprawdz /fr 404
+sprawdz /de/lkw-reifen/power-x 404
+# Strona 404: własna treść (pl z odnośnikami do en i de), nie domyślna strona Apache
+curl -s "http://localhost:$PORT/en/nie-ma" | grep -q 'Nie ma takiej strony' && curl -s "http://localhost:$PORT/en/nie-ma" | grep -q 'href="/en"' && echo "ok   404: własna strona z linkiem do /en" || { echo "BŁĄD 404 bez własnej treści"; BLEDY=$((BLEDY + 1)); }
 # Nagłówki: cache dla zasobów _next i brak cache dla HTML
 curl -sI "http://localhost:$PORT/opony-ciezarowe" | grep -i '^cache-control: no-cache' >/dev/null && echo "ok   HTML: Cache-Control no-cache" || { echo "BŁĄD HTML bez no-cache"; BLEDY=$((BLEDY + 1)); }
 CSS=$(grep -o '/_next/static/[^"]*\.css' out/index.html | head -1)
