@@ -93,7 +93,7 @@ export const de: Slownik = {
     przyczepnosc: "Nass\u00adhaftung",
     halas: "Geräusch",
     glebokosc: "Profil\u00adtiefe",
-    krotko: { opor: "Roll\u00adwiderstand", mokry: "Nass\u00adhaftung", halas: "Geräusch", glebokosc: "Profil\u00adtiefe" },
+    krotko: { opor: "Rollwid.", mokry: "Nasshaftung", halas: "Geräusch", glebokosc: "Profiltiefe" },
     brakEU: "Der Katalog nennt keine Werte des EU-Reifenlabels",
     brakGlebokosci: " und keine Profiltiefe",
     brakDanych: "keine Angabe",

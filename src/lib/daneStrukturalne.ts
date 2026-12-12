@@ -3,6 +3,7 @@
 import type { Model } from "@/dane/modele";
 import { opisDanych } from "@/dane/tlumaczenia";
 import type { Jezyk } from "@/i18n/jezyki";
+import { JEZYKI } from "@/i18n/jezyki";
 import { GLOWNA, LISTA } from "@/i18n/sciezki";
 import { slownik } from "@/i18n/slownik";
 import { adres } from "@/lib/seo";
@@ -24,7 +25,7 @@ export function jsonLdGlowna(j: Jezyk) {
         name: STRONA.nazwa,
         alternateName: "Well Plus",
         url: `${STRONA.url}/`,
-        inLanguage: j,
+        inLanguage: [...JEZYKI],
         publisher: { "@id": ID_IMPORTERA },
       },
       {
