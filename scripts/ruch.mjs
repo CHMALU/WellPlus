@@ -1,6 +1,7 @@
 // Ruch i nagłówek: klatki animacji (zmiana modelu, przejście podstrony, nagłówek po przewinięciu) + testy:
 // kotwice nie chowają się pod przyklejonym nagłówkiem (desktop i telefon), wybór modelu z klawiatury,
-// brak ruchu przy prefers-reduced-motion. Wynik: klatki w <katalog>, linie „ok”/„BŁĄD”, kod wyjścia 1 przy błędzie.
+// brak ruchu przy prefers-reduced-motion; wersje en/de (lang, kotwice, wybór modelu, przełącznik języka do
+// odpowiednika strony, przejście podstrony). Wynik: klatki w <katalog>, linie „ok”/„BŁĄD”, kod wyjścia 1 przy błędzie.
 //   node scripts/ruch.mjs [adres=http://localhost:8091] [katalog=docs/ruch]
 // Uruchamiaj przez ciezkie.slice (CLAUDE.md). Jedna przeglądarka.
 import { mkdir } from "node:fs/promises";
@@ -76,8 +77,9 @@ for (const [widok, w, h] of [
 
   // Kotwice: cel nie chowa się pod nagłówkiem (link w nagłówku i szybki wybór osi).
   const wysNaglowka = await strona.evaluate(() => document.querySelector("header").getBoundingClientRect().height);
+  // Na telefonie nagłówek nie ma linków „Modele” i „Kontakt” (miejsce na przełącznik języka).
   for (const [opis, klik, cel] of [
-    ["Modele (nagłówek)", 'header a[href="/#modele"]', "#modele-tytul"],
+    ...(widok === "desktop" ? [["Modele (nagłówek)", 'header a[href="/#modele"]', "#modele-tytul"]] : []),
     ["szybki wybór: napędowa", 'a[href="#power-d"]', "#modele"],
     ...(widok === "desktop" ? [["Kontakt (nagłówek)", 'header a[href="/#kontakt"]', "#kontakt-tytul"]] : []),
   ]) {
@@ -127,6 +129,34 @@ for (const [widok, w, h] of [
   const wejscie = await s2.evaluate(() => getComputedStyle(document.querySelector(".wejscie")).animationName);
   wynik(czas < 0.01 && wejscie === "none", `${widok}: reduced motion — scena ${czas}s, wejście sekcji: ${wejscie}`);
   await ciche.close();
+
+  // Wersje językowe: /de (lang, kotwica z nagłówka, szybki wybór), przełącznik z /opony-ciezarowe/power-s na EN
+  // (odpowiednik strony, pełne wczytanie), przejście podstrony w obrębie /en.
+  await strona.goto(baza + "/de", { waitUntil: "networkidle" });
+  wynik((await strona.evaluate(() => document.documentElement.lang)) === "de", `${widok}: /de ma <html lang="de">`);
+  for (const [opis, klik, cel] of [
+    ...(widok === "desktop" ? [["/de Modelle (nagłówek)", 'header a[href="/de#modelle"]', "#modele-tytul"]] : []),
+    ["/de szybki wybór: Antriebsachse", 'a[href="#power-d"]', "#modelle"],
+  ]) {
+    await strona.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await strona.click(klik);
+    await strona.waitForTimeout(1200);
+    const top = await strona.evaluate((s) => document.querySelector(s).getBoundingClientRect().top, cel);
+    wynik(top >= wysNaglowka - 1 && top < h / 2, `${widok}: ${opis} → ${cel} na ${Math.round(top)} px`);
+  }
+  const wybranyDe = await strona.getAttribute('[role="tab"][aria-selected="true"]', "id");
+  wynik(wybranyDe === "zakladka-power-d", `${widok}: /de#power-d wybiera POWER D (${wybranyDe})`);
+  await strona.goto(baza + "/opony-ciezarowe/power-s", { waitUntil: "networkidle" });
+  await strona.click('header a[hreflang="en"]');
+  await strona.waitForURL("**/en/truck-tyres/power-s");
+  const poZmianie = await strona.evaluate(() => [
+    document.documentElement.lang,
+    document.querySelector('header [aria-current="page"][hreflang]')?.getAttribute("hreflang"),
+  ]);
+  wynik(poZmianie.join() === "en,en", `${widok}: PL → EN prowadzi do /en/truck-tyres/power-s (lang, aktywny: ${poZmianie.join(", ")})`);
+  await klatki(strona, `przejscie-strony-en-${widok}`, () => strona.click('header a[href="/en/truck-tyres"]'), { x: 0, y: 0, width: w, height: h }, [0, 160, 400]);
+  await strona.waitForURL("**/en/truck-tyres");
+  wynik(true, `${widok}: przejście na /en/truck-tyres`);
   await kontekst.close();
 }
 
