@@ -39,7 +39,8 @@ export const cale = (obrecz: string) => `${obrecz.replace(".", ",")}″`;
 /** Zakres średnic obręczy modelu, np. „17,5–22,5″”. */
 export function zakresObreczy(rozmiary: Rozmiar[]) {
   const sr = [...new Set(rozmiary.map((r) => r.rozmiar.split("R")[1]))].sort((a, b) => parseFloat(a) - parseFloat(b));
-  return sr.length === 1 ? cale(sr[0]) : `${sr[0].replace(".", ",")}–${cale(sr.at(-1)!)}`;
+  // U+2060 (word joiner) po półpauzie: zakres nie łamie się na „17,5–” / „22,5″”.
+  return sr.length === 1 ? cale(sr[0]) : `${sr[0].replace(".", ",")}–\u2060${cale(sr.at(-1)!)}`;
 }
 
 /** Kotwica wiersza rozmiaru: „315/80R22.5” → „r-315-80r22-5”. */

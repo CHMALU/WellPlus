@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkNawigacji } from "@/components/LinkNawigacji";
 import { NaglowekPrzyklejony } from "@/components/NaglowekPrzyklejony";
 import { IMPORTER } from "@/lib/strona";
 
@@ -25,9 +26,7 @@ export function Naglowek() {
           <ul className="flex gap-5 font-marka text-[0.9375rem] font-medium sm:gap-7">
             {LINKI.map((l) => (
               <li key={l.href} className={l.tylkoSzerokie ? "max-sm:hidden" : undefined}>
-                <Link href={l.href} className="inline-block py-2 underline-offset-[6px] hover:text-marka hover:underline">
-                  {l.tekst}
-                </Link>
+                <LinkNawigacji href={l.href}>{l.tekst}</LinkNawigacji>
               </li>
             ))}
           </ul>

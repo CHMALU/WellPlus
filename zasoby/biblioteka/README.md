@@ -40,5 +40,6 @@ publikowanym na well-plus.pl).
   najlepszym materiałem (decyzja 9 z listy v1).
 
 **Użycie w v2 (2026-12-12):** panoramy z katalogu trafiły do `zasoby/obrazy/` (`trasa-*`, `budowa-*`) po obróbce
-`scripts/grafit.py`: odcienie niebieskie i fioletowe zmienione w grafit, czerwień i ciepłe barwy bez zmian
-(fioletowy filtr katalogu gryzł się z czerwienią i różem marki; ocena niezależnego przeglądu). Oryginały są tutaj.
+`scripts/szarosc.py` (od 12.12 wieczorem): czysta, neutralna szarość z lekko podniesionym kontrastem; czerwień marki
+tylko w interfejsie. Wcześniej `scripts/grafit.py` (fiolet → grafit, czerwień bez zmian): przegląd ocenił czerwoną
+kabinę na szarym tle jako „color splash”, a ciepły ton jako mętny. Oryginały są tutaj.

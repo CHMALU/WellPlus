@@ -49,13 +49,9 @@ function PanelModelu({ m, pierwszy }: { m: Model; pierwszy: boolean }) {
   const liczba = new Set(m.rozmiary.map((r) => r.rozmiar)).size;
   const dwie = m.zdjecia.length > 1;
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-center md:gap-14 lg:gap-20">
-      {/* Scena: opona (albo dwa warianty bieżnika) na białym kole, cień na podłodze; wjeżdża przy zmianie modelu. */}
-      <div className="relative flex h-[18rem] items-end justify-center gap-4 sm:h-[24rem] sm:gap-8 lg:h-[28rem]">
-        <span
-          aria-hidden="true"
-          className="absolute top-[46%] left-1/2 aspect-square h-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-bialy"
-        />
+    <div className="grid gap-8 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-14 lg:gap-20">
+      {/* Scena: opona (albo dwa warianty bieżnika) na białej karcie, cień na podłodze; wjeżdża przy zmianie modelu. */}
+      <div className="scena relative flex h-[18rem] items-end justify-center gap-4 rounded-karta bg-bialy px-4 pt-6 sm:h-[24rem] sm:gap-8 sm:px-8 lg:h-[28rem]">
         <span
           aria-hidden="true"
           className="absolute bottom-[1.6rem] left-1/2 h-6 w-[70%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(60_10_15/0.22),transparent)] sm:bottom-[1.9rem]"
@@ -73,7 +69,7 @@ function PanelModelu({ m, pierwszy }: { m: Model; pierwszy: boolean }) {
           </figure>
         ))}
       </div>
-      <div className="scena-tekst">
+      <div className="scena-tekst md:pt-10 lg:pt-14">
         <h3 className="font-marka text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] leading-none tracking-[-0.02em] text-marka">{m.nazwa}</h3>
         <p className="mt-3 text-wiekszy">
           Opona na {OS_NA[m.os]}, {liczba === 1 ? "1 rozmiar" : rozmiarow(m.rozmiary)} na obręcze{" "}
@@ -172,9 +168,11 @@ export default function StronaGlowna() {
             {/* Liczby z danych (src/dane/modele.ts), nie wpisane ręcznie. */}
             <p className="max-w-[46ch] text-wiekszy">
               {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])} na oś prowadzącą, napędową, naczepę
-              i&nbsp;do jazdy w&nbsp;terenie, {rozmiarow(liczbaRozmiarow)} na obręcze {obrecze[0].replace(".", ",")}–
-              {cale(obrecze.at(-1)!)}
-              {MODELE.every((m) => m.mPlusS && m.pmsf) ? ", każdy z oznaczeniami M+S i 3PMSF" : ""}. Do Polski
+              i&nbsp;do jazdy w&nbsp;terenie, {rozmiarow(liczbaRozmiarow)} na obręcze{" "}
+              <span className="whitespace-nowrap">
+                {obrecze[0].replace(".", ",")}–{cale(obrecze.at(-1)!)}
+              </span>
+              {MODELE.every((m) => m.mPlusS && m.pmsf) ? ", każdy z\u00a0oznaczeniami M+S i\u00a03PMSF" : ""}. Do Polski
               sprowadza je {sierotki(IMPORTER.nazwa)} z&nbsp;Żar.
             </p>
             <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -250,34 +248,28 @@ export default function StronaGlowna() {
                     {ZASTOSOWANIE_NAZWA[z.klucz]}
                   </h3>
                   <p className="mt-2 text-cichy">{z.zdanie}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
+                  {/* Opony grupy jako linki do stron modeli (zdjęcie + nazwa), też na telefonie. */}
+                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-4">
                     {modele.map((m) => (
                       <li key={m.slug}>
                         <Link
                           href={`/opony-ciezarowe/${m.slug}`}
                           title={`${m.nazwa}: ${OS_NAZWA[m.os]}`}
-                          className="inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna px-4 font-marka font-medium text-marka hover:border-marka hover:bg-marka hover:text-bialy"
+                          className="group flex flex-col items-center gap-2 font-marka font-medium text-marka"
                         >
-                          {m.nazwa}
+                          <Obraz
+                            nazwa={m.zdjecia[0].obraz}
+                            alt=""
+                            sizes="5rem"
+                            className="h-24 w-auto drop-shadow-[0_10px_8px_rgb(60_10_15/0.18)] transition-[translate] duration-200 group-hover:-translate-y-1"
+                          />
+                          <span className="underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-marka">
+                            {m.nazwa}
+                          </span>
                         </Link>
                       </li>
                     ))}
                   </ul>
-                </div>
-                {/* Opony grupy stoją na dolnej krawędzi zdjęcia, pod płytą (desktop): przechodzą przez krawędź. */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-10 -bottom-12 hidden items-end gap-3 md:flex"
-                >
-                  {modele.map((m) => (
-                    <Obraz
-                      key={m.slug}
-                      nazwa={m.zdjecia[0].obraz}
-                      alt=""
-                      sizes="8rem"
-                      className="h-44 w-auto drop-shadow-[0_18px_18px_rgb(0_0_0/0.35)] lg:h-52"
-                    />
-                  ))}
                 </div>
               </article>
             );

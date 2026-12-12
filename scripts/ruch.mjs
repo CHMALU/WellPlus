@@ -27,16 +27,24 @@ const wynik = (ok, opis) => {
   if (!ok) bledy++;
 };
 
-/** Klatki z jednego zdarzenia: zrzuty obszaru co kilkadziesiąt ms, sklejone w jeden pas. */
-async function klatki(strona, nazwa, akcja, obszar, czasy = [0, 90, 180, 300, 450, 800]) {
+/** Klatki z jednego zdarzenia: zrzuty obszaru w podanych chwilach (ms czasu animacji), sklejone w jeden pas.
+ *  Animacje są spowolnione 5× (CDP Animation.setPlaybackRate), bo sam zrzut trwa ~100 ms i bez tego czasy klatek
+ *  byłyby fikcją. */
+const ZWOLNIENIE = 5;
+async function klatki(strona, nazwa, akcja, obszar, czasy = [0, 80, 160, 260, 400, 700]) {
+  const cdp = await strona.context().newCDPSession(strona);
+  await cdp.send("Animation.enable");
+  await cdp.send("Animation.setPlaybackRate", { playbackRate: 1 / ZWOLNIENIE });
   const obrazy = [];
   const start = Date.now();
   await akcja();
   for (const t of czasy) {
-    const czekaj = start + t - Date.now();
+    const czekaj = start + t * ZWOLNIENIE - Date.now();
     if (czekaj > 0) await strona.waitForTimeout(czekaj);
     obrazy.push(await strona.screenshot({ clip: obszar, animations: "allow" }));
   }
+  await cdp.send("Animation.setPlaybackRate", { playbackRate: 1 });
+  await cdp.detach();
   const skala = 360 / obszar.width;
   const w = Math.round(obszar.width * skala);
   const h = Math.round(obszar.height * skala);
@@ -103,7 +111,7 @@ for (const [widok, w, h] of [
   // Przejście podstrony (React ViewTransition): klatki całego ekranu po kliknięciu „Rozmiary”.
   await strona.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await strona.waitForTimeout(300);
-  await klatki(strona, `przejscie-strony-${widok}`, () => strona.click('header a[href="/opony-ciezarowe"]'), { x: 0, y: 0, width: w, height: h }, [0, 60, 140, 240, 400]);
+  await klatki(strona, `przejscie-strony-${widok}`, () => strona.click('header a[href="/opony-ciezarowe"]'), { x: 0, y: 0, width: w, height: h }, [0, 80, 160, 260, 400]);
   await strona.waitForURL("**/opony-ciezarowe");
   wynik(true, `${widok}: przejście na /opony-ciezarowe`);
 

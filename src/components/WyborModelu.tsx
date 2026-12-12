@@ -14,21 +14,28 @@ type Model = {
 
 /**
  * Wybór bieżnika: wszystkie opony stoją na „półce” w jednej skali (wybór = zakładka), pod nią scena wybranego
- * modelu. Bez automatu i paska czasu: model zmienia się tylko na kliknięcie. Zmiana ma kierunek: opona wjeżdża
- * z tej strony, po której stał wybrany model (CSS `.scena-opona` + `--kierunek`), wskaźnik pod półką przesuwa się
- * do wybranej opony. Wszystko bez ruchu przy prefers-reduced-motion (globals.css). Panele renderuje serwer.
+ * modelu. Bez automatu i paska czasu: model zmienia się tylko na kliknięcie. Zmiana ma kierunek: poprzedni model
+ * wyjeżdża w jedną stronę, nowy wjeżdża z tej, po której stał na półce (`.panel-wchodzi`/`.panel-wychodzi` +
+ * `--kierunek` w globals.css), wskaźnik pod półką jedzie do wybranej opony. Panele leżą w jednej komórce siatki
+ * (wysokość = najwyższy panel, nic pod sekcją nie skacze); nieaktywne są niewidoczne i `inert`. Wszystko bez ruchu
+ * przy prefers-reduced-motion. Panele renderuje serwer (cała treść w HTML).
  */
 export function WyborModelu({ modele, children }: { modele: Model[]; children: React.ReactNode }) {
   const panele = Children.toArray(children);
   const [aktywny, ustawAktywny] = useState(0);
   const [kierunek, ustawKierunek] = useState(1);
+  /** Poprzedni model (wyjeżdża); null przed pierwszą zmianą: pierwszy panel stoi bez animacji. */
+  const [poprzedni, ustawPoprzedni] = useState<number | null>(null);
   const korzen = useRef<HTMLDivElement>(null);
   const przyciski = useRef<(HTMLButtonElement | null)[]>([]);
 
   const wybierz = useCallback((i: number, fokus = false) => {
     const n = (i + modele.length) % modele.length;
     ustawAktywny((a) => {
-      if (n !== a) ustawKierunek(n > a ? 1 : -1);
+      if (n !== a) {
+        ustawKierunek(n > a ? 1 : -1);
+        ustawPoprzedni(a);
+      }
       return n;
     });
     if (fokus) przyciski.current[n]?.focus();
@@ -75,12 +82,12 @@ export function WyborModelu({ modele, children }: { modele: Model[]; children: R
           >
             <span
               aria-hidden="true"
-              className="flex h-20 items-end transition-[translate,opacity] duration-300 ease-out group-hover:-translate-y-1 group-aria-selected:-translate-y-2 sm:h-28 md:h-36 [&_img]:h-full [&_img]:w-auto"
+              className="flex h-20 items-end opacity-55 transition-[translate,opacity] duration-300 ease-out group-hover:-translate-y-1 group-hover:opacity-90 group-aria-selected:-translate-y-2 group-aria-selected:opacity-100 sm:h-28 md:h-36 [&_img]:h-full [&_img]:w-auto"
             >
               {m.miniatura}
             </span>
             <span className="mt-3 block font-marka text-maly leading-tight text-cichy">
-              POWER
+              <span className="max-sm:sr-only">POWER </span>
               <span className="block text-[1.25rem] font-semibold text-tekst transition-colors group-hover:text-marka group-aria-selected:text-marka md:text-[1.5rem]">
                 {m.kod}
               </span>
@@ -98,19 +105,29 @@ export function WyborModelu({ modele, children }: { modele: Model[]; children: R
         </span>
       </div>
 
-      {panele.map((p, i) => (
-        <div
-          key={modele[i].id}
-          id={`panel-${modele[i].id}`}
-          role="tabpanel"
-          aria-labelledby={`zakladka-${modele[i].id}`}
-          tabIndex={0}
-          hidden={i !== aktywny}
-          className="pt-10 md:pt-14"
-        >
-          {p}
-        </div>
-      ))}
+      <div className="grid pt-10 md:pt-14">
+        {panele.map((p, i) => (
+          <div
+            key={modele[i].id}
+            id={`panel-${modele[i].id}`}
+            role="tabpanel"
+            aria-labelledby={`zakladka-${modele[i].id}`}
+            tabIndex={i === aktywny ? 0 : -1}
+            inert={i !== aktywny}
+            className={`[grid-area:1/1] ${
+              i === aktywny
+                ? poprzedni === null
+                  ? ""
+                  : "panel-wchodzi"
+                : i === poprzedni
+                  ? "panel-wychodzi invisible"
+                  : "invisible"
+            }`}
+          >
+            {p}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
