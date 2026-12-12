@@ -6,12 +6,16 @@
 - `src/app/` — `page.tsx` (główna), `opony-ciezarowe/page.tsx` (wszystkie rozmiary),
   `opony-ciezarowe/[model]/page.tsx` (szablon modelu), `not-found.tsx`, `sitemap.ts`, `robots.ts`,
   `layout.tsx` (font Barlow, meta, nagłówek, stopka), `globals.css` (tokeny `@theme`).
-- `src/components/` — `ModeleRzad` (rząd opon na głównej), `TabelaRozmiarow` (tabela, na telefonie wiersze),
+- `src/components/` — `PrzelacznikModeli` (zakładki modeli na głównej, klient, pasek czasu), `OponaNaKole`
+  (opona na białej karcie), `TabelaRozmiarow` (tabela, na telefonie wiersze),
   `KatalogRozmiarow` (filtr osi, klient), `Kontakt`, `Legenda`, `KlasaEU`, `Obraz` (`<picture>` AVIF/WebP),
   `Naglowek`, `Stopka`.
 - `scripts/` — `obrazy.mjs` (sharp), `po-buildzie.mjs` (linki, title, description, canonical, h1),
   `apache-test.sh` (Docker httpd + test `.htaccess`), `zrzuty.mjs` (Playwright + axe), `og.py` (OG i ikony),
   `wdrozenie.sh` (wydania, kopia, powrót, `--dry-run`).
 - `public/.htaccess` — adresy bez `.html`, 301 ze starych adresów, cache, 404.
-- `zasoby/` — obrazy źródłowe (opony z katalogu PDF, zdjęcie siedziby), logo i znak marki.
+- `zasoby/` — obrazy źródłowe (opony z katalogu PDF, zdjęcia z katalogu 2023, zdjęcie siedziby), logo i znak marki;
+  `zasoby/biblioteka/` — biblioteka materiałów marki (największe oryginały, opisane źródła w `README.md`).
+- `docs/porownanie/` — porównanie trzech wersji (stara, v1, v2): `index.html` + zrzuty; `scripts/porownanie.sh`
+  (podgląd na portach 8101–8103) i `scripts/porownanie.mjs` (zrzuty).
 - `docs/` — `SPEC.md`, `PLAN.md`, `design/kierunek.md`, `zrzuty/`, `lighthouse/`.

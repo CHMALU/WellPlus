@@ -72,7 +72,7 @@ function PanelModelu({ m, pierwszy }: { m: Model; pierwszy: boolean }) {
           </Link>
           <a
             href={KATALOG_PDF.href}
-            className="font-marka font-medium text-marka underline decoration-2 underline-offset-[6px] hover:text-marka-ciemna"
+            className="font-marka font-medium underline decoration-marka decoration-2 underline-offset-[6px] hover:text-marka-ciemna"
           >
             Katalog (PDF)
           </a>

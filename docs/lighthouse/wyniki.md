@@ -14,3 +14,9 @@
 | nowa | http://localhost:8091/opony-ciezarowe/power-s | desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 | Total size was 629 KiB |
 | nowa (lokalnie, po poprawkach) | http://localhost:8091/opony-ciezarowe/power-s | telefon | 100 | 100 | 100 | 100 | 1.4 s | 0 | Total size was 621 KiB |
 | nowa (lokalnie, po poprawkach) | http://localhost:8091/opony-ciezarowe/power-s | desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | Total size was 631 KiB |
+| v2 2026-12-12 | http://localhost:8091/ | telefon | 69 | 100 | 100 | 100 | 2.1 s | 0 | Total size was 753 KiB |
+| v2 2026-12-12 | http://localhost:8091/ | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 877 KiB |
+| v2 2026-12-12 | http://localhost:8091/opony-ciezarowe/power-d | telefon | 86 | 100 | 100 | 100 | 1.8 s | 0 | Total size was 765 KiB |
+| v2 2026-12-12 | http://localhost:8091/opony-ciezarowe/power-d | desktop | 99 | 100 | 100 | 100 | 0.8 s | 0 | Total size was 791 KiB |
+| v2 2026-12-12 | http://localhost:8091/opony-ciezarowe | telefon | 84 | 100 | 100 | 100 | 1.5 s | 0 | Total size was 665 KiB |
+| v2 2026-12-12 | http://localhost:8091/opony-ciezarowe | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 697 KiB |

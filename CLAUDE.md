@@ -27,5 +27,10 @@ Swapping one default for another (cream -> sage, cards -> zero-radius hairlines)
 Every visual decision must trace to this project's design direction; ask when it does not.
 A report that something is fixed is not evidence: verify with a screenshot, a scan or a test.
 
-Wyjątki projektu: kolory klas etykiety UE (A–E) tylko przy wartościach etykiety; czerwień marki (#e60013 z logo)
-dla akcji i oznaczeń modelu, nie dla błędów.
+Wyjątki projektu (v2, `docs/design/kierunek.md`): charakter starej strony z 2023 zachowany na prośbę właściciela:
+ciepła biel z różowym tintem, Poppins 400 w nagłówkach (Barlow w tekście i tabelach), rama zdjęcia na pierwszym
+ekranie z zaokrąglonym dołem i czerwoną krawędzią, opona na białej karcie z cieniem (cień tylko na kartach leżących na zdjęciu albo nad sekcją),
+zakładki-pigułki w czerwonym pasku. Promienie według ról: pigułka (przyciski, chipy, zakładki), karta 28, pole 12,
+klasa 3; 0 tylko w tabelach. Jeden ruch: pasek czasu przełącznika modeli (pauza, poza ekranem stoi, reduced motion).
+Kolory klas etykiety UE (A–E) tylko przy wartościach etykiety; czerwień marki (#e60013 z logo) dla akcji
+i oznaczeń modelu, nie dla błędów.

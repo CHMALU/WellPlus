@@ -74,3 +74,5 @@ do importera, **pobrać** katalog.
 - 2026-12-11: kontakt jasny (`#f2f1ef`), bo stał tuż nad ciemną stopką i zlewał się z nią.
 - 2026-12-12 (v2): powrót do charakteru starej strony (powyżej), zdjęcia z biblioteki `zasoby/biblioteka/`,
   Poppins + Barlow (Poppins bez cyfr tabelarycznych), promienie według ról zamiast 2–6 px.
+- 2026-12-12 (v2): na telefonie zakładki pokazują sam kod bieżnika (S, D, T, A, D+), nazwa dostępna pełna;
+  pięć pełnych nazw nie mieści się w 390 px bez przewijania.
