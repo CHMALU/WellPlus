@@ -2,7 +2,7 @@
 
 import { Children, useCallback, useEffect, useRef, useState } from "react";
 
-type Zakladka = { id: string; nazwa: string; opis: string; /** Krótka etykieta na telefon (część nazwy). */ krotka?: string };
+type Zakladka = { id: string; nazwa: string; opis: string };
 
 const CYKL_MS = 7000;
 
@@ -58,6 +58,15 @@ export function PrzelacznikModeli({
     return () => obs.disconnect();
   }, []);
 
+  // Na wąskim ekranie pasek zakładek przewija się w poziomie: aktywna zakładka zawsze widoczna (bez przewijania strony).
+  useEffect(() => {
+    const b = przyciski.current[aktywny];
+    const pasek = b?.parentElement;
+    if (!b || !pasek || pasek.scrollWidth <= pasek.clientWidth) return;
+    const plynnie = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pasek.scrollTo({ left: b.offsetLeft - (pasek.clientWidth - b.offsetWidth) / 2, behavior: plynnie ? "smooth" : "auto" });
+  }, [aktywny]);
+
   const wybierz = useCallback(
     (i: number, fokus = false) => {
       const n = (i + zakladki.length) % zakladki.length;
@@ -95,7 +104,7 @@ export function PrzelacznikModeli({
           role="tablist"
           aria-label="Modele WellPlus"
           onKeyDown={klawisze}
-          className="flex min-w-0 flex-1 gap-1 rounded-pigulka bg-marka p-1.5 sm:flex-none"
+          className="relative flex min-w-0 flex-1 gap-1 overflow-x-auto rounded-pigulka bg-marka p-1.5 [scrollbar-width:none] sm:flex-none"
         >
           {zakladki.map((z, i) => (
             <button
@@ -110,18 +119,11 @@ export function PrzelacznikModeli({
               aria-controls={`panel-${z.id}`}
               tabIndex={i === aktywny ? 0 : -1}
               onClick={() => wybierz(i)}
-              className="relative min-h-11 min-w-11 flex-1 overflow-hidden rounded-pigulka px-3 font-marka sm:flex-none text-[0.9375rem] font-medium whitespace-nowrap text-bialy hover:bg-marka-ciemna aria-selected:bg-bialy aria-selected:text-marka sm:px-4"
+              className="relative min-h-11 shrink-0 overflow-hidden rounded-pigulka px-3.5 font-marka text-[0.9375rem] font-medium whitespace-nowrap text-bialy hover:bg-marka-ciemna aria-selected:bg-bialy aria-selected:text-marka sm:px-4"
             >
-              {z.krotka ? (
-                <>
-                  {/* Na telefonie widać sam kod bieżnika (S, D…); nazwa dostępna zawiera go w całości. */}
-                  <span aria-hidden="true" className="sm:hidden">
-                    {z.krotka}
-                  </span>
-                  <span className="max-sm:sr-only">{z.nazwa}</span>
-                </>
-              ) : (
-                z.nazwa
+              {z.nazwa}
+              {i === aktywny && automat && (
+                <span aria-hidden="true" className="absolute inset-x-3 bottom-1 h-[3px] rounded-pigulka bg-marka/20" />
               )}
               {i === aktywny && automat && (
                 <span

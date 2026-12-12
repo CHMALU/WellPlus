@@ -128,7 +128,7 @@ export default async function StronaModelu({ params }: Props) {
       </div>
 
       {/* Zdjęcie z katalogu dla zastosowania modelu: pas z zaokrąglonymi rogami, nachodzi na sekcję tabeli. */}
-      <div className="mx-auto max-w-strona px-3 md:px-8">
+      <div className="mx-auto max-w-strona px-5 md:px-8">
         <figure className="relative overflow-hidden rounded-karta">
           <Obraz nazwa={zdjecie.obraz} alt={zdjecie.alt} sizes="(min-width: 76rem) 72rem, 96vw" className="h-44 w-full object-cover sm:h-64 md:h-80" />
           <figcaption className="absolute bottom-3 left-4 rounded-pigulka bg-noc/75 px-3 py-1 text-maly text-noc-tekst">
@@ -148,7 +148,7 @@ export default async function StronaModelu({ params }: Props) {
               `, ${pozycji(wiersze.length)}: ten sam rozmiar bywa w\u00a0kilku wersjach PR i\u00a0indeksu`}
             .
           </p>
-          <div className="rounded-karta bg-bialy px-4 py-3 md:px-7 md:py-5">
+          <div className="md:rounded-karta md:bg-bialy md:px-7 md:py-5">
             <TabelaRozmiarow wiersze={wiersze} podpis={`Rozmiary opony WellPlus ${m.nazwa}`} zWariantem={zWariantem} />
           </div>
           <div className="mt-6 rounded-karta bg-bialy p-6 md:p-8">
@@ -159,7 +159,7 @@ export default async function StronaModelu({ params }: Props) {
             <h2 id="inne" className="text-naglowek">
               Inne modele
             </h2>
-            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {inne.map((x) => (
                 <li key={x.slug}>
                   <Link
@@ -171,7 +171,7 @@ export default async function StronaModelu({ params }: Props) {
                       <Obraz nazwa={x.zdjecia[0].obraz} alt="" sizes="4rem" className="relative h-full w-auto max-w-none" />
                     </span>
                     <span>
-                      <span className="block font-marka font-medium text-marka group-hover:underline">{x.nazwa}</span>
+                      <span className="block font-marka font-medium whitespace-nowrap text-marka group-hover:underline">{x.nazwa}</span>
                       <span className="block text-maly text-cichy">{OS_NAZWA[x.os]}</span>
                     </span>
                   </Link>

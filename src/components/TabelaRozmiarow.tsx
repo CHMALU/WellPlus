@@ -35,7 +35,7 @@ export function TabelaRozmiarow({
   return (
     <table
       role="table"
-      className="w-full border-collapse text-left text-tabela tabular-nums max-md:block md:table-fixed"
+      className="w-full border-collapse text-left font-dane text-tabela tabular-nums max-md:block md:table-fixed"
     >
       <caption className="sr-only">{podpis}</caption>
       <colgroup>
@@ -115,25 +115,27 @@ export function TabelaRozmiarow({
                   <Link href={`/opony-ciezarowe/${r.model.slug}`} className="font-semibold text-marka hover:underline">
                     {r.model.nazwa}
                   </Link>
+                  {/* Na telefonie oś stoi pod nazwą modelu (osobna kolumna osi jest ukryta). */}
+                  <span className="block text-cichy md:hidden">{OS_NAZWA[r.model.os]}</span>
                 </td>
               )}
               {zModelem && r.model && (
                 <td
                   role="cell"
-                  className={`${KOM} max-md:col-span-2 max-md:col-start-3 max-md:row-start-2 max-md:text-right max-md:text-cichy`}
+                  className={`${KOM} max-md:hidden`}
                 >
                   {OS_NAZWA[r.model.os]}
                 </td>
               )}
               <td
                 role="cell"
-                className={`${KOM} max-md:col-span-2 max-md:text-right max-md:text-cichy ${zModelem ? "max-md:col-start-3 max-md:row-start-3" : ""}`}
+                className={`${KOM} max-md:col-span-2 max-md:text-right max-md:text-cichy ${zModelem ? "max-md:col-start-3 max-md:row-start-2" : ""}`}
               >
                 {r.pr}
               </td>
               <td
                 role="cell"
-                className={`${KOM} ${zModelem ? "max-md:col-span-2 max-md:col-start-1 max-md:row-span-2 max-md:row-start-2" : zWariantem ? "max-md:col-span-3" : "max-md:col-span-4"}`}
+                className={`${KOM} ${zModelem ? "max-md:col-span-2 max-md:col-start-1 max-md:row-start-2" : zWariantem ? "max-md:col-span-3" : "max-md:col-span-4"}`}
               >
                 <span className="font-medium whitespace-nowrap">{r.indeks}</span>
                 {r.indeksAlt && <span className="whitespace-nowrap"> ({r.indeksAlt})</span>}

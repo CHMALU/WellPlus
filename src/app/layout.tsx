@@ -5,8 +5,8 @@ import { Stopka } from "@/components/Stopka";
 import { STRONA } from "@/lib/strona";
 import "./globals.css";
 
-// Kierunek v2 (docs/design/kierunek.md): Poppins jak na starej stronie (nagłówki, marka), Barlow do tekstu
-// i tabel (Poppins ma cyfry proporcjonalne). latin-ext = ąćęłńśźż (w latin jest tylko ó).
+// Kierunek v2 (docs/design/kierunek.md): Poppins jak na starej stronie (cała strona), Barlow tylko w danych
+// (tabele, rozmiary; Poppins ma cyfry proporcjonalne). latin-ext = ąćęłńśźż (w latin jest tylko ó).
 const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],

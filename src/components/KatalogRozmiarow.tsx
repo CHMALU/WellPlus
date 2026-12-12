@@ -36,7 +36,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
                 type="button"
                 aria-pressed={os === f}
                 onClick={() => ustawOs(f)}
-                className="min-h-11 rounded-pigulka border border-linia-mocna bg-bialy px-4 font-medium hover:border-tekst aria-pressed:border-tekst aria-pressed:bg-tekst aria-pressed:text-bialy"
+                className="min-h-11 rounded-pigulka border border-linia-mocna bg-bialy px-4 font-medium hover:border-tekst aria-pressed:border-marka aria-pressed:bg-marka aria-pressed:text-bialy"
               >
                 {f === "wszystkie-filtr" ? "wszystkie" : OS_NAZWA[f]}
               </button>
@@ -50,7 +50,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
               <a
                 key={g.obrecz}
                 href={`#${kotwicaObreczy(g.obrecz)}`}
-                className="inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna bg-bialy px-4 font-medium tabular-nums hover:border-tekst"
+                className="inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna bg-bialy px-4 font-dane font-medium tabular-nums hover:border-tekst"
               >
                 {cale(g.obrecz)}
               </a>
@@ -76,7 +76,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
             Obręcz {cale(g.obrecz)}
           </h2>
           {g.wiersze.length ? (
-            <div className="rounded-karta border border-linia bg-bialy px-4 py-2 md:px-6 md:py-4">
+            <div className="md:rounded-karta md:border md:border-linia md:bg-bialy md:px-6 md:py-4">
               <TabelaRozmiarow
                 wiersze={g.wiersze}
                 podpis={`Opony WellPlus na obręcz ${cale(g.obrecz)}`}

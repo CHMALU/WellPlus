@@ -95,23 +95,37 @@ export default function StronaGlowna() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Pierwszy ekran jak w 2023: tekst po lewej, zdjęcie w ramie wiszącej od góry strony po prawej. */}
+      {/* Pierwszy ekran jak w 2023: tekst po lewej, zdjęcie w ramie wiszącej od góry strony po prawej.
+          Na telefonie: hasło i nazwa, pod nimi zdjęcie z kartą osi, potem opis (nazwa marki w pierwszym ekranie). */}
       <section aria-labelledby="tytul" className="mx-auto max-w-strona md:px-8">
-        <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-12 lg:gap-16">
-          <div className="relative md:order-2 md:-mt-[5.25rem]">
-            <div className="overflow-hidden rounded-b-[40px] border-b-[6px] border-marka md:rounded-b-[80px]">
+        <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:grid-rows-[auto_1fr] md:gap-x-12 lg:gap-x-16">
+          <div className="px-5 pt-4 md:col-start-1 md:row-start-1 md:px-0 md:pt-24 lg:pt-32">
+            <p className="flex items-center gap-3 font-marka font-medium">
+              <span aria-hidden="true" className="h-6 w-1 rounded-pigulka bg-marka" />
+              Jeśli opony, to tylko
+            </p>
+            <h1 id="tytul" className="mt-3 text-tytul leading-[0.95] tracking-[-0.03em]">
+              WellPlus
+              <span className="mt-3 block text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] tracking-[-0.01em] text-cichy">
+                opony ciężarowe
+              </span>
+            </h1>
+          </div>
+
+          <div className="relative mt-7 px-5 md:col-start-2 md:row-span-2 md:row-start-1 md:-mt-[5.25rem] md:px-0">
+            <div className="overflow-hidden rounded-t-karta rounded-b-[40px] border-b-[6px] border-marka md:rounded-t-none md:rounded-b-[80px]">
               <Obraz
                 nazwa="hero-ciagnik-w-oponie"
                 alt="Czerwony ciągnik z naczepą na autostradzie, widziany przez wnętrze opony WellPlus POWER S (okładka katalogu 2023)"
-                sizes="(min-width: 76rem) 40rem, (min-width: 48rem) 52vw, 100vw"
+                sizes="(min-width: 76rem) 40rem, (min-width: 48rem) 52vw, 92vw"
                 priorytet
-                className="h-[min(30rem,62vh)] w-full object-cover object-[70%_35%] md:h-[min(46rem,calc(100vh-2rem))]"
+                className="h-[min(21rem,48vh)] w-full object-cover object-[62%_50%] md:h-[min(46rem,calc(100vh-2rem))] md:object-[70%_35%]"
               />
             </div>
             {/* Szybki wybór osi na krawędzi zdjęcia (wzór: karty wejścia Sleep Foundation). */}
             <nav
               aria-labelledby="szybki-wybor"
-              className="relative mx-5 -mt-12 rounded-karta bg-bialy p-5 shadow-karta md:absolute md:bottom-12 md:-left-16 md:m-0 md:w-[19rem]"
+              className="relative mx-4 -mt-10 rounded-karta bg-bialy p-5 shadow-karta md:absolute md:bottom-12 md:-left-16 md:m-0 md:w-[22rem]"
             >
               <h2 id="szybki-wybor" className="font-marka text-wiekszy font-medium">
                 Na jaką oś?
@@ -129,26 +143,15 @@ export default function StronaGlowna() {
                 ))}
               </ul>
             </nav>
-
           </div>
 
-          <div className="px-5 pt-10 pb-14 md:px-0 md:pt-24 md:pb-24 lg:pt-32">
-            <p className="flex items-center gap-3 font-marka font-medium">
-              <span aria-hidden="true" className="h-6 w-1 rounded-pigulka bg-marka" />
-              Jeśli opony, to tylko
-            </p>
-            <h1 id="tytul" className="mt-3 text-tytul leading-[0.95] tracking-[-0.03em]">
-              WellPlus
-              <span className="mt-3 block text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] tracking-[-0.01em] text-cichy">
-                opony ciężarowe
-              </span>
-            </h1>
+          <div className="px-5 pt-8 pb-14 md:col-start-1 md:row-start-2 md:px-0 md:pt-6 md:pb-24">
             {/* Liczby z danych (src/dane/modele.ts), nie wpisane ręcznie. */}
-            <p className="mt-6 max-w-[46ch] text-wiekszy">
+            <p className="max-w-[46ch] text-wiekszy">
               {odmiana(MODELE.length, ["bieżnik", "bieżniki", "bieżników"])} na oś prowadzącą, napędową, naczepę
               i&nbsp;do jazdy w&nbsp;terenie, {rozmiarow(liczbaRozmiarow)} na obręcze {obrecze[0].replace(".", ",")}–
               {cale(obrecze.at(-1)!)}
-              {MODELE.every((m) => m.mPlusS && m.pmsf) ? ", każdy z oznaczeniami M+S i 3PMSF" : ""}. Do Polski
+              {MODELE.every((m) => m.mPlusS && m.pmsf) ? ", każdy z oznaczeniami M+S i 3PMSF" : ""}. Do Polski
               sprowadza je {sierotki(IMPORTER.nazwa)} z&nbsp;Żar.
             </p>
             <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -158,12 +161,12 @@ export default function StronaGlowna() {
               >
                 Dobierz bieżnik
               </a>
-              <a
-                href={IMPORTER.telefony[0].href}
-                className="font-marka font-medium tabular-nums underline decoration-marka decoration-2 underline-offset-[6px] hover:text-marka"
+              <Link
+                href="/opony-ciezarowe"
+                className="font-marka font-medium underline decoration-marka decoration-2 underline-offset-[6px] hover:text-marka"
               >
-                {IMPORTER.telefony[0].wyswietl}
-              </a>
+                Wszystkie rozmiary
+              </Link>
             </p>
           </div>
         </div>
@@ -181,7 +184,6 @@ export default function StronaGlowna() {
               id: m.slug,
               nazwa: m.nazwa,
               opis: OS_NAZWA[m.os],
-              krotka: m.nazwa.replace(/^POWER\s+/, ""),
             }))}
             naglowek={
               <>
@@ -220,7 +222,7 @@ export default function StronaGlowna() {
                     className="h-60 w-full object-cover object-left sm:h-80 md:h-[27rem]"
                   />
                 </div>
-                <div className="relative mx-3 -mt-10 rounded-karta bg-bialy p-6 shadow-karta md:absolute md:top-6 md:right-6 md:m-0 md:w-[23rem] md:p-7">
+                <div className="relative mx-4 -mt-10 rounded-karta bg-bialy p-6 shadow-karta md:absolute md:top-6 md:right-6 md:m-0 md:w-[23rem] md:p-7">
                   <h3 id={`zast-${z.klucz}`} className="font-marka text-[1.5rem] leading-tight first-letter:uppercase">
                     {ZASTOSOWANIE_NAZWA[z.klucz]}
                   </h3>
@@ -261,14 +263,14 @@ export default function StronaGlowna() {
       </section>
 
       {/* Ciemna płyta z rozmiarami i nocnym zdjęciem z katalogu (ciemny kolor użyty drugi raz w stopce). */}
-      <section aria-labelledby="rozmiary-tytul" className="mx-auto max-w-strona px-3 py-16 md:px-8 md:py-24">
+      <section aria-labelledby="rozmiary-tytul" className="mx-auto max-w-strona px-5 py-16 md:px-8 md:py-24">
         <div className="relative overflow-hidden rounded-karta bg-noc text-noc-tekst">
           <div className="absolute inset-y-0 right-0 hidden w-[46%] lg:block">
             <Obraz
               nazwa="trasa-noc"
               alt=""
               sizes="34rem"
-              className="h-full w-full object-cover object-[0%_55%]"
+              className="h-full w-full object-cover object-[15%_55%]"
             />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-noc via-noc/40 to-transparent" />
           </div>
@@ -293,7 +295,7 @@ export default function StronaGlowna() {
                       <li key={r}>
                         <Link
                           href={`/opony-ciezarowe#${kotwicaRozmiaru(r)}`}
-                          className="inline-flex min-h-11 items-center rounded-pigulka border border-noc-cichy/60 px-4 font-medium tabular-nums text-bialy hover:border-bialy hover:bg-bialy hover:text-noc"
+                          className="inline-flex min-h-11 items-center rounded-pigulka border border-noc-cichy/60 px-4 font-dane font-medium tabular-nums text-bialy hover:border-bialy hover:bg-bialy hover:text-noc"
                         >
                           {pokazRozmiar(r)}
                         </Link>

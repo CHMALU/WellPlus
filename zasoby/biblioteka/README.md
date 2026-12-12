@@ -38,3 +38,7 @@ publikowanym na well-plus.pl).
 ## Nie znaleziono
 - Zdjęć opon WellPlus w użyciu u klientów (na aucie, w magazynie importera). Kilka zdjęć telefonem byłoby
   najlepszym materiałem (decyzja 9 z listy v1).
+
+**Użycie w v2 (2026-12-12):** panoramy z katalogu trafiły do `zasoby/obrazy/` (`trasa-*`, `budowa-*`) po obróbce
+`scripts/grafit.py`: odcienie niebieskie i fioletowe zmienione w grafit, czerwień i ciepłe barwy bez zmian
+(fioletowy filtr katalogu gryzł się z czerwienią i różem marki; ocena niezależnego przeglądu). Oryginały są tutaj.

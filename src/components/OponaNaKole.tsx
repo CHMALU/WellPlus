@@ -3,7 +3,8 @@ import { Obraz } from "@/components/Obraz";
 
 /**
  * Opona na białej karcie z cieniem (jak przełącznik na starej stronie), postawiona na kole w tincie marki
- * (wzór: produkt na własnym podkładzie, Sleep Foundation). Przy dwóch wariantach bieżnika obie opony obok siebie.
+ * (wzór: produkt na własnym podkładzie, Sleep Foundation). Przy dwóch wariantach bieżnika obie opony obok siebie,
+ * każda z podpisem pod sobą.
  */
 export function OponaNaKole({
   m,
@@ -16,32 +17,30 @@ export function OponaNaKole({
 }) {
   const dwie = m.zdjecia.length > 1;
   return (
-    <figure className="relative overflow-hidden rounded-karta bg-bialy px-4 pt-8 pb-6 shadow-karta sm:px-6">
+    <div className="relative overflow-hidden rounded-karta bg-bialy px-4 pt-8 pb-5 shadow-karta sm:px-6">
       <span
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 aspect-square w-[78%] -translate-x-1/2 -translate-y-[46%] rounded-full bg-tint"
+        className="absolute top-1/2 left-1/2 aspect-square w-[78%] -translate-x-1/2 -translate-y-[50%] rounded-full bg-tint"
       />
-      <div className={`relative flex items-end justify-center gap-3 sm:gap-4 ${wysokosc}`}>
+      <div className="relative flex justify-center gap-3 sm:gap-4">
         {m.zdjecia.map((z) => (
-          // Pole na oponę: obraz mieści się w nim w całości (dwie opony obok siebie także na telefonie).
-          <div key={z.obraz} className={`flex h-full min-w-0 items-end justify-center ${dwie ? "flex-1 pt-[6%]" : ""}`}>
-            <Obraz
-              nazwa={z.obraz}
-              alt={`Opona WellPlus ${m.nazwa}${z.podpis ? `, bieżnik: ${z.podpis}` : ""}`}
-              sizes={dwie ? "(min-width: 48rem) 12rem, 30vw" : "(min-width: 48rem) 16rem, 45vw"}
-              priorytet={priorytet}
-              className="h-auto max-h-full w-auto max-w-full drop-shadow-[0_20px_16px_rgb(60_10_15/0.22)]"
-            />
-          </div>
+          <figure key={z.obraz} className={`flex min-w-0 flex-col items-center ${dwie ? "flex-1" : ""}`}>
+            {/* Pole na oponę: obraz mieści się w nim w całości (dwie opony obok siebie także na telefonie). */}
+            <div className={`flex w-full items-end justify-center ${wysokosc} ${dwie ? "pt-[6%]" : ""}`}>
+              <Obraz
+                nazwa={z.obraz}
+                alt={`Opona WellPlus ${m.nazwa}${z.podpis ? `, bieżnik: ${z.podpis}` : ""}`}
+                sizes={dwie ? "(min-width: 48rem) 12rem, 40vw" : "(min-width: 48rem) 16rem, 60vw"}
+                priorytet={priorytet}
+                className="h-auto max-h-full w-auto max-w-full drop-shadow-[0_20px_16px_rgb(60_10_15/0.22)]"
+              />
+            </div>
+            {dwie && z.podpis && (
+              <figcaption className="mt-3 rounded-pigulka bg-bialy/80 px-3 text-maly text-cichy">{z.podpis}</figcaption>
+            )}
+          </figure>
         ))}
       </div>
-      {dwie && (
-        <figcaption className="relative mt-3 flex justify-center gap-10 text-maly text-cichy">
-          {m.zdjecia.map((z) => (
-            <span key={z.obraz}>{z.podpis}</span>
-          ))}
-        </figcaption>
-      )}
-    </figure>
+    </div>
   );
 }

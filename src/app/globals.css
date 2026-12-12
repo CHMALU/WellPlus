@@ -31,17 +31,20 @@
   --font-*: initial;
   /* Poppins: krój starej strony, nagłówki i elementy marki. Barlow: tekst i tabele (cyfry tabelaryczne). */
   --font-marka: var(--font-poppins), system-ui, sans-serif;
-  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  /* v2: cała strona w Poppins jak w 2023; Barlow tylko w danych (tabele, rozmiary), bo Poppins nie ma cyfr
+     tabelarycznych (`skan.py font`). */
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-dane: var(--font-barlow), system-ui, sans-serif;
 
   --text-*: initial;
   --text-maly: 0.875rem;
   --text-maly--line-height: 1.4;
   --text-tabela: 0.9375rem;
   --text-tabela--line-height: 1.35;
-  --text-tresc: 1.0625rem;
-  --text-tresc--line-height: 1.55;
-  --text-wiekszy: 1.1875rem;
-  --text-wiekszy--line-height: 1.5;
+  --text-tresc: 1rem;
+  --text-tresc--line-height: 1.65;
+  --text-wiekszy: 1.125rem;
+  --text-wiekszy--line-height: 1.6;
   --text-naglowek: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
   --text-naglowek--line-height: 1.15;
   --text-tytul: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);

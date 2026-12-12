@@ -26,7 +26,7 @@ export default function Rozmiary() {
   return (
     <>
       {/* Nagłówek podstrony: zdjęcie z katalogu w zaokrąglonej ramie i biała płyta z tytułem (wzór: Thaumatec). */}
-      <div className="mx-auto max-w-strona px-3 md:px-8">
+      <div className="mx-auto max-w-strona px-5 md:px-8">
         <div className="relative">
           <div className="overflow-hidden rounded-karta">
             <Obraz
@@ -37,7 +37,7 @@ export default function Rozmiary() {
               className="h-48 w-full object-cover object-[20%_50%] sm:h-64 md:h-[22rem]"
             />
           </div>
-          <div className="relative mx-2 -mt-14 rounded-karta bg-bialy/95 p-6 shadow-karta md:absolute md:right-8 md:bottom-8 md:m-0 md:w-[30rem] md:p-8">
+          <div className="relative mx-4 -mt-14 rounded-karta bg-bialy/95 p-6 shadow-karta md:absolute md:right-8 md:bottom-8 md:m-0 md:w-[30rem] md:p-8">
             <h1 className="text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] leading-[1] tracking-[-0.02em]">Rozmiary opon WellPlus</h1>
             <p className="mt-3">
               Wszystkie opony WellPlus z&nbsp;katalogu producenta 2023. Rozmiar znajdziesz na boku opony, np.
