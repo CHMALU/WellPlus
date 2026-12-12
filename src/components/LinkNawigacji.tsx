@@ -4,13 +4,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /**
- * Link w nagłówku z `aria-current="page"` na swojej podstronie (i jej podstronach). Stan aktywny jest w HTML od
- * razu, więc przy przejściu podstrony nagłówek nie mruga między „najechany” a „zwykły”. Kotwice (`/#…`) nie mają
- * stanu aktywnego.
+ * Link w nagłówku z `aria-current="page"`, gdy bieżąca ścieżka należy do jego działu: `aktywnyDla` to ścieżka
+ * dokładna albo prefiks zakończony „/” (np. „Modele” → strony modeli `/opony-ciezarowe/…`, „Rozmiary” → tylko
+ * `/opony-ciezarowe`). Stan aktywny jest w HTML od razu, więc przy przejściu podstrony nagłówek nie mruga.
  */
-export function LinkNawigacji({ href, children }: { href: string; children: React.ReactNode }) {
+export function LinkNawigacji({
+  href,
+  aktywnyDla,
+  children,
+}: {
+  href: string;
+  aktywnyDla?: string;
+  children: React.ReactNode;
+}) {
   const sciezka = usePathname();
-  const aktywny = !href.includes("#") && (sciezka === href || sciezka.startsWith(`${href}/`));
+  const aktywny = !!aktywnyDla && (aktywnyDla.endsWith("/") ? sciezka.startsWith(aktywnyDla) : sciezka === aktywnyDla);
   return (
     <Link
       href={href}

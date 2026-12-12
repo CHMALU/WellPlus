@@ -19,9 +19,9 @@ export function Naglowek({ j, przelacznikNaGlowna = false }: { j: Jezyk; przelac
   const t = slownik(j);
   const tel = IMPORTER.telefony[0];
   const linki = [
-    { href: naGlownej(j, t.kotwice.modele), tekst: t.uklad.modele, ukryj: "max-md:hidden" },
-    { href: sciezka(j, LISTA), tekst: t.uklad.rozmiary, ukryj: "max-[24.25rem]:hidden" },
-    { href: naGlownej(j, t.kotwice.kontakt), tekst: t.uklad.kontakt, ukryj: "max-lg:hidden" },
+    { href: naGlownej(j, t.kotwice.modele), tekst: t.uklad.modele, ukryj: "max-md:hidden", aktywnyDla: `${sciezka(j, LISTA)}/` },
+    { href: sciezka(j, LISTA), tekst: t.uklad.rozmiary, ukryj: "max-[24.25rem]:hidden", aktywnyDla: sciezka(j, LISTA) },
+    { href: naGlownej(j, t.kotwice.kontakt), tekst: t.uklad.kontakt, ukryj: "max-lg:hidden", aktywnyDla: undefined },
   ];
   return (
     <NaglowekPrzyklejony>
@@ -34,7 +34,9 @@ export function Naglowek({ j, przelacznikNaGlowna = false }: { j: Jezyk; przelac
           <ul className="flex gap-5 font-marka text-[0.9375rem] font-medium sm:gap-7">
             {linki.map((l) => (
               <li key={l.href} className={l.ukryj}>
-                <LinkNawigacji href={l.href}>{l.tekst}</LinkNawigacji>
+                <LinkNawigacji href={l.href} aktywnyDla={l.aktywnyDla}>
+                  {l.tekst}
+                </LinkNawigacji>
               </li>
             ))}
           </ul>

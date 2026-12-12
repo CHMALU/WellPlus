@@ -164,30 +164,33 @@ html {
     opacity: 0;
   }
 }
+/* Czasy (przegląd 2): stare opony z podpisami gasną w 0–160 ms, nowe wchodzą 100–500 ms; tekst przenika w miejscu
+   (stary gaśnie z ease-in, nowy rośnie z ease-out od 90 ms), więc kolumna nigdy nie jest pusta, a obie warstwy
+   naraz są półprzezroczyste tylko przez kilkadziesiąt ms. Ten sam przebieg w obie strony. */
 .panel-wchodzi .scena-opona {
-  animation: opona-wjazd 0.5s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: opona-wjazd 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .panel-wchodzi .scena-opona + .scena-opona {
-  animation-delay: 0.12s;
+  animation-delay: 0.14s;
 }
 .panel-wchodzi .scena-tekst {
-  animation: tekst-wejscie 0.35s 0.15s ease-out both;
+  animation: tekst-wejscie 0.3s 0.09s ease-out both;
 }
 /* Wyjeżdżający panel leży nad nowym, a jego karta sceny jest przezroczysta: nowa (ta sama w tym miejscu) jest pod
    spodem, więc nic nie zasłania wyjeżdżającej opony i nie ma pustej klatki. */
 .panel-wychodzi {
   position: relative;
   z-index: 1;
-  animation: tekst-wyjscie 0.32s linear both;
+  animation: tekst-wyjscie 0.18s linear both;
 }
 .panel-wychodzi .scena {
   background-color: transparent;
 }
 .panel-wychodzi .scena-opona {
-  animation: opona-wyjazd 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+  animation: opona-wyjazd 0.16s cubic-bezier(0.4, 0, 1, 1) both;
 }
 .panel-wychodzi .scena-tekst {
-  animation: tekst-wyjscie 0.12s ease-in both;
+  animation: tekst-wyjscie 0.16s ease-in both;
 }
 
 /* Wejście sekcji przy przewijaniu: animacja sterowana przewijaniem (CSS, bez JS). Bez wsparcia przeglądarki

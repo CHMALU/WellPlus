@@ -86,7 +86,7 @@ export function KatalogRozmiarow({ j, t, grupy }: { j: Jezyk; t: TekstyKatalogu;
             {g.naglowek}
           </h2>
           {g.wiersze.length ? (
-            <div className="md:rounded-karta md:border md:border-linia md:bg-bialy md:px-6 md:py-4">
+            <div className="lg:rounded-karta lg:border lg:border-linia lg:bg-bialy lg:px-6 lg:py-4">
               <TabelaRozmiarow
                 j={j}
                 t={t.tabela}

@@ -139,7 +139,7 @@ export function Model({ j, m }: { j: Jezyk; m: ModelOpony }) {
               `, ${t.model.wersje(pozycji(wiersze.length, j))}`}
             .
           </p>
-          <div className="md:rounded-karta md:bg-bialy md:px-7 md:py-5">
+          <div className="lg:rounded-karta lg:bg-bialy lg:px-7 lg:py-5">
             <TabelaRozmiarow
               j={j}
               t={tekstyTabeli(j)}
