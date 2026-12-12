@@ -26,3 +26,7 @@
 | v2 2026-12-12 powtórka | http://localhost:8091/opony-ciezarowe/power-d | desktop | 100 | 100 | 100 | 100 | 0.8 s | 0 | Total size was 791 KiB |
 | v2 2026-12-12 powtórka | http://localhost:8091/opony-ciezarowe | telefon | 98 | 100 | 100 | 100 | 1.4 s | 0 | Total size was 665 KiB |
 | v2 2026-12-12 powtórka | http://localhost:8091/opony-ciezarowe | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 697 KiB |
+| v2 2026-12-12 en+de | http://localhost:8091/en | telefon | 98 | 100 | 100 | 100 | 2.1 s | 0 | Total size was 933 KiB |
+| v2 2026-12-12 en+de | http://localhost:8091/en | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 894 KiB |
+| v2 2026-12-12 en+de | http://localhost:8091/de/lkw-reifen/power-s | telefon | 94 | 100 | 100 | 100 | 1.7 s | 0 | Total size was 695 KiB |
+| v2 2026-12-12 en+de | http://localhost:8091/de/lkw-reifen/power-s | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 | Total size was 790 KiB |
