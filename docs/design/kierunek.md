@@ -1,57 +1,67 @@
-# Kierunek wizualny: well-plus.pl
+# Kierunek wizualny: well-plus.pl (v2)
 
-Ostatnia zmiana: 2026-12-11. Decyduje: Dawid. **Stan: propozycja tymczasowa** (sesja bez nadzoru; atrybuty
-i referencje do potwierdzenia, lista decyzji w `~/Projects/prywatne/sesje-w-tle/stan/wizytowki.md`).
+Ostatnia zmiana: 2026-12-12. Decyduje: Dawid. **Stan: propozycja tymczasowa** (sesja bez nadzoru; decyzje
+w `~/Projects/prywatne/sesje-w-tle/stan/wizytowki-v2.md`). v1 (gałąź `main`) Dawid ocenił jako gorszą od starej
+strony: „wszystko kwadratowe, bez duszy”. v2 **unowocześnia starą stronę (gałąź `legacy`) zamiast ją zastępować**
+(skill ui-bez-slopu, `odswiezanie.md`) i zachowuje zyski techniczne v1.
 
-## Przedmiot
-- Co to jest i dla kogo: strona marki opon ciężarowych importowanej przez hurtownię z Żar. Czyta ją
-  zaopatrzeniowiec floty, właściciel serwisu albo kierowca, który zobaczył WellPlus w ofercie i sprawdza,
-  czy marka jest poważna i czy ma jego rozmiar. Często na telefonie, na placu albo w warsztacie.
-- Główne zadania: **dobrać** bieżnik do osi; **sprawdzić** rozmiar, indeks i etykietę UE; **zadzwonić** do importera;
-  **pobrać** katalog.
-- Najważniejsza informacja: model → oś → tabela rozmiarów; numer telefonu.
-- Słownictwo i materiały dziedziny (źródło wyróżnika): oznaczenie rozmiaru „315/80 R22.5 156/150L”, osie
-  (prowadząca, napędowa, naczepa), etykieta UE (klasy A–E, dB), symbole M+S i 3PMSF, rendery opon z katalogu
-  producenta, czerwień z logo.
+## Charakter starej strony (2023, zrzuty `docs/porownanie/zrzuty/stara-*`)
+| Element | Jak było | v2: zachowujemy / poprawiamy |
+|---|---|---|
+| Nastrój i kolory | jasno, dużo powietrza, tło biel z różowym tintem (`#fceef0` na 30 %), czerwień marki w pigułkach i podkreśleniach | **zachowujemy**: ciepła biel z tintem czerwieni, czerwień tylko na akcjach i nazwach modeli |
+| Pierwszy ekran | podział: po lewej „Jeśli opony to tylko / WellPlus” i hasło, po prawej wysokie zdjęcie ciężarówki w ramie wiszącej od góry, dół zaokrąglony `0 0 80px 80px`, czerwona krawędź na dole | **zachowujemy** układ i ramę; **poprawiamy**: zdjęcie bez wtopionego tekstu (okładka katalogu 2023 zamiast plakatu z napisami), h1 i fakty w HTML, obraz z priorytetem (LCP było 8 s) |
+| Modele | przełącznik: duża opona na białej karcie z cieniem (r15–20), strzałki, zakładki-pigułki POWER S…D+ pod kartą, po lewej nazwa i cechy | **zachowujemy** przełącznik; **poprawiamy**: wszystkie modele w HTML, zakładki dostępne z klawiatury, jeden zaplanowany ruch (pasek czasu jak w Bezpiecznym Seniorze) z pauzą i reduced-motion |
+| Pismo | Poppins: duże nagłówki w grubości 400, mały szary tekst | **zachowujemy** Poppins 400 na dużych nagłówkach; **poprawiamy**: tekst i tabele w Barlow (Poppins nie ma cyfr tabelarycznych, `skan.py font`: proporcjonalne), kontrast tekstu ≥ 4,5:1 |
+| Kształty | pigułki (r17), karty r15–20, rama zdjęcia z dużym zaokrągleniem, kształty dekoracyjne (siatki kropek, trójkąty, koła) | **zachowujemy** pigułki, karty r24–28, ramę `0 0 80 80`, jedną siatkę kropek przy zdjęciu; trójkąty i koła odpadają (szum) |
+| Sekcje | hero → oferta → „O nas” z kartami-ikonami → mapa → formularz | **poprawiamy**: karty-ikony bez treści i formularz EmailJS odpadają (decyzje v1), mapa = link; dochodzą zdjęcia z katalogu i rozmiary |
+| Ruch | ScrollReveal: treść wjeżdża przy przewijaniu (na zrzutach była niewidoczna) | **poprawiamy**: bez wjazdu treści; jeden ruch w przełączniku modeli |
 
-## Atrybuty
+Zyski v1, które zostają: dane z katalogu (`src/dane/modele.ts`), tabele rozmiarów i filtr, strony modeli,
+SEO i przekierowania 301, wydajność (AVIF/WebP, eksport statyczny), skrypt wdrożenia, polszczyzna.
+
+## Przedmiot (bez zmian od v1)
+Strona marki opon ciężarowych importowanej przez hurtownię z Żar. Czyta ją zaopatrzeniowiec floty, właściciel
+serwisu albo kierowca. Zadania: **dobrać** bieżnik do osi, **sprawdzić** rozmiar i etykietę UE, **zadzwonić**
+do importera, **pobrać** katalog.
+
+## Atrybuty v2
 | Atrybut | W jaki sposób? | Konsekwencja wizualna |
 |---|---|---|
-| rzeczowy jak karta katalogowa | dane są treścią, nie dodatkiem | tabele pierwszoplanowe, cyfry tabelaryczne, krótkie zdania, zero „sekcji zaufania” |
-| warsztatowy, mocny | to opony do ciężarówek, nie kosmetyki | kanciasty grotesk z rodziny znaków drogowych (Barlow), nazwy modeli w czerwieni marki, promienie małe (2–6 px) |
-| lokalny i konkretny | za marką stoi znana firma w Żarach | kontakt z prawdziwym adresem, telefonem i zdjęciem budynku; nazwa importera w nagłówku strony |
-| szybki na telefonie | czytany w terenie | brak wideo i animacji wejścia, obrazy AVIF/WebP, tabela zwija się w wiersze, duże pola dotyku |
+| rozpoznawalna (ta sama marka co w 2023) | układ i kształty starej strony | rama zdjęcia z zaokrąglonym dołem i czerwoną krawędzią, przełącznik modeli, pigułki, Poppins 400 |
+| energiczna, z drogi | zdjęcia marki z katalogu: ciągnik w oponie, trasa nocą, wywrotka na budowie | zdjęcie na 1. ekranie, panoramy w sekcjach, ciemna płyta z nocnym zdjęciem |
+| rzeczowa | dane są treścią | tabele i rozmiary z v1, cyfry tabelaryczne (Barlow), fakty w leadzie |
+| lekka i ciepła | jak stara: dużo powietrza, ciepła biel | tint czerwieni w tle sekcji, karty r24–28, miękki cień tylko pod kartą opony |
 
-## Referencje
-| Referencja | Co bierzemy | Czego nie bierzemy |
+## Referencje v2 (skill ui-bez-slopu `wzorce.md`)
+| Referencja | Co bierzemy | Czego nie |
 |---|---|---|
-| Katalog WellPlus 2023 (PDF producenta) | czerwień marki, rendery opon, układ „model → cechy → tabela” | czerwone paski tabel na całą szerokość, fioletowe zdjęcia w każdej sekcji |
-| Nokian Tyres PL, strona modelu (`wzorce.md` skilla) | wiersz rozmiaru z rozszyfrowanym indeksem („4000/3350 kg, do 120 km/h”), filtr po obręczy | wersaliki z rozstrzałem, wyszukiwarka auta nad produktem |
-| Vredestein PL, katalog | opony w identycznym kadrze i skali, liczba rozmiarów przy modelu | tekst w grafice, „60 Rozmiary” |
-| Polestar UK, siatka modeli | modele rozdzielone liniami 1 px, bez kart i cieni | — |
-| Volvo PL, parametry | duże liczby w grubości regularnej z małą etykietą (modele, rozmiary, obręcze) | pigułki |
-| Dębica, strona modelu | pełna tabela na stronie modelu, na telefonie wiersze | błędy w danych, brak h1 |
-| Znaki drogowe (rodowód kroju Barlow) | czytelność z daleka, wysoka czytelność cyfr w tabelach | stylizacja „drogowa” (pasy, żółto-czarne) |
+| Stara well-plus.pl (gałąź `legacy`) | rama zdjęcia, przełącznik modeli, pigułki, Poppins, tint | wtopiony tekst, szary tekst, ScrollReveal, ikony-karty bez treści |
+| Bezpieczny Senior `/oferta/` | rytm: jasne tła na zmianę, ciemny kolor 2 razy (płyta i stopka); pasek czasu pod aktywnym modułem 7 s z pauzą | cennik |
+| Sleep Foundation | coś na krawędzi hero (karta szybkiego wyboru osi), produkt na kole w kolorze marki, stopka z zaokrągloną górą | modal, rząd statystyk |
+| Thaumatec | produkt wycięty na własnym tle w zaokrąglonej karcie; matowa płyta z tytułem na zdjęciu (podstrona) | 6 × h1 |
+| Rise360 (makieta chmal.pl) | telefon zawsze pod ręką; opona wychodząca poza krawędź płyty | placeholdery liczb |
 
 ## Tokeny (źródło prawdy: `src/app/globals.css`, `@theme`)
-- Kolory: papier `#fafaf9` (chłodna szarość, nie krem), tekst `#1c1917`, tekst cichy `#57534e`, linie `#e7e5e4`,
-  czerwień marki `#e60013` (z logo; 4,8:1 na białym, wystarcza dla tekstu i białego napisu na przycisku),
-  hover `#b8000f`, ciemne tło stopki `#1c1917`, tło sekcji kontaktu `#f2f1ef`. Klasy etykiety UE: skala od zieleni do czerwieni tylko przy literach A–E.
-- Pismo: jeden krój, Barlow 400/500/600 (tekst 16/1.55, tabele 15, cyfry `tabular-nums`, nagłówki 600, duże
-  liczby 400). Wersaliki tylko w nazwach modeli (tak je pisze producent).
-- Odstępy: skala 4/8 (4, 8, 12, 16, 24, 32, 48, 72, 96).
-- Promienie: 2 px (oznaczenia klas, chipy), 6 px (przyciski, obrazy w ramce), 0 (sekcje, tabela).
-- Element podpisowy: **rząd prawdziwych renderów opon** (cała linia modeli obok siebie, podpisane osią) i zapis
-  rozmiaru „315/80 R22.5” jako główny element tabel i wyszukiwarki.
+- Kolory: papier `#fdf9f8` (ciepła biel z tintem czerwieni, jak stara), biały `#ffffff`, tint `#fbefee` (pasma
+  sekcji, koło pod oponą), tekst `#1d1517`, cichy `#5f5457` (≥ 5:1 na papierze), linia `#eadfdf`, czerwień marki
+  `#e60013` (z logo), ciemna czerwień `#b8000f`, noc `#1a1318` (płyta rozmiarów i stopka), tekst nocy `#e8dfe2`.
+- Pismo: Poppins 400/500/600 (nagłówki, nazwy modeli, przyciski, nawigacja) + Barlow 400/500/600 (tekst, tabele,
+  cyfry `tabular-nums`). Duże nagłówki 400, jak na starej stronie.
+- Promienie według ról: pigułka (przyciski, zakładki, chipy rozmiarów), karta 28 (karta opony, płyty, zdjęcia
+  w sekcjach), mały 12 (pola, klasy UE 4), rama hero `0 0 80 80` (telefon `0 0 40 40`), 0 (tabele, linie).
+- Cień: jeden, miękki, tylko pod kartą opony w przełączniku (jak na starej stronie).
+- Element podpisowy: rama zdjęcia z zaokrąglonym dołem i czerwoną krawędzią + przełącznik modeli z oponą na kole.
 
 ## Wyjątki od anty-listy (świadome)
-- Czerwień z logo dla akcji i nazw modeli: to kolor marki.
-- Kolory klas etykiety UE: koduje prawdziwą informację (klasa A–E).
+- Czerwień z logo dla akcji i nazw modeli; kolory klas etykiety UE (jak v1).
+- Mała etykieta z czerwoną kreską nad h1 („Jeśli opony, to tylko”): to hasło marki ze starej strony, występuje raz.
+- Ciemna płyta `#1a1318` z nocnym zdjęciem: kolor wzięty ze zdjęć katalogu, użyty 2 razy (płyta, stopka).
+- Ruch: pasek czasu w przełączniku modeli (jeden zaplanowany ruch, pauza, reduced-motion).
 
 ## Nie tego
-- Ciemnej strony z niebieską poświatą jak stary maxxopony.pl ani „tech” gradientów.
-- Kart z ikonkami „Wykwalifikowana załoga / Zweryfikowani dostawcy” bez treści.
-- Liczników i zmyślonych statystyk, karuzel, animacji przy przewijaniu.
+- Kwadratowych kadrów i szarych pudeł v1; strony bez zdjęcia na pierwszym ekranie.
+- Tekstu wtopionego w grafikę (plakat POWER D tylko jako źródło, na stronie wycinek bez napisów albo wcale).
+- Wjazdu treści przy przewijaniu, karuzel z automatem bez pauzy.
 
 ## Dziennik decyzji
 - 2026-12-11: Barlow (znaki drogowe → transport), cyfry tabelaryczne sprawdzone (`skan.py font`: ma `tnum`).
@@ -62,3 +72,5 @@ i referencje do potwierdzenia, lista decyzji w `~/Projects/prywatne/sesje-w-tle/
 - 2026-12-11: zdjęcia z katalogu producenta (ciężarówki w fioletowym filtrze) nie trafiły na stronę: wyglądają jak
   stock; zostają rendery opon i prawdziwe zdjęcie siedziby importera.
 - 2026-12-11: kontakt jasny (`#f2f1ef`), bo stał tuż nad ciemną stopką i zlewał się z nią.
+- 2026-12-12 (v2): powrót do charakteru starej strony (powyżej), zdjęcia z biblioteki `zasoby/biblioteka/`,
+  Poppins + Barlow (Poppins bez cyfr tabelarycznych), promienie według ról zamiast 2–6 px.
