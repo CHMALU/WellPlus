@@ -5,6 +5,17 @@ statyczny eksport do `out/`, wgrywany na Apache (serwer `chmal`, `~/domains/well
 Spec: `docs/SPEC.md`, plan: `docs/PLAN.md`, mapa plików: `filemap.md`, kierunek wyglądu: `docs/design/kierunek.md`.
 Stara strona: gałąź `legacy` (tag `legacy-2023`).
 
+## Języki (od 2026-12-12)
+- pl bez prefiksu (adresy z 2023 i 301 bez zmian), en `/en` (`/en/truck-tyres/<model>`), de `/de`
+  (`/de/lkw-reifen/<model>`). Root layouty `src/app/(pl)` i `src/app/[lang]` (osobny `<html lang>`), strony
+  w `src/widoki/` z parametrem języka, pliki tras cienkie; 404 w `src/app/global-not-found.tsx` (jedna, pl).
+- Teksty interfejsu: słownik `src/i18n/{pl,en,de}.tsx` (typ `Slownik` w `slownik.tsx`; nowy tekst = klucz we
+  wszystkich trzech, TypeScript pilnuje), adresy `src/i18n/sciezki.ts`, liczebniki `liczebniki.ts`. Tłumaczenia
+  danych opon (cechy, osie, warianty): `src/dane/tlumaczenia.ts`; liczby tylko z `modele.ts`.
+- SEO: `src/lib/seo.ts` (canonical, hreflang z x-default = en, pełny Open Graph), `src/lib/daneStrukturalne.ts`
+  (JSON-LD). `scripts/po-buildzie.mjs` sprawdza lang, hreflang (zwrotność), OG, JSON-LD i sitemap.
+- Polski tekst bez zmian przy pracy nad en/de; EN/DE czeka na native speakera (decyzje w `docs/SPEC.md`).
+
 ## Zasady
 - Nic nie zmyślamy o produktach ani firmie. Dane opon tylko z `src/dane/modele.ts` (źródło w nagłówku pliku).
 - Polszczyzna: „cudzysłowy”, półpauza w zakresach, twarda spacja po jednoliterowych spójnikach i między liczbą

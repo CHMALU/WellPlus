@@ -18,11 +18,13 @@ wygenerowana przez AI (proces: skill `ui-bez-slopu`, kierunek w `docs/design/kie
 - `/opony-ciezarowe/<model>` strona modelu z jednego szablonu i danych (`src/dane/modele.ts`).
 - 404, sitemap.xml, robots.txt, OG, JSON-LD (Organization, Product bez cen).
 - Katalog PDF producenta (2023) do pobrania.
+- Wersje językowe (od 2026-12-12): pl bez prefiksu (adresy bez zmian), en pod `/en` (`/en/truck-tyres`,
+  `/en/truck-tyres/<model>`), de pod `/de` (`/de/lkw-reifen`, `/de/lkw-reifen/<model>`). Przełącznik PL/EN/DE
+  w nagłówku prowadzi do odpowiednika strony; bez automatycznych przekierowań po języku przeglądarki.
 
 ## Poza zakresem
 - Formularz kontaktowy (stary szedł przez EmailJS) — decyzja Dawida; teraz telefon i e-mail.
 - Ceny, sklep, dostępność na stanie.
-- Wersje językowe.
 
 ## Dane i treść
 - Wartości techniczne: katalog producenta 2023 (PDF). Zestaw modeli i opisy: stara strona. Bez rozmiarów
@@ -44,3 +46,23 @@ wygenerowana przez AI (proces: skill `ui-bez-slopu`, kierunek w `docs/design/kie
 - axe (WCAG 2.1 A/AA) bez naruszeń; Lighthouse nowej (lokalnie) i starej (produkcja) w `docs/lighthouse/`.
 - Przegląd skillem ui-bez-slopu (skan + checklista + ocena zrzutów świeżym okiem).
 - Skrypt wdrożenia z `--dry-run` i rollbackiem, sprawdzony na katalogu lokalnym; na serwerze uruchamia Dawid.
+
+## Decyzje do potwierdzenia przez Dawida (wersje językowe, 2026-12-12, przyjęte tymczasowo)
+1. **x-default → en** (`X_DEFAULT` w `src/i18n/jezyki.ts`): przeglądarki w innych językach dostają wersję
+   angielską. Alternatywa: pl.
+2. **Teksty EN i DE do przejrzenia przez native speakera z branży oponiarskiej** (`src/i18n/en.tsx`,
+   `src/i18n/de.tsx`, `src/dane/tlumaczenia.ts`). Cechy en są z katalogu producenta (po angielsku) z poprawioną
+   pisownią, de przetłumaczone z en.
+3. **Przetłumaczone segmenty adresów**: `truck-tyres`, `lkw-reifen`; slug modelu jak w pl. Kotwice też w języku
+   strony (`/en#models`, `/de#modelle`, `#rim-22-5`, `#felge-22-5`); kotwice rozmiarów (`#r-315-80r22-5`)
+   wspólne.
+4. **en/de bez zdania o obsłudze w tych językach**: tylko fakt (importer w Polsce, Żary, telefon i e-mail).
+   Jeśli importer obsługuje klientów po angielsku lub niemiecku, można to dopisać.
+5. **Hasło marki**: en „Tyres? Only WellPlus”, de „Wenn Reifen, dann nur WellPlus” (pl „Jeśli opony, to tylko”).
+6. **Nagłówek na telefonie**: żeby zmieścić przełącznik, poniżej 640 px nie ma linku „Modele” (modele są na
+   pierwszym ekranie głównej i na stronach modeli), poniżej 380 px także „Rozmiary”; „Kontakt” i napis
+   „Importer” przy numerze od 900 px.
+7. **Tytuły pl bez zmian** („POWER S, opona na oś prowadzącą | WellPlus”); en/de według wzoru
+   „POWER S – steer axle truck tyre | WellPlus”. Ujednolicenie pl („POWER S – opona ciężarowa na oś
+   prowadzącą”) do decyzji.
+8. **Jedna strona 404 po polsku** z odnośnikami do /en i /de (Apache ma jeden `ErrorDocument`).

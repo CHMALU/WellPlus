@@ -81,3 +81,9 @@ do importera, **pobrać** katalog.
 - 2026-12-12 (po ocenie Dawida): przełącznik z czerwonym paskiem i automatem zastąpiony półką pięciu opon w jednej
   skali (miniatury) i sceną modelu; nagłówek przyklejony; ruch jak wyżej (Dawid: „suwak nie siedzi”, „za bardzo
   kopiuje starą stronę”, „więcej ruchu, nie pokaz slajdów”).
+- 2026-12-12 (wersje językowe): przełącznik „PL EN DE” w nagłówku (kody, aktywny czerwony z podkreśleniem jak link
+  nawigacji, `aria-current`), przed numerem telefonu. Żeby nagłówek telefonu został jednym rzędem 64 px: poniżej
+  640 px bez linku „Modele” (modele są na pierwszym ekranie głównej i na stronach modeli), poniżej 380 px także bez
+  „Rozmiary”, logo 17 px zamiast 19, odstępy 12 px; „Kontakt” i napis „Importer” przy numerze dopiero od 900 px
+  (640–900 px nie mieściło się z przełącznikiem). Bez zmian w kolorach, krojach i ruchu. Dłuższe słowa niemieckie
+  w nagłówkach tabel z miękkim dzieleniem (`Roll&shy;widerstand`, `Profil&shy;tiefe`). Tymczasowe (decyzje w `docs/SPEC.md`).
