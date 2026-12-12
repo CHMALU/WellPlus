@@ -59,9 +59,9 @@ wygenerowana przez AI (proces: skill `ui-bez-slopu`, kierunek w `docs/design/kie
 4. **en/de bez zdania o obsłudze w tych językach**: tylko fakt (importer w Polsce, Żary, telefon i e-mail).
    Jeśli importer obsługuje klientów po angielsku lub niemiecku, można to dopisać.
 5. **Hasło marki**: en „Tyres? Only WellPlus”, de „Wenn Reifen, dann nur WellPlus” (pl „Jeśli opony, to tylko”).
-6. **Nagłówek na telefonie**: żeby zmieścić przełącznik, poniżej 640 px nie ma linku „Modele” (modele są na
-   pierwszym ekranie głównej i na stronach modeli), poniżej 380 px także „Rozmiary”; „Kontakt” i napis
-   „Importer” przy numerze od 900 px.
+6. **Nagłówek węższy niż 1024 px**: żeby zmieścić przełącznik w jednym rzędzie, poniżej 768 px nie ma linku
+   „Modele” (modele są na pierwszym ekranie głównej i na stronach modeli), poniżej 388 px także „Rozmiary”;
+   „Kontakt”, napis „Importer” przy numerze, logo 28 px i odstępy 40 px od 1024 px.
 7. **Tytuły pl bez zmian** („POWER S, opona na oś prowadzącą | WellPlus”); en/de według wzoru
    „POWER S – steer axle truck tyre | WellPlus”. Ujednolicenie pl („POWER S – opona ciężarowa na oś
    prowadzącą”) do decyzji.

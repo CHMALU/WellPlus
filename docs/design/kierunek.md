@@ -82,8 +82,12 @@ do importera, **pobrać** katalog.
   skali (miniatury) i sceną modelu; nagłówek przyklejony; ruch jak wyżej (Dawid: „suwak nie siedzi”, „za bardzo
   kopiuje starą stronę”, „więcej ruchu, nie pokaz slajdów”).
 - 2026-12-12 (wersje językowe): przełącznik „PL EN DE” w nagłówku (kody, aktywny czerwony z podkreśleniem jak link
-  nawigacji, `aria-current`), przed numerem telefonu. Żeby nagłówek telefonu został jednym rzędem 64 px: poniżej
-  640 px bez linku „Modele” (modele są na pierwszym ekranie głównej i na stronach modeli), poniżej 380 px także bez
-  „Rozmiary”, logo 17 px zamiast 19, odstępy 12 px; „Kontakt” i napis „Importer” przy numerze dopiero od 900 px
-  (640–900 px nie mieściło się z przełącznikiem). Bez zmian w kolorach, krojach i ruchu. Dłuższe słowa niemieckie
-  w nagłówkach tabel z miękkim dzieleniem (`Roll&shy;widerstand`, `Profil&shy;tiefe`). Tymczasowe (decyzje w `docs/SPEC.md`).
+  nawigacji, `aria-current`), przed numerem telefonu; od 768 px na białej pigułce jak numer (na głównej nagłówek
+  leży na zdjęciu: bez pigułki kontrast tekstu 2,7:1). Żeby nagłówek był zawsze jednym rzędem (wcześniej przy
+  360 px i 768–900 px elementy wychodziły poza rząd albo numer wylewał się z pigułki): poniżej 768 px bez linku
+  „Modele” (modele są na pierwszym ekranie głównej i na stronach modeli), poniżej 388 px także bez „Rozmiary”,
+  logo 17 px na telefonie i 24 px do 1024 px, odstępy 12/20 px; „Kontakt”, napis „Importer” przy numerze, logo
+  28 px i odstępy 40 px od 1024 px. Elementy nagłówka się nie ściskają (`shrink-0`). Bez zmian w kolorach, krojach
+  i ruchu. Niemiecka tabela na telefonie: etykieta „Rollwid.” (pełna nazwa w nagłówku tabeli i legendzie), długie
+  nagłówki kolumn z miękkim dzieleniem (`Roll&shy;widerstand`, `Profil&shy;tiefe`). Tymczasowe (decyzje
+  w `docs/SPEC.md`).
