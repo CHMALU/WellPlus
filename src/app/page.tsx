@@ -129,10 +129,7 @@ export default function StronaGlowna() {
                 ))}
               </ul>
             </nav>
-            <span
-              aria-hidden="true"
-              className="kropki absolute -left-10 top-28 hidden h-24 w-24 md:block lg:-left-14"
-            />
+
           </div>
 
           <div className="px-5 pt-10 pb-14 md:px-0 md:pt-24 md:pb-24 lg:pt-32">
@@ -179,14 +176,25 @@ export default function StronaGlowna() {
         className="scroll-mt-2 rounded-t-[40px] bg-tint pt-12 pb-16 md:rounded-t-[64px] md:pt-20 md:pb-24"
       >
         <div className="mx-auto max-w-strona px-5 md:px-8">
-          <h2 id="modele-tytul" className="text-naglowek">
-            Bieżniki WellPlus
-          </h2>
-          <p className="mt-2 mb-8 max-w-[56ch] text-cichy md:mb-10">
-            {odmiana(MODELE.length, ["model", "modele", "modeli"])}, każdy na inną oś albo trasę. Wybierz model, żeby
-            zobaczyć, do czego służy.
-          </p>
-          <PrzelacznikModeli zakladki={MODELE.map((m) => ({ id: m.slug, nazwa: m.nazwa, opis: OS_NAZWA[m.os] }))}>
+          <PrzelacznikModeli
+            zakladki={MODELE.map((m) => ({
+              id: m.slug,
+              nazwa: m.nazwa,
+              opis: OS_NAZWA[m.os],
+              krotka: m.nazwa.replace(/^POWER\s+/, ""),
+            }))}
+            naglowek={
+              <>
+                <h2 id="modele-tytul" className="text-naglowek">
+                  Bieżniki WellPlus
+                </h2>
+                <p className="mt-2 max-w-[44ch] text-cichy">
+                  {odmiana(MODELE.length, ["model", "modele", "modeli"])}, każdy na inną oś albo trasę. Wybierz
+                  model, żeby zobaczyć, do czego służy.
+                </p>
+              </>
+            }
+          >
             {MODELE.map((m, i) => (
               <PanelModelu key={m.slug} m={m} pierwszy={i === 0} />
             ))}
@@ -200,7 +208,7 @@ export default function StronaGlowna() {
           Na trasę i&nbsp;na budowę
         </h2>
         <div className="mt-8 space-y-16 md:mt-10 md:space-y-24">
-          {ZASTOSOWANIA.map((z, zi) => {
+          {ZASTOSOWANIA.map((z) => {
             const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
             return (
               <article key={z.klucz} aria-labelledby={`zast-${z.klucz}`} className="relative">
@@ -209,34 +217,32 @@ export default function StronaGlowna() {
                     nazwa={z.zdjecie}
                     alt={z.alt}
                     sizes="(min-width: 76rem) 72rem, 94vw"
-                    className="h-60 w-full object-cover sm:h-80 md:h-[26rem]"
+                    className="h-60 w-full object-cover object-left sm:h-80 md:h-[27rem]"
                   />
                 </div>
-                <div
-                  className={`relative -mt-10 mx-3 rounded-karta bg-bialy p-6 shadow-karta md:absolute md:top-8 md:m-0 md:w-[22rem] md:p-7 ${zi === 0 ? "md:left-8" : "md:right-8"}`}
-                >
+                <div className="relative mx-3 -mt-10 rounded-karta bg-bialy p-6 shadow-karta md:absolute md:top-6 md:right-6 md:m-0 md:w-[23rem] md:p-7">
                   <h3 id={`zast-${z.klucz}`} className="font-marka text-[1.5rem] leading-tight first-letter:uppercase">
                     {ZASTOSOWANIE_NAZWA[z.klucz]}
                   </h3>
                   <p className="mt-2 text-cichy">{z.zdanie}</p>
-                  <ul className="mt-4 divide-y divide-linia border-t border-linia">
+                  <ul className="mt-4 flex flex-wrap gap-2">
                     {modele.map((m) => (
                       <li key={m.slug}>
                         <Link
                           href={`/opony-ciezarowe/${m.slug}`}
-                          className="group flex min-h-12 items-baseline justify-between gap-4 py-2.5"
+                          title={`${m.nazwa}: ${OS_NAZWA[m.os]}`}
+                          className="inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna px-4 font-marka font-medium text-marka hover:border-marka hover:bg-marka hover:text-bialy"
                         >
-                          <span className="font-marka font-medium text-marka group-hover:underline">{m.nazwa}</span>
-                          <span className="text-maly text-cichy">{OS_NAZWA[m.os]}</span>
+                          {m.nazwa}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
-                {/* Opony grupy na dolnej krawędzi zdjęcia (desktop), przechodzą przez krawędź. */}
+                {/* Opony grupy stoją na dolnej krawędzi zdjęcia, pod płytą (desktop): przechodzą przez krawędź. */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -bottom-14 hidden items-end gap-3 md:flex ${zi === 0 ? "right-10" : "left-10"}`}
+                  className="pointer-events-none absolute right-10 -bottom-12 hidden items-end gap-3 md:flex"
                 >
                   {modele.map((m) => (
                     <Obraz
@@ -244,7 +250,7 @@ export default function StronaGlowna() {
                       nazwa={m.zdjecia[0].obraz}
                       alt=""
                       sizes="8rem"
-                      className="h-56 w-auto drop-shadow-[0_18px_18px_rgb(0_0_0/0.35)] lg:h-64"
+                      className="h-44 w-auto drop-shadow-[0_18px_18px_rgb(0_0_0/0.35)] lg:h-52"
                     />
                   ))}
                 </div>
@@ -262,7 +268,7 @@ export default function StronaGlowna() {
               nazwa="trasa-noc"
               alt=""
               sizes="34rem"
-              className="h-full w-full object-cover object-[30%_50%]"
+              className="h-full w-full object-cover object-[0%_55%]"
             />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-noc via-noc/40 to-transparent" />
           </div>

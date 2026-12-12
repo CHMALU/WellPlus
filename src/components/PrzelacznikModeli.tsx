@@ -2,7 +2,7 @@
 
 import { Children, useCallback, useEffect, useRef, useState } from "react";
 
-type Zakladka = { id: string; nazwa: string; opis: string };
+type Zakladka = { id: string; nazwa: string; opis: string; /** Krótka etykieta na telefon (część nazwy). */ krotka?: string };
 
 const CYKL_MS = 7000;
 
@@ -12,7 +12,16 @@ const CYKL_MS = 7000;
  * pasek czasu pod aktywną zakładką (7 s), potem następny model. Automat stoi, gdy przełącznik jest poza ekranem,
  * pod kursorem albo z fokusem w środku; wyłącza się po wyborze modelu i przy prefers-reduced-motion.
  */
-export function PrzelacznikModeli({ zakladki, children }: { zakladki: Zakladka[]; children: React.ReactNode }) {
+export function PrzelacznikModeli({
+  zakladki,
+  naglowek,
+  children,
+}: {
+  zakladki: Zakladka[];
+  /** Nagłówek sekcji: stoi w lewej kolumnie obok zakładek. */
+  naglowek: React.ReactNode;
+  children: React.ReactNode;
+}) {
   const panele = Children.toArray(children);
   const [aktywny, ustawAktywny] = useState(0);
   const [automat, ustawAutomat] = useState(false);
@@ -80,12 +89,13 @@ export function PrzelacznikModeli({ zakladki, children }: { zakladki: Zakladka[]
         if (!e.currentTarget.contains(e.relatedTarget as Node)) ustawWstrzymany((s) => ({ ...s, fokus: false }));
       }}
     >
-      <div className="flex flex-wrap items-center gap-3 md:col-start-2">
+      <div className="min-w-0 md:self-end">{naglowek}</div>
+      <div className="flex min-w-0 items-center gap-2 md:self-end">
         <div
           role="tablist"
           aria-label="Modele WellPlus"
           onKeyDown={klawisze}
-          className="flex max-w-full gap-1 overflow-x-auto rounded-pigulka bg-marka p-1.5"
+          className="flex min-w-0 flex-1 gap-1 rounded-pigulka bg-marka p-1.5 sm:flex-none"
         >
           {zakladki.map((z, i) => (
             <button
@@ -100,9 +110,19 @@ export function PrzelacznikModeli({ zakladki, children }: { zakladki: Zakladka[]
               aria-controls={`panel-${z.id}`}
               tabIndex={i === aktywny ? 0 : -1}
               onClick={() => wybierz(i)}
-              className="relative min-h-11 shrink-0 overflow-hidden rounded-pigulka px-3.5 font-marka text-[0.9375rem] font-medium whitespace-nowrap text-bialy hover:bg-marka-ciemna aria-selected:bg-bialy aria-selected:text-marka sm:px-4"
+              className="relative min-h-11 min-w-11 flex-1 overflow-hidden rounded-pigulka px-3 font-marka sm:flex-none text-[0.9375rem] font-medium whitespace-nowrap text-bialy hover:bg-marka-ciemna aria-selected:bg-bialy aria-selected:text-marka sm:px-4"
             >
-              {z.nazwa}
+              {z.krotka ? (
+                <>
+                  {/* Na telefonie widać sam kod bieżnika (S, D…); nazwa dostępna zawiera go w całości. */}
+                  <span aria-hidden="true" className="sm:hidden">
+                    {z.krotka}
+                  </span>
+                  <span className="max-sm:sr-only">{z.nazwa}</span>
+                </>
+              ) : (
+                z.nazwa
+              )}
               {i === aktywny && automat && (
                 <span
                   aria-hidden="true"
@@ -119,9 +139,14 @@ export function PrzelacznikModeli({ zakladki, children }: { zakladki: Zakladka[]
           <button
             type="button"
             onClick={() => ustawAutomat(false)}
-            className="min-h-11 rounded-pigulka border border-linia-mocna bg-bialy px-4 text-maly font-medium hover:border-tekst"
+            aria-label="Zatrzymaj przełączanie modeli"
+            title="Zatrzymaj"
+            className="grid size-11 shrink-0 place-items-center rounded-pigulka border border-linia-mocna bg-bialy hover:border-tekst"
           >
-            Zatrzymaj
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-current">
+              <rect x="3" y="2" width="3.5" height="12" rx="1" />
+              <rect x="9.5" y="2" width="3.5" height="12" rx="1" />
+            </svg>
           </button>
         )}
       </div>
