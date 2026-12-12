@@ -9,7 +9,7 @@ export const en: Slownik = {
     opis: "WellPlus truck tyres for steer, drive and trailer axles: sizes, load indexes and EU tyre label data. Importer in Poland: Hurtownia Ogumienia i Szyb Chmal, Żary.",
     rozmiaryTytul: "Truck tyre sizes",
     rozmiaryOpis:
-      "All WellPlus truck tyre sizes in one table: 17.5, 19.5 and 22.5 inch rims, load indexes, tread depth and EU tyre label.",
+      "All WellPlus truck tyre sizes in one table: 17.5″, 19.5″ and 22.5″ rims, load indexes, tread depth and EU tyre label.",
     rozmiaryOgTytul: "WellPlus truck tyre sizes",
     modelTytul: ({ nazwa, typOpony }) => `${nazwa} – ${typOpony}`,
     modelOpis: ({ nazwa, typOpony, zastosowanieDo, rozmiarow, zakres }) =>
@@ -30,7 +30,7 @@ export const en: Slownik = {
   kotwice: { modele: "models", kontakt: "contact", obrecz: "rim", legenda: "key" },
   stopka: { importer: "Importer:", kraj: ", Poland", mapa: "Map", wszystkieRozmiary: "All sizes" },
   katalog: {
-    opis: "Manufacturer’s catalogue 2023 (PDF)",
+    opis: "Manufacturer’s 2023 catalogue (PDF)",
     krotko: "Catalogue (PDF)",
     zrodlo: "Data source:",
     wedlug: "Description and data from the",
@@ -123,7 +123,7 @@ export const en: Slownik = {
     dobierz: "Choose a tread",
     wszystkieRozmiary: "All sizes",
     modeleTytul: "WellPlus tread patterns",
-    modeleOpis: (modeli) => `${modeli}, each for a different axle or route. Select a tyre to see what it is for.`,
+    modeleOpis: (modeli) => `${modeli}, each for a different axle or application. Select a tyre to see what it is for.`,
     panelOpis: ({ osNa, rozmiarow, zakres, oznaczenia }) =>
       `Tyre for ${osNa}, ${rozmiarow} for ${zakres} rims, marked ${oznaczenia}.`,
     oraz: " and ",
@@ -132,7 +132,7 @@ export const en: Slownik = {
     zastosowania: {
       regionalne: {
         alt: "Tractor unit with semi-trailer on an empty road at dusk (photo from the WellPlus catalogue)",
-        zdanie: "Tread patterns for steer, drive and trailer axles for everyday routes.",
+        zdanie: "Tread patterns for steer, drive and trailer axles on everyday routes.",
       },
       "on-off": {
         alt: "Red tipper truck on a construction site, soil flying from under the wheels (photo from the WellPlus catalogue)",

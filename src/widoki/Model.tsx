@@ -36,7 +36,8 @@ export function metadaneModelu(j: Jezyk, m: ModelOpony): Metadata {
       zast: m.zastosowanie,
       zastosowanieDo: d.zastosowanieDo[m.zastosowanie],
       rozmiarow: rozmiarow(m.rozmiary, j),
-      zakres: zakresObreczy(m.rozmiary, j),
+      // Bez U+2060 (blokada łamania z zakresObreczy): w meta i OG nic nie daje, a podglądy potrafią go pokazać.
+      zakres: zakresObreczy(m.rozmiary, j).replaceAll("\u2060", ""),
     }),
     tytulOg: `${STRONA.nazwa} ${m.nazwa}`,
   });

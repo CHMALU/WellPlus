@@ -39,10 +39,10 @@ const CECHY: Record<string, Record<JezykObcy, string[]>> = {
   "power-t": {
     en: [
       "Wide-base single tyre for highway transport.",
-      "Super steel belt construction strengthens the casing and increases load capacity.",
+      "High-strength steel belt construction strengthens the casing and increases load capacity.",
       "Highly wear-resistant tread compound for longer tread life.",
       "Reinforced shoulders.",
-      "Crown grooves for better heat dispersion.",
+      "Crown grooves for better heat dissipation.",
     ],
     de: [
       "Breiter Einzelreifen (Wide Base) für den Straßengüterverkehr.",
@@ -60,7 +60,7 @@ const CECHY: Record<string, Record<JezykObcy, string[]>> = {
       "Zigzag grooves improve traction.",
     ],
     de: [
-      "Profil für Traktion und gleichmäßigen Abrieb ausgelegt.",
+      "Auf Traktion und gleichmäßigen Abrieb ausgelegtes Profil.",
       "Verstärkte Karkasse für besseres Handling und eine stabile Aufstandsfläche.",
       "Abriebfeste Mischung und geringer Negativanteil für höhere Laufleistung.",
       "Zickzack-Rillen verbessern die Traktion.",
@@ -70,14 +70,14 @@ const CECHY: Record<string, Record<JezykObcy, string[]>> = {
     en: [
       "Reinforced bead for higher load capacity.",
       "High-tensile casing and belt package.",
-      "Rubber resistant to wear, chipping and cuts, for long mileage.",
-      "Massive tread blocks with lock bars protect against stones and cuts.",
+      "Wear-, chip- and cut-resistant compound for long mileage.",
+      "Massive tread blocks with lock bars protect against stone damage and cuts.",
       "Widened tread with a specially designed pattern for reliable traction.",
     ],
     de: [
       "Verstärkter Wulst für höhere Tragfähigkeit.",
       "Karkasse und Gürtelpaket mit hoher Zugfestigkeit.",
-      "Gummimischung, die abrieb-, ausbruch- und schnittfest ist, für hohe Laufleistung.",
+      "Abrieb-, ausbruch- und schnittfeste Gummimischung für hohe Laufleistung.",
       "Massive Profilblöcke mit Verbindungsstegen schützen vor Steinen und Schnitten.",
       "Verbreiterte Lauffläche mit speziellem Profil für zuverlässige Traktion.",
     ],
@@ -138,16 +138,16 @@ const EN: OpisDanych = {
     naczepa: "trailer tyre",
     wszystkie: "all-position truck tyre",
   },
-  zastosowanie: { regionalne: "regional transport", "on-off": "on- and off-road" },
-  zastosowanieDo: { regionalne: "for regional transport", "on-off": "for on- and off-road use" },
+  zastosowanie: { regionalne: "regional haulage", "on-off": "on- and off-road" },
+  zastosowanieDo: { regionalne: "for regional haulage", "on-off": "for on- and off-road use" },
   cechy: (m) => CECHY[m.slug].en,
   wariant: (w) => (w ? WARIANT[w].en : w),
 };
 
 const DE: OpisDanych = {
-  os: { prowadząca: "Lenkachse", napędowa: "Antriebsachse", naczepa: "Trailerachse", wszystkie: "Allposition" },
+  os: { prowadząca: "Lenkachse", napędowa: "Antriebsachse", naczepa: "Trailerachse", wszystkie: "alle Achsen" },
   osNa: { prowadząca: "die Lenkachse", napędowa: "die Antriebsachse", naczepa: "die Trailerachse", wszystkie: "alle Achsen" },
-  osKrotko: { prowadząca: "Lenkachse", napędowa: "Antriebsachse", naczepa: "Trailer", wszystkie: "Allposition" },
+  osKrotko: { prowadząca: "Lenkachse", napędowa: "Antriebsachse", naczepa: "Trailerachse", wszystkie: "alle Achsen" },
   typOpony: {
     prowadząca: "LKW-Reifen für die Lenkachse",
     napędowa: "LKW-Reifen für die Antriebsachse",
