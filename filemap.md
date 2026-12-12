@@ -5,8 +5,9 @@
   `typografia.ts` — twarde spacje (sierotki, liczba–jednostka).
 - `src/app/` — `page.tsx` (główna), `opony-ciezarowe/page.tsx` (wszystkie rozmiary),
   `opony-ciezarowe/[model]/page.tsx` (szablon modelu), `not-found.tsx`, `sitemap.ts`, `robots.ts`,
-  `layout.tsx` (font Barlow, meta, nagłówek, stopka), `globals.css` (tokeny `@theme`).
-- `src/components/` — `PrzelacznikModeli` (zakładki modeli na głównej, klient, pasek czasu), `OponaNaKole`
+  `layout.tsx` (fonty Poppins + Barlow, meta, nagłówek, stopka), `globals.css` (tokeny `@theme`).
+- `src/components/` — `WyborModelu` (półka modeli na głównej, klient: ARIA tabs, hash `#power-x`, kierunek wjazdu), `Strona` (React
+  ViewTransition wokół treści strony), `NaglowekPrzyklejony` (klient: tło po przewinięciu), `OponaNaKole`
   (opona na białej karcie), `TabelaRozmiarow` (tabela, na telefonie wiersze),
   `KatalogRozmiarow` (filtr osi, klient), `Kontakt`, `Legenda`, `KlasaEU`, `Obraz` (`<picture>` AVIF/WebP),
   `Naglowek`, `Stopka`.

@@ -10,7 +10,7 @@ strony: „wszystko kwadratowe, bez duszy”. v2 **unowocześnia starą stronę 
 |---|---|---|
 | Nastrój i kolory | jasno, dużo powietrza, tło biel z różowym tintem (`#fceef0` na 30 %), czerwień marki w pigułkach i podkreśleniach | **zachowujemy**: ciepła biel z tintem czerwieni, czerwień tylko na akcjach i nazwach modeli |
 | Pierwszy ekran | podział: po lewej „Jeśli opony to tylko / WellPlus” i hasło, po prawej wysokie zdjęcie ciężarówki w ramie wiszącej od góry, dół zaokrąglony `0 0 80px 80px`, czerwona krawędź na dole | **zachowujemy** układ i ramę; **poprawiamy**: zdjęcie bez wtopionego tekstu (okładka katalogu 2023 zamiast plakatu z napisami), h1 i fakty w HTML, obraz z priorytetem (LCP było 8 s) |
-| Modele | przełącznik: duża opona na białej karcie z cieniem (r15–20), strzałki, zakładki-pigułki POWER S…D+ pod kartą, po lewej nazwa i cechy | **zachowujemy** przełącznik; **poprawiamy**: wszystkie modele w HTML, zakładki dostępne z klawiatury, jeden zaplanowany ruch (pasek czasu jak w Bezpiecznym Seniorze) z pauzą i reduced-motion |
+| Modele (12.12: zastąpione półką opon, dziennik niżej) | przełącznik: duża opona na białej karcie z cieniem (r15–20), strzałki, zakładki-pigułki POWER S…D+ pod kartą, po lewej nazwa i cechy | **zachowujemy** przełącznik; **poprawiamy**: wszystkie modele w HTML, zakładki dostępne z klawiatury, jeden zaplanowany ruch (pasek czasu jak w Bezpiecznym Seniorze) z pauzą i reduced-motion |
 | Pismo | Poppins: duże nagłówki w grubości 400, mały szary tekst | **zachowujemy** Poppins 400 na dużych nagłówkach; **poprawiamy**: tekst i tabele w Barlow (Poppins nie ma cyfr tabelarycznych, `skan.py font`: proporcjonalne), kontrast tekstu ≥ 4,5:1 |
 | Kształty | pigułki (r17), karty r15–20, rama zdjęcia z dużym zaokrągleniem, kształty dekoracyjne (siatki kropek, trójkąty, koła) | **zachowujemy** pigułki, karty r24–28, ramę `0 0 80 80`, jedną siatkę kropek przy zdjęciu; trójkąty i koła odpadają (szum) |
 | Sekcje | hero → oferta → „O nas” z kartami-ikonami → mapa → formularz | **poprawiamy**: karty-ikony bez treści i formularz EmailJS odpadają (decyzje v1), mapa = link; dochodzą zdjęcia z katalogu i rozmiary |
@@ -56,12 +56,14 @@ do importera, **pobrać** katalog.
 - Czerwień z logo dla akcji i nazw modeli; kolory klas etykiety UE (jak v1).
 - Mała etykieta z czerwoną kreską nad h1 („Jeśli opony, to tylko”): to hasło marki ze starej strony, występuje raz.
 - Ciemna płyta `#1a1318` z nocnym zdjęciem: kolor wzięty ze zdjęć katalogu, użyty 2 razy (płyta, stopka).
-- Ruch: pasek czasu w przełączniku modeli (jeden zaplanowany ruch, pauza, reduced-motion).
+- Ruch (od 12.12, uwaga Dawida „więcej ruchu z umiarem”): odpowiedź na działanie — wjazd opony z kierunku wyboru,
+  kreska wyboru jedzie pod półką, wejście sekcji przy przewijaniu, hover 2–4 px, przejścia podstron; bez automatów;
+  reduced motion wyłącza wszystko.
 
 ## Nie tego
 - Kwadratowych kadrów i szarych pudeł v1; strony bez zdjęcia na pierwszym ekranie.
 - Tekstu wtopionego w grafikę (plakat POWER D tylko jako źródło, na stronie wycinek bez napisów albo wcale).
-- Wjazdu treści przy przewijaniu, karuzel z automatem bez pauzy.
+- Karuzel i przełączników z automatem; dużych wjazdów treści (najwyżej 2,5 rem, tylko bloki, nie tabele).
 
 ## Dziennik decyzji
 - 2026-12-11: Barlow (znaki drogowe → transport), cyfry tabelaryczne sprawdzone (`skan.py font`: ma `tnum`).
@@ -76,3 +78,6 @@ do importera, **pobrać** katalog.
   Poppins + Barlow (Poppins bez cyfr tabelarycznych), promienie według ról zamiast 2–6 px.
 - 2026-12-12 (v2): na telefonie zakładki pokazują sam kod bieżnika (S, D, T, A, D+), nazwa dostępna pełna;
   pięć pełnych nazw nie mieści się w 390 px bez przewijania.
+- 2026-12-12 (po ocenie Dawida): przełącznik z czerwonym paskiem i automatem zastąpiony półką pięciu opon w jednej
+  skali (miniatury) i sceną modelu; nagłówek przyklejony; ruch jak wyżej (Dawid: „suwak nie siedzi”, „za bardzo
+  kopiuje starą stronę”, „więcej ruchu, nie pokaz slajdów”).
