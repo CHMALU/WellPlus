@@ -1,53 +1,49 @@
 import type { Rozmiar } from "@/dane/modele";
+import type { Jezyk } from "@/i18n/jezyki";
+import { LOKALE } from "@/i18n/jezyki";
+import { FORMY, odmiana } from "@/i18n/liczebniki";
 
-const NBSP = " ";
+const NBSP = "\u00a0";
 const BRAK = "–";
 
-/** „315/80R22.5” → „315/80 R22.5” (twarda spacja; kropka zostaje, bo to oznaczenie z boku opony, nie liczba). */
+/** „315/80R22.5” → „315/80 R22.5” (twarda spacja; kropka zostaje we wszystkich językach, bo to oznaczenie z boku
+ *  opony, nie liczba). */
 export const pokazRozmiar = (r: string) => r.replace(/R/, `${NBSP}R`);
 
-/** Liczby w tekście po polsku: przecinek dziesiętny. */
-export const liczba = (n: number) => n.toLocaleString("pl-PL", { minimumFractionDigits: n % 1 ? 1 : 0 });
+/** Liczba w tekście: pl i de z przecinkiem dziesiętnym, en z kropką. */
+export const liczba = (n: number, j: Jezyk = "pl") =>
+  n.toLocaleString(LOKALE[j].intl, { minimumFractionDigits: n % 1 ? 1 : 0 });
 
-export const glebokosc = (r: Rozmiar) => (r.glebokosc == null ? BRAK : `${liczba(r.glebokosc)}${NBSP}mm`);
+export const glebokosc = (r: Rozmiar, j: Jezyk = "pl") =>
+  r.glebokosc == null ? BRAK : `${liczba(r.glebokosc, j)}${NBSP}mm`;
 export const halas = (r: Rozmiar) => (r.halas == null ? BRAK : `${r.halas}${NBSP}dB`);
 export const indeks = (r: Rozmiar) => (r.indeksAlt ? `${r.indeks} (${r.indeksAlt})` : r.indeks);
 
-/** Odmiana liczebnika: odmiana(5, ["rozmiar", "rozmiary", "rozmiarów"]) → „5 rozmiarów”. */
-export function odmiana(n: number, [jeden, kilka, wiele]: [string, string, string]) {
-  const j = n % 10;
-  const d = n % 100;
-  if (n === 1) return `${n}${NBSP}${jeden}`;
-  if (j >= 2 && j <= 4 && (d < 12 || d > 14)) return `${n}${NBSP}${kilka}`;
-  return `${n}${NBSP}${wiele}`;
-}
-
 /** Liczba różnych rozmiarów (ten sam rozmiar w kilku wersjach PR liczy się raz). */
-export const rozmiarow = (rozmiary: Rozmiar[] | number) =>
-  odmiana(typeof rozmiary === "number" ? rozmiary : new Set(rozmiary.map((r) => r.rozmiar)).size, [
-    "rozmiar",
-    "rozmiary",
-    "rozmiarów",
-  ]);
+export const rozmiarow = (rozmiary: Rozmiar[] | number, j: Jezyk = "pl") =>
+  odmiana(j, typeof rozmiary === "number" ? rozmiary : new Set(rozmiary.map((r) => r.rozmiar)).size, FORMY.rozmiar[j]);
 
 /** Liczba wierszy tabeli (rozmiar + PR + indeks). */
-export const pozycji = (n: number) => odmiana(n, ["pozycja", "pozycje", "pozycji"]);
+export const pozycji = (n: number, j: Jezyk = "pl") => odmiana(j, n, FORMY.pozycja[j]);
 
-/** Średnica obręczy po polsku: „22.5” → „22,5″”. */
-export const cale = (obrecz: string) => `${obrecz.replace(".", ",")}″`;
+/** Średnica obręczy bez znaku cala: pl/de „22,5”, en „22.5”. */
+export const srednica = (obrecz: string, j: Jezyk = "pl") => (j === "en" ? obrecz : obrecz.replace(".", ","));
+
+/** Średnica obręczy z cudzysłowem calowym: „22.5” → pl „22,5″”, en „22.5″”, de „22,5″”. */
+export const cale = (obrecz: string, j: Jezyk = "pl") => `${srednica(obrecz, j)}″`;
 
 /** Zakres średnic obręczy modelu, np. „17,5–22,5″”. */
-export function zakresObreczy(rozmiary: Rozmiar[]) {
+export function zakresObreczy(rozmiary: Rozmiar[], j: Jezyk = "pl") {
   const sr = [...new Set(rozmiary.map((r) => r.rozmiar.split("R")[1]))].sort((a, b) => parseFloat(a) - parseFloat(b));
   // U+2060 (word joiner) po półpauzie: zakres nie łamie się na „17,5–” / „22,5″”.
-  return sr.length === 1 ? cale(sr[0]) : `${sr[0].replace(".", ",")}–\u2060${cale(sr.at(-1)!)}`;
+  return sr.length === 1 ? cale(sr[0], j) : `${srednica(sr[0], j)}–⁠${cale(sr.at(-1)!, j)}`;
 }
 
-/** Kotwica wiersza rozmiaru: „315/80R22.5” → „r-315-80r22-5”. */
+/** Kotwica wiersza rozmiaru: „315/80R22.5” → „r-315-80r22-5” (ta sama we wszystkich językach). */
 export const kotwicaRozmiaru = (r: string) => `r-${r.toLowerCase().replace(/[/.]/g, "-")}`;
 
-/** Kotwica grupy obręczy: „22.5” → „obrecz-22-5”. */
-export const kotwicaObreczy = (o: string) => `obrecz-${o.replace(".", "-")}`;
+/** Kotwica grupy obręczy: „22.5” → „obrecz-22-5” (prefiks ze słownika: en „rim”, de „felge”). */
+export const kotwicaObreczy = (o: string, prefiks = "obrecz") => `${prefiks}-${o.replace(".", "-")}`;
 
 /** Porządek rozmiarów: obręcz, szerokość, profil („13R22.5” ma szerokość 13 cali i trafia na początek grupy). */
 export function porzadekRozmiarow(a: string, b: string) {

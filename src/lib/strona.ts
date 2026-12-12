@@ -2,8 +2,6 @@
 export const STRONA = {
   url: "https://well-plus.pl",
   nazwa: "WellPlus",
-  opisDomyslny:
-    "Opony ciężarowe WellPlus na oś prowadzącą, napędową i naczepę: rozmiary, indeksy nośności i etykieta UE. Importer w Polsce: Hurtownia Ogumienia i Szyb Chmal w Żarach.",
 };
 
 export const IMPORTER = {

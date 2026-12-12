@@ -1,10 +1,16 @@
 import type { MetadataRoute } from "next";
 import { MODELE } from "@/dane/modele";
-import { STRONA } from "@/lib/strona";
+import { JEZYKI } from "@/i18n/jezyki";
+import type { StronaId } from "@/i18n/sciezki";
+import { GLOWNA, LISTA } from "@/i18n/sciezki";
+import { adres, wersje } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+// Każda strona w każdym języku jako osobny wpis z pełną mapą hreflang (z sobą samą i x-default).
+// Bez lastModified: nie mamy prawdziwej daty zmiany danych (data buildu wprowadzałaby Google w błąd).
+const STRONY: StronaId[] = [GLOWNA, LISTA, ...MODELE.map((m) => ({ typ: "model", slug: m.slug }) as const)];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const adresy = ["", "/opony-ciezarowe", ...MODELE.map((m) => `/opony-ciezarowe/${m.slug}`)];
-  return adresy.map((a) => ({ url: `${STRONA.url}${a}` }));
+  return STRONY.flatMap((s) => JEZYKI.map((j) => ({ url: adres(j, s), alternates: { languages: wersje(s) } })));
 }

@@ -20,7 +20,16 @@ type Model = {
  * (wysokość = najwyższy panel, nic pod sekcją nie skacze); nieaktywne są niewidoczne i `inert`. Wszystko bez ruchu
  * przy prefers-reduced-motion. Panele renderuje serwer (cała treść w HTML).
  */
-export function WyborModelu({ modele, children }: { modele: Model[]; children: React.ReactNode }) {
+export function WyborModelu({
+  modele,
+  etykieta,
+  children,
+}: {
+  modele: Model[];
+  /** Nazwa listy zakładek w języku strony („Bieżniki WellPlus”). */
+  etykieta: string;
+  children: React.ReactNode;
+}) {
   const panele = Children.toArray(children);
   const [aktywny, ustawAktywny] = useState(0);
   const [kierunek, ustawKierunek] = useState(1);
@@ -64,7 +73,7 @@ export function WyborModelu({ modele, children }: { modele: Model[]; children: R
 
   return (
     <div ref={korzen} style={{ "--kierunek": kierunek } as React.CSSProperties}>
-      <div role="tablist" aria-label="Bieżniki WellPlus" onKeyDown={klawisze} className="relative grid grid-cols-5 border-b border-linia-mocna/40">
+      <div role="tablist" aria-label={etykieta} onKeyDown={klawisze} className="relative grid grid-cols-5 border-b border-linia-mocna/40">
         {modele.map((m, i) => (
           <button
             key={m.id}

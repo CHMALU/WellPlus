@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Jedna strona 404 przy kilku root layoutach (app/(pl) i app/[lang]): app/global-not-found.tsx → out/404.html.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

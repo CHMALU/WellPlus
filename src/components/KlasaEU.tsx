@@ -9,12 +9,12 @@ const KOLOR: Record<Klasa, string> = {
 };
 
 /** Klasa etykiety UE: litera w kolorze tekstu, obok kwadrat w kolorze skali etykiety (znaczenie niesie litera). */
-export function KlasaEU({ klasa }: { klasa?: Klasa }) {
+export function KlasaEU({ klasa, brak }: { klasa?: Klasa; /** „brak danych” w języku strony. */ brak: string }) {
   if (!klasa)
     return (
       <span className="text-cichy">
         <span aria-hidden="true">–</span>
-        <span className="sr-only">brak danych</span>
+        <span className="sr-only">{brak}</span>
       </span>
     );
   return (

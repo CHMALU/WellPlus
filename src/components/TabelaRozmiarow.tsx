@@ -1,11 +1,16 @@
 import Link from "next/link";
-import type { Model, Rozmiar } from "@/dane/modele";
-import { OS_NAZWA } from "@/dane/modele";
+import type { Model, Os, Rozmiar } from "@/dane/modele";
 import { KlasaEU } from "@/components/KlasaEU";
 import { rozszyfruj } from "@/dane/indeksy";
+import type { Jezyk } from "@/i18n/jezyki";
+import { sciezka } from "@/i18n/sciezki";
+import type { Slownik } from "@/i18n/slownik";
 import { glebokosc, halas, kotwicaRozmiaru, pokazRozmiar } from "@/lib/format";
 
 type Wiersz = Rozmiar & { model?: Model };
+
+/** Teksty tabeli w języku strony (bez funkcji: tabela jest też w komponencie klienta KatalogRozmiarow). */
+export type TekstyTabeli = Omit<Slownik["tabela"], "podpisModelu" | "podpisObreczy"> & { osy: Record<Os, string> };
 
 // Desktop: zwykła tabela, table-fixed + colgroup, żeby kolumny stały równo we wszystkich tabelach obręczy.
 // Telefon (poniżej md): każdy wiersz to siatka 4 kolumn z jawnie ustawionymi komórkami; etykiety z data-l.
@@ -16,15 +21,20 @@ const ETYK =
 
 /**
  * Tabela rozmiarów. `zModelem` dodaje kolumny modelu i osi (strona wszystkich rozmiarów), `zWariantem` kolumnę
- * wariantu bieżnika, `kotwice` nadaje pierwszemu wierszowi każdego rozmiaru id do linków ze strony głównej.
+ * wariantu bieżnika (wartość już w języku strony), `kotwice` nadaje pierwszemu wierszowi każdego rozmiaru id do
+ * linków ze strony głównej.
  */
 export function TabelaRozmiarow({
+  j,
+  t,
   wiersze,
   podpis,
   zModelem = false,
   zWariantem = false,
   kotwice = false,
 }: {
+  j: Jezyk;
+  t: TekstyTabeli;
   wiersze: Wiersz[];
   podpis: string;
   zModelem?: boolean;
@@ -53,40 +63,40 @@ export function TabelaRozmiarow({
       <thead role="rowgroup" className="max-md:sr-only">
         <tr role="row" className="border-b-2 border-tekst align-bottom text-maly font-semibold">
           <th role="columnheader" scope="col" className="py-2 pr-4">
-            Rozmiar
+            {t.rozmiar}
           </th>
           {zModelem && (
             <th role="columnheader" scope="col" className="py-2 pr-4">
-              Model
+              {t.model}
             </th>
           )}
           {zModelem && (
             <th role="columnheader" scope="col" className="py-2 pr-4">
-              Oś
+              {t.os}
             </th>
           )}
           <th role="columnheader" scope="col" className="py-2 pr-4">
-            PR
+            {t.pr}
           </th>
           <th role="columnheader" scope="col" className="py-2 pr-4">
-            Indeks nośności i&nbsp;prędkości
+            {t.indeks}
           </th>
           {zWariantem && (
             <th role="columnheader" scope="col" className="py-2 pr-4">
-              Bieżnik
+              {t.bieznik}
             </th>
           )}
           <th role="columnheader" scope="col" className="py-2 pr-4">
-            Opór toczenia
+            {t.opor}
           </th>
           <th role="columnheader" scope="col" className="py-2 pr-4">
-            Przyczepność na mokrym
+            {t.przyczepnosc}
           </th>
           <th role="columnheader" scope="col" className="py-2 pr-4 text-right">
-            Hałas
+            {t.halas}
           </th>
           <th role="columnheader" scope="col" className="py-2 text-right">
-            Głębokość bieżnika
+            {t.glebokosc}
           </th>
         </tr>
       </thead>
@@ -94,7 +104,7 @@ export function TabelaRozmiarow({
         {wiersze.map((r, i) => {
           const id = kotwice && !byly.has(r.rozmiar) ? kotwicaRozmiaru(r.rozmiar) : undefined;
           byly.add(r.rozmiar);
-          const opis = rozszyfruj(r.indeks);
+          const opis = rozszyfruj(r.indeks, j);
           const brakEU = !r.opor && !r.przyczepnosc && r.halas == null;
           return (
             <tr
@@ -112,11 +122,11 @@ export function TabelaRozmiarow({
               </th>
               {zModelem && r.model && (
                 <td role="cell" className={`${KOM} whitespace-nowrap max-md:col-span-2 max-md:text-right`}>
-                  <Link href={`/opony-ciezarowe/${r.model.slug}`} className="font-semibold text-marka hover:underline">
+                  <Link href={sciezka(j, { typ: "model", slug: r.model.slug })} className="font-semibold text-marka hover:underline">
                     {r.model.nazwa}
                   </Link>
                   {/* Na telefonie oś stoi pod nazwą modelu (osobna kolumna osi jest ukryta). */}
-                  <span className="block text-cichy md:hidden">{OS_NAZWA[r.model.os]}</span>
+                  <span className="block text-cichy md:hidden">{t.osy[r.model.os]}</span>
                 </td>
               )}
               {zModelem && r.model && (
@@ -124,7 +134,7 @@ export function TabelaRozmiarow({
                   role="cell"
                   className={`${KOM} max-md:hidden`}
                 >
-                  {OS_NAZWA[r.model.os]}
+                  {t.osy[r.model.os]}
                 </td>
               )}
               <td
@@ -148,20 +158,20 @@ export function TabelaRozmiarow({
               )}
               {brakEU ? (
                 <td role="cell" colSpan={3} className={`${KOM} text-maly text-cichy max-md:col-span-3 max-md:mt-1`}>
-                  Katalog nie podaje etykiety UE
-                  <span className="md:hidden">{r.glebokosc == null ? " ani głębokości bieżnika" : ""}</span>.
+                  {t.brakEU}
+                  <span className="md:hidden">{r.glebokosc == null ? t.brakGlebokosci : ""}</span>.
                 </td>
               ) : (
                 <>
-                  <td role="cell" data-l="Opór" className={`${KOM} max-md:mt-1 ${ETYK}`}>
-                    <KlasaEU klasa={r.opor} />
+                  <td role="cell" data-l={t.krotko.opor} className={`${KOM} max-md:mt-1 ${ETYK}`}>
+                    <KlasaEU klasa={r.opor} brak={t.brakDanych} />
                   </td>
-                  <td role="cell" data-l="Na mokrym" className={`${KOM} max-md:mt-1 ${ETYK}`}>
-                    <KlasaEU klasa={r.przyczepnosc} />
+                  <td role="cell" data-l={t.krotko.mokry} className={`${KOM} max-md:mt-1 ${ETYK}`}>
+                    <KlasaEU klasa={r.przyczepnosc} brak={t.brakDanych} />
                   </td>
                   <td
                     role="cell"
-                    data-l="Hałas"
+                    data-l={t.krotko.halas}
                     className={`${KOM} whitespace-nowrap max-md:mt-1 md:text-right ${ETYK}`}
                   >
                     {halas(r)}
@@ -170,10 +180,10 @@ export function TabelaRozmiarow({
               )}
               <td
                 role="cell"
-                data-l="Głębokość"
+                data-l={t.krotko.glebokosc}
                 className={`whitespace-nowrap max-md:mt-1 md:py-2.5 md:text-right md:align-top ${brakEU && r.glebokosc == null ? "max-md:hidden" : ""} ${ETYK}`}
               >
-                {glebokosc(r)}
+                {glebokosc(r, j)}
               </td>
             </tr>
           );

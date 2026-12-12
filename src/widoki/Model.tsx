@@ -1,82 +1,69 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import type { Zastosowanie } from "@/dane/modele";
-import { MODELE, OS_NA, OS_NAZWA, ZASTOSOWANIE_DO, model as znajdz } from "@/dane/modele";
+import type { Metadata } from "next";
+import type { Model as ModelOpony, Zastosowanie } from "@/dane/modele";
+import { MODELE } from "@/dane/modele";
+import { opisDanych } from "@/dane/tlumaczenia";
 import { Obraz } from "@/components/Obraz";
 import { OponaNaKole } from "@/components/OponaNaKole";
 import { TabelaRozmiarow } from "@/components/TabelaRozmiarow";
 import { Legenda } from "@/components/Legenda";
 import { Kontakt } from "@/components/Kontakt";
-import { porzadekRozmiarow, pozycji, rozmiarow, zakresObreczy } from "@/lib/format";
-import { sierotki } from "@/lib/typografia";
-import { KATALOG_PDF, STRONA } from "@/lib/strona";
 import { Strona } from "@/components/Strona";
+import type { Jezyk } from "@/i18n/jezyki";
+import { GLOWNA, LISTA, sciezka } from "@/i18n/sciezki";
+import { slownik } from "@/i18n/slownik";
+import { jsonLdModel, skryptJsonLd } from "@/lib/daneStrukturalne";
+import { porzadekRozmiarow, pozycji, rozmiarow, zakresObreczy } from "@/lib/format";
+import { metadaneStrony } from "@/lib/seo";
+import { KATALOG_PDF, STRONA } from "@/lib/strona";
+import { typografia } from "@/lib/typografia";
+import { tekstyTabeli } from "@/widoki/Rozmiary";
 
-export const dynamicParams = false;
-
-const ZDJECIE_ZASTOSOWANIA: Record<Zastosowanie, { obraz: string; alt: string; podpis: string }> = {
-  regionalne: {
-    obraz: "trasa-zmierzch",
-    alt: "Ciągnik siodłowy z naczepą na drodze o zmierzchu",
-    podpis: "Zdjęcie z katalogu WellPlus 2023",
-  },
-  "on-off": {
-    obraz: "budowa-zmierzch",
-    alt: "Wywrotka na żwirowym placu budowy o zmierzchu",
-    podpis: "Zdjęcie z katalogu WellPlus 2023",
-  },
+const ZDJECIE_ZASTOSOWANIA: Record<Zastosowanie, string> = {
+  regionalne: "trasa-zmierzch",
+  "on-off": "budowa-zmierzch",
 };
-export const generateStaticParams = () => MODELE.map((m) => ({ model: m.slug }));
 
-type Props = { params: Promise<{ model: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const m = znajdz((await params).model);
-  if (!m) return {};
-  const opis = `${m.nazwa}: opona ciężarowa WellPlus na ${OS_NA[m.os]} ${ZASTOSOWANIE_DO[m.zastosowanie]}. ${rozmiarow(m.rozmiary)} (${zakresObreczy(m.rozmiary)}) z indeksami i etykietą UE.`;
-  return {
-    title: `${m.nazwa}, opona na ${OS_NA[m.os]}`,
-    description: opis,
-    alternates: { canonical: `/opony-ciezarowe/${m.slug}` },
-    openGraph: {
-      title: `WellPlus ${m.nazwa}`,
-      description: opis,
-      url: `/opony-ciezarowe/${m.slug}`,
-      images: [`/og/${m.slug}.png`],
-    },
-  };
+/** Metadane strony modelu w języku `j`. */
+export function metadaneModelu(j: Jezyk, m: ModelOpony): Metadata {
+  const t = slownik(j);
+  const d = opisDanych(j);
+  const os = { nazwa: m.nazwa, osNa: d.osNa[m.os], typOpony: d.typOpony[m.os] };
+  return metadaneStrony(j, { typ: "model", slug: m.slug }, {
+    tytul: t.meta.modelTytul(os),
+    opis: t.meta.modelOpis({
+      ...os,
+      zast: m.zastosowanie,
+      zastosowanieDo: d.zastosowanieDo[m.zastosowanie],
+      rozmiarow: rozmiarow(m.rozmiary, j),
+      zakres: zakresObreczy(m.rozmiary, j),
+    }),
+    tytulOg: `${STRONA.nazwa} ${m.nazwa}`,
+  });
 }
 
-export default async function StronaModelu({ params }: Props) {
-  const m = znajdz((await params).model);
-  if (!m) notFound();
+/** Strona modelu (pl: /opony-ciezarowe/power-s, en: /en/truck-tyres/power-s, de: /de/lkw-reifen/power-s). */
+export function Model({ j, m }: { j: Jezyk; m: ModelOpony }) {
+  const t = slownik(j);
+  const d = opisDanych(j);
+  const typo = typografia(j);
   const zWariantem = m.rozmiary.some((r) => r.wariant);
-  const wiersze = [...m.rozmiary].sort((a, b) => porzadekRozmiarow(a.rozmiar, b.rozmiar));
+  const wiersze = [...m.rozmiary]
+    .sort((a, b) => porzadekRozmiarow(a.rozmiar, b.rozmiar))
+    .map((r) => ({ ...r, wariant: d.wariant(r.wariant) }));
   const inne = MODELE.filter((x) => x.slug !== m.slug);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `WellPlus ${m.nazwa}`,
-    brand: { "@type": "Brand", name: "WellPlus" },
-    category: "Opony ciężarowe",
-    description: m.cechy.join(" "),
-    image: `${STRONA.url}/obrazy/${m.zdjecia[0].obraz}-800.webp`,
-    url: `${STRONA.url}/opony-ciezarowe/${m.slug}`,
-  };
-
   const zdjecie = ZDJECIE_ZASTOSOWANIA[m.zastosowanie];
   return (
     <Strona>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={skryptJsonLd(jsonLdModel(j, m))} />
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        <nav aria-label="Ścieżka" className="pt-4 text-maly text-cichy">
-          <Link href="/" className="hover:underline">
+        <nav aria-label={t.model.okruszki} className="pt-4 text-maly text-cichy">
+          <Link href={sciezka(j, GLOWNA)} className="hover:underline">
             WellPlus
           </Link>
           <span aria-hidden="true"> / </span>
-          <Link href="/opony-ciezarowe" className="hover:underline">
-            Rozmiary
+          <Link href={sciezka(j, LISTA)} className="hover:underline">
+            {t.model.rozmiary}
           </Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{m.nazwa}</span>
@@ -86,44 +73,42 @@ export default async function StronaModelu({ params }: Props) {
           <div>
             <p className="flex items-center gap-3 font-marka font-medium">
               <span aria-hidden="true" className="h-6 w-1 rounded-pigulka bg-marka" />
-              Bieżnik na {OS_NA[m.os]}
+              {t.model.bieznikNa(d.osNa[m.os])}
             </p>
             <h1 className="mt-3 text-tytul leading-[0.95] tracking-[-0.03em] text-marka">{m.nazwa}</h1>
-            <p className="mt-4 text-wiekszy">
-              Opona ciężarowa WellPlus {ZASTOSOWANIE_DO[m.zastosowanie]}.
-            </p>
+            <p className="mt-4 text-wiekszy">{t.model.zdanie(d.zastosowanieDo[m.zastosowanie])}</p>
             <dl className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[
-                ["Rozmiary", String(new Set(m.rozmiary.map((r) => r.rozmiar)).size)],
-                ["Obręcze", zakresObreczy(m.rozmiary)],
-                ["Oś", OS_NAZWA[m.os].replace(/^oś /, "")],
-                ["Oznaczenia", [m.mPlusS && "M+S", m.pmsf && "3PMSF"].filter(Boolean).join(", ")],
-              ].map(([t, w]) => (
-                <div key={t} className="rounded-pole bg-tint px-4 py-3">
-                  <dt className="text-maly text-cichy">{t}</dt>
-                  <dd className="font-marka font-medium">{w}</dd>
+                [t.model.kafle.rozmiary, String(new Set(m.rozmiary.map((r) => r.rozmiar)).size)],
+                [t.model.kafle.obrecze, zakresObreczy(m.rozmiary, j)],
+                [t.model.kafle.os, d.osKrotko[m.os]],
+                [t.model.kafle.oznaczenia, [m.mPlusS && "M+S", m.pmsf && "3PMSF"].filter(Boolean).join(", ")],
+              ].map(([nazwa, wartosc]) => (
+                <div key={nazwa} className="rounded-pole bg-tint px-4 py-3">
+                  <dt className="text-maly text-cichy">{nazwa}</dt>
+                  <dd className="font-marka font-medium">{wartosc}</dd>
                 </div>
               ))}
             </dl>
-            <h2 className="sr-only">Cechy</h2>
+            <h2 className="sr-only">{t.model.cechy}</h2>
             <ul className="mt-7 max-w-[60ch] space-y-3">
-              {m.cechy.map((c) => (
+              {d.cechy(m).map((c) => (
                 <li key={c} className="relative pl-6">
                   <span aria-hidden="true" className="absolute top-[0.55em] left-0 size-2.5 rounded-pigulka bg-marka" />
-                  {sierotki(c)}
+                  {typo(c)}
                 </li>
               ))}
             </ul>
             <p className="mt-6 text-maly text-cichy">
-              Opis i&nbsp;dane według{" "}
+              {t.katalog.wedlug}{" "}
               <a href={KATALOG_PDF.href} className="underline underline-offset-2 hover:text-tekst">
-                katalogu producenta 2023 (PDF)
+                {t.katalog.wedlugLink}
               </a>
               .
             </p>
           </div>
           <div className="max-md:order-first">
-            <OponaNaKole m={m} priorytet />
+            <OponaNaKole j={j} m={m} priorytet />
           </div>
         </div>
       </div>
@@ -131,9 +116,14 @@ export default async function StronaModelu({ params }: Props) {
       {/* Zdjęcie z katalogu dla zastosowania modelu: pas z zaokrąglonymi rogami, nachodzi na sekcję tabeli. */}
       <div className="mx-auto max-w-strona px-5 md:px-8">
         <figure className="wejscie relative overflow-hidden rounded-karta">
-          <Obraz nazwa={zdjecie.obraz} alt={zdjecie.alt} sizes="(min-width: 76rem) 72rem, 96vw" className="h-44 w-full object-cover sm:h-64 md:h-80" />
+          <Obraz
+            nazwa={zdjecie}
+            alt={t.model.zdjecie[m.zastosowanie]}
+            sizes="(min-width: 76rem) 72rem, 96vw"
+            className="h-44 w-full object-cover sm:h-64 md:h-80"
+          />
           <figcaption className="absolute bottom-3 left-4 rounded-pigulka bg-noc/75 px-3 py-1 text-maly text-noc-tekst">
-            {zdjecie.podpis}
+            {t.zdjecieKatalogu}
           </figcaption>
         </figure>
       </div>
@@ -141,30 +131,36 @@ export default async function StronaModelu({ params }: Props) {
       <section aria-labelledby="rozmiary" className="-mt-16 bg-tint pt-28 pb-14 md:-mt-24 md:pt-36">
         <div className="mx-auto max-w-strona px-5 md:px-8">
           <h2 id="rozmiary" className="text-naglowek">
-            Rozmiary {m.nazwa}
+            {t.model.rozmiaryTytul(m.nazwa)}
           </h2>
           <p className="mt-2 mb-6 text-cichy">
-            {rozmiarow(m.rozmiary)}
+            {rozmiarow(m.rozmiary, j)}
             {wiersze.length > new Set(wiersze.map((r) => r.rozmiar)).size &&
-              `, ${pozycji(wiersze.length)}: ten sam rozmiar bywa w\u00a0kilku wersjach PR i\u00a0indeksu`}
+              `, ${t.model.wersje(pozycji(wiersze.length, j))}`}
             .
           </p>
           <div className="md:rounded-karta md:bg-bialy md:px-7 md:py-5">
-            <TabelaRozmiarow wiersze={wiersze} podpis={`Rozmiary opony WellPlus ${m.nazwa}`} zWariantem={zWariantem} />
+            <TabelaRozmiarow
+              j={j}
+              t={tekstyTabeli(j)}
+              wiersze={wiersze}
+              podpis={t.tabela.podpisModelu(m.nazwa)}
+              zWariantem={zWariantem}
+            />
           </div>
           <div className="mt-6 rounded-karta bg-bialy p-6 md:p-8">
-            <Legenda />
+            <Legenda j={j} />
           </div>
 
           <nav aria-labelledby="inne" className="wejscie pt-14">
             <h2 id="inne" className="text-naglowek">
-              Inne modele
+              {t.model.inne}
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {inne.map((x) => (
                 <li key={x.slug}>
                   <Link
-                    href={`/opony-ciezarowe/${x.slug}`}
+                    href={sciezka(j, { typ: "model", slug: x.slug })}
                     className="group flex h-full items-center gap-4 rounded-karta bg-bialy p-3 pr-4 hover:-translate-y-1 hover:shadow-karta"
                   >
                     <span className="relative flex h-24 w-16 shrink-0 items-end justify-center">
@@ -173,7 +169,7 @@ export default async function StronaModelu({ params }: Props) {
                     </span>
                     <span>
                       <span className="block font-marka font-medium whitespace-nowrap text-marka group-hover:underline">{x.nazwa}</span>
-                      <span className="block text-maly text-cichy">{OS_NAZWA[x.os]}</span>
+                      <span className="block text-maly text-cichy">{d.os[x.os]}</span>
                     </span>
                   </Link>
                 </li>
@@ -183,7 +179,7 @@ export default async function StronaModelu({ params }: Props) {
         </div>
       </section>
 
-      <Kontakt tytul={`Zapytaj o\u00a0${m.nazwa}`} tlo="papier" />
+      <Kontakt j={j} tytul={t.kontakt.zapytaj(m.nazwa)} tlo="papier" />
     </Strona>
   );
 }
