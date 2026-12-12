@@ -6,6 +6,7 @@ import { Kontakt } from "@/components/Kontakt";
 import { Obraz } from "@/components/Obraz";
 import { KATALOG_PDF } from "@/lib/strona";
 import { porzadekRozmiarow } from "@/lib/format";
+import { Strona } from "@/components/Strona";
 
 export const metadata: Metadata = {
   title: "Rozmiary opon ciężarowych",
@@ -24,7 +25,7 @@ export default function Rozmiary() {
   }));
 
   return (
-    <>
+    <Strona>
       {/* Nagłówek podstrony: zdjęcie z katalogu w zaokrąglonej ramie i biała płyta z tytułem (wzór: Thaumatec). */}
       <div className="mx-auto max-w-strona px-5 md:px-8">
         <div className="relative">
@@ -60,6 +61,6 @@ export default function Rozmiary() {
         </div>
       </div>
       <Kontakt />
-    </>
+    </Strona>
   );
 }

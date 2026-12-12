@@ -104,30 +104,121 @@
   }
 }
 
-/* Siatka kropek przy zdjęciu na pierwszym ekranie: jeden ślad dekoracji starej strony. */
-.kropki {
-  background-image: radial-gradient(var(--color-marka) 2.5px, transparent 3px);
-  background-size: 16px 16px;
-  opacity: 0.6;
+/* ---- Nagłówek przyklejony u góry: jego wysokość dla kotwic (scroll-padding) i przyklejonych filtrów. ---- */
+:root {
+  --naglowek: 4rem;
+}
+@media (min-width: 48rem) {
+  :root {
+    --naglowek: 4.75rem;
+  }
+}
+html {
+  scroll-padding-top: calc(var(--naglowek) + 0.75rem);
 }
 
-/* Pasek czasu pod aktywną zakładką przełącznika modeli (jedyny zaplanowany ruch strony). */
-@keyframes pasek-czasu {
+/* ---- Ruch (v2 po uwagach Dawida: więcej przejść, bez pokazu slajdów). Wszystko wyłączone przy reduced motion. ---- */
+@layer base {
+  a,
+  button {
+    transition:
+      color 0.15s ease-out,
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out,
+      box-shadow 0.2s ease-out,
+      translate 0.2s ease-out;
+  }
+}
+
+/* Zmiana modelu: opona wjeżdża z kierunku wybranego modelu (--kierunek = 1 albo -1), tekst wchodzi chwilę później.
+   Animacja rusza sama, gdy panel przestaje być ukryty (display: none → block). */
+@keyframes opona-wjazd {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    translate: calc(var(--kierunek, 1) * 3.5rem) 0;
+    scale: 0.96;
   }
+}
+@keyframes tekst-wejscie {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+.scena-opona {
+  animation: opona-wjazd 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.scena-opona + .scena-opona {
+  animation-delay: 0.06s;
+}
+.scena-tekst {
+  animation: tekst-wejscie 0.4s 0.1s ease-out both;
+}
+
+/* Wejście sekcji przy przewijaniu: animacja sterowana przewijaniem (CSS, bez JS). Bez wsparcia przeglądarki
+   treść po prostu stoi; przewijanie w górę cofa animację bez migania. */
+@keyframes wejscie {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+@supports (animation-timeline: view()) {
+  .wejscie {
+    animation: wejscie linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+/* Przejścia między podstronami (React <ViewTransition> na każdej stronie, Next.js App Router). Nagłówek stoi. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.strona) {
+  animation: 0.16s ease-in both strona-zanik;
+}
+::view-transition-new(.strona) {
+  animation: 0.28s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both strona-pojaw;
+}
+::view-transition-group(naglowek) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(naglowek) {
+  display: none;
+}
+::view-transition-new(naglowek) {
+  animation: none;
+}
+@keyframes strona-zanik {
   to {
-    transform: scaleX(1);
+    opacity: 0;
   }
 }
-.pasek-czasu {
-  animation-name: pasek-czasu;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
+@keyframes strona-pojaw {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .pasek-czasu {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+  .wejscie {
+    animation: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
 

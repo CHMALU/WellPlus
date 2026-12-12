@@ -48,6 +48,8 @@ for (const s of sciezki) {
     );
     strona.on("pageerror", (e) => konsola.push(e.message));
     await strona.goto(baza + s, { waitUntil: "networkidle" });
+    // Wejście sekcji sterowane przewijaniem (.wejscie) na zrzucie całej strony: stan końcowy (klatki ruchu: ruch.mjs).
+    await strona.addStyleTag({ content: ".wejscie{animation:none!important}" });
     await strona.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) {
         window.scrollTo(0, y);
@@ -58,6 +60,8 @@ for (const s of sciezki) {
     // Leniwe obrazy muszą się doczytać, inaczej na długich zrzutach zostają dziury.
     await strona.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager")));
     await strona.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 });
+    // decoding="async": obraz wczytany, ale jeszcze nie zdekodowany, wychodzi na zrzucie pusty.
+    await strona.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
     await strona.waitForTimeout(300);
     // PNG z paletą: tekst zostaje ostry, a plik jest kilka razy mniejszy (zrzuty są w repo).
     const zrzut = await strona.screenshot({ fullPage: true });

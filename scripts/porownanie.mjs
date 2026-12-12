@@ -54,9 +54,11 @@ for (const w of wersje) {
         }
         window.scrollTo({ top: 0, behavior: "instant" });
       });
-      await s.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation-play-state:paused!important} [data-sr-id],[data-aos]{opacity:1!important;visibility:visible!important;transform:none!important}" });
+      await s.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation-play-state:paused!important} [data-sr-id],[data-aos],.wejscie{opacity:1!important;visibility:visible!important;transform:none!important;translate:none!important;animation:none!important}" });
       await s.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager")));
       await s.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
+      // decoding="async": wczytany, ale niezdekodowany obraz wychodzi na zrzucie pusty.
+      await s.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
       await s.waitForTimeout(600);
       const zrzut = await s.screenshot({ fullPage: true });
       const plik = `${KAT}/zrzuty/${w}-${klucz}-${widok}.jpg`;

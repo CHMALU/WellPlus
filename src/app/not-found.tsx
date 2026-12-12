@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Obraz } from "@/components/Obraz";
+import { Strona } from "@/components/Strona";
 
 export const metadata = { title: "Nie ma takiej strony" };
 
 export default function NieZnaleziono() {
   return (
+    <Strona>
     <div className="mx-auto grid max-w-strona gap-10 px-5 pt-10 pb-24 md:grid-cols-2 md:items-center md:px-8 md:pt-16">
       <div>
         <h1 className="text-tytul leading-[0.95] tracking-[-0.03em]">Nie ma takiej strony</h1>
@@ -35,5 +37,6 @@ export default function NieZnaleziono() {
         />
       </div>
     </div>
+    </Strona>
   );
 }

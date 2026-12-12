@@ -11,6 +11,7 @@ import { Kontakt } from "@/components/Kontakt";
 import { porzadekRozmiarow, pozycji, rozmiarow, zakresObreczy } from "@/lib/format";
 import { sierotki } from "@/lib/typografia";
 import { KATALOG_PDF, STRONA } from "@/lib/strona";
+import { Strona } from "@/components/Strona";
 
 export const dynamicParams = false;
 
@@ -66,7 +67,7 @@ export default async function StronaModelu({ params }: Props) {
 
   const zdjecie = ZDJECIE_ZASTOSOWANIA[m.zastosowanie];
   return (
-    <>
+    <Strona>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-strona px-5 md:px-8">
         <nav aria-label="Ścieżka" className="pt-4 text-maly text-cichy">
@@ -129,7 +130,7 @@ export default async function StronaModelu({ params }: Props) {
 
       {/* Zdjęcie z katalogu dla zastosowania modelu: pas z zaokrąglonymi rogami, nachodzi na sekcję tabeli. */}
       <div className="mx-auto max-w-strona px-5 md:px-8">
-        <figure className="relative overflow-hidden rounded-karta">
+        <figure className="wejscie relative overflow-hidden rounded-karta">
           <Obraz nazwa={zdjecie.obraz} alt={zdjecie.alt} sizes="(min-width: 76rem) 72rem, 96vw" className="h-44 w-full object-cover sm:h-64 md:h-80" />
           <figcaption className="absolute bottom-3 left-4 rounded-pigulka bg-noc/75 px-3 py-1 text-maly text-noc-tekst">
             {zdjecie.podpis}
@@ -155,7 +156,7 @@ export default async function StronaModelu({ params }: Props) {
             <Legenda />
           </div>
 
-          <nav aria-labelledby="inne" className="pt-14">
+          <nav aria-labelledby="inne" className="wejscie pt-14">
             <h2 id="inne" className="text-naglowek">
               Inne modele
             </h2>
@@ -164,7 +165,7 @@ export default async function StronaModelu({ params }: Props) {
                 <li key={x.slug}>
                   <Link
                     href={`/opony-ciezarowe/${x.slug}`}
-                    className="group flex h-full items-center gap-4 rounded-karta bg-bialy p-3 pr-4 hover:shadow-karta"
+                    className="group flex h-full items-center gap-4 rounded-karta bg-bialy p-3 pr-4 hover:-translate-y-1 hover:shadow-karta"
                   >
                     <span className="relative flex h-24 w-16 shrink-0 items-end justify-center">
                       <span aria-hidden="true" className="absolute inset-x-0 top-1/2 aspect-square -translate-y-1/2 rounded-full bg-tint" />
@@ -183,6 +184,6 @@ export default async function StronaModelu({ params }: Props) {
       </section>
 
       <Kontakt tytul={`Zapytaj o\u00a0${m.nazwa}`} tlo="papier" />
-    </>
+    </Strona>
   );
 }

@@ -13,7 +13,7 @@ export function Kontakt({
 }) {
   return (
     <section id="kontakt" aria-labelledby="kontakt-tytul" className={`scroll-mt-4 ${tlo === "tint" ? "bg-tint" : "bg-papier"}`}>
-      <div className="mx-auto grid max-w-strona gap-10 px-5 pt-14 pb-24 md:grid-cols-2 md:items-center md:gap-16 md:px-8 md:pt-20 md:pb-32">
+      <div className="wejscie mx-auto grid max-w-strona gap-10 px-5 pt-14 pb-24 md:grid-cols-2 md:items-center md:gap-16 md:px-8 md:pt-20 md:pb-32">
         <div>
           <h2 id="kontakt-tytul" className="text-naglowek">
             {tytul}

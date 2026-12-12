@@ -24,7 +24,7 @@ export function KatalogRozmiarow({ grupy }: { grupy: Grupa[] }) {
   return (
     <>
       {/* Pasek filtrów w kolumnie treści (bez wystawania poza nią); przyklejony od md. */}
-      <div className="border-b border-linia bg-papier py-3 md:sticky md:top-0 md:z-10">
+      <div className="border-b border-linia bg-papier py-3 md:sticky md:top-(--naglowek) md:z-10">
         <div className="grid items-center gap-x-3 gap-y-1.5 md:grid-cols-[4.5rem_1fr] md:gap-y-2">
           <span id="filtr-os" className="text-maly text-cichy">
             Oś

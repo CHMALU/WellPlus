@@ -4,11 +4,11 @@ import type { Model, Zastosowanie } from "@/dane/modele";
 import { MODELE, OS_NAZWA, OS_NA, ZASTOSOWANIE_NAZWA, obrecz, wszystkieRozmiary } from "@/dane/modele";
 import { Obraz } from "@/components/Obraz";
 import { Kontakt } from "@/components/Kontakt";
-import { PrzelacznikModeli } from "@/components/PrzelacznikModeli";
-import { OponaNaKole } from "@/components/OponaNaKole";
+import { WyborModelu } from "@/components/WyborModelu";
 import { cale, kotwicaObreczy, kotwicaRozmiaru, odmiana, pokazRozmiar, rozmiarow, zakresObreczy } from "@/lib/format";
 import { IMPORTER, KATALOG_PDF, STRONA } from "@/lib/strona";
 import { sierotki } from "@/lib/typografia";
+import { Strona } from "@/components/Strona";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -47,10 +47,34 @@ const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string; alt: string; zdanie:
 
 function PanelModelu({ m, pierwszy }: { m: Model; pierwszy: boolean }) {
   const liczba = new Set(m.rozmiary.map((r) => r.rozmiar)).size;
+  const dwie = m.zdjecia.length > 1;
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center md:gap-14 lg:gap-20">
-      <div className="max-md:order-2">
-        <h3 className="font-marka text-[clamp(2.5rem,1.6rem+3vw,4rem)] leading-none text-marka">{m.nazwa}</h3>
+    <div className="grid gap-8 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-center md:gap-14 lg:gap-20">
+      {/* Scena: opona (albo dwa warianty bieżnika) na białym kole, cień na podłodze; wjeżdża przy zmianie modelu. */}
+      <div className="relative flex h-[18rem] items-end justify-center gap-4 sm:h-[24rem] sm:gap-8 lg:h-[28rem]">
+        <span
+          aria-hidden="true"
+          className="absolute top-[46%] left-1/2 aspect-square h-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-bialy"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-[1.6rem] left-1/2 h-6 w-[70%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(60_10_15/0.22),transparent)] sm:bottom-[1.9rem]"
+        />
+        {m.zdjecia.map((z) => (
+          <figure key={z.obraz} className="scena-opona relative flex h-full min-w-0 flex-col items-center justify-end">
+            <Obraz
+              nazwa={z.obraz}
+              alt={`Opona WellPlus ${m.nazwa}${z.podpis ? `, bieżnik: ${z.podpis}` : ""}`}
+              sizes={dwie ? "(min-width: 48rem) 13rem, 40vw" : "(min-width: 48rem) 18rem, 60vw"}
+              priorytet={pierwszy}
+              className="h-auto max-h-[calc(100%-2.25rem)] w-auto max-w-full drop-shadow-[0_18px_14px_rgb(60_10_15/0.18)]"
+            />
+            <figcaption className={`mt-3 h-6 text-maly text-cichy ${z.podpis ? "" : "invisible"}`}>{z.podpis || "–"}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="scena-tekst">
+        <h3 className="font-marka text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] leading-none tracking-[-0.02em] text-marka">{m.nazwa}</h3>
         <p className="mt-3 text-wiekszy">
           Opona na {OS_NA[m.os]}, {liczba === 1 ? "1 rozmiar" : rozmiarow(m.rozmiary)} na obręcze{" "}
           {zakresObreczy(m.rozmiary)}, z&nbsp;oznaczeniami {oznaczenia(m)}.
@@ -58,7 +82,7 @@ function PanelModelu({ m, pierwszy }: { m: Model; pierwszy: boolean }) {
         <ul className="mt-6 max-w-[52ch] space-y-3">
           {m.cechy.slice(0, 3).map((c) => (
             <li key={c} className="relative pl-6">
-              <span aria-hidden="true" className="absolute top-[0.55em] left-0 size-2.5 rounded-pigulka bg-marka" />
+              <span aria-hidden="true" className="absolute top-[0.6em] left-0 size-2.5 rounded-pigulka bg-marka" />
               {sierotki(c)}
             </li>
           ))}
@@ -66,7 +90,7 @@ function PanelModelu({ m, pierwszy }: { m: Model; pierwszy: boolean }) {
         <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
             href={`/opony-ciezarowe/${m.slug}`}
-            className="inline-flex min-h-12 items-center rounded-pigulka bg-marka px-7 font-marka font-medium text-bialy hover:bg-marka-ciemna"
+            className="inline-flex min-h-12 items-center rounded-pigulka bg-marka px-7 font-marka font-medium text-bialy hover:-translate-y-0.5 hover:bg-marka-ciemna hover:shadow-karta"
           >
             Rozmiary i&nbsp;dane {m.nazwa}
           </Link>
@@ -78,7 +102,6 @@ function PanelModelu({ m, pierwszy }: { m: Model; pierwszy: boolean }) {
           </a>
         </p>
       </div>
-      <OponaNaKole m={m} priorytet={pierwszy} />
     </div>
   );
 }
@@ -92,7 +115,7 @@ export default function StronaGlowna() {
     logo: `${STRONA.url}/logo.svg`,
   };
   return (
-    <>
+    <Strona>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Pierwszy ekran jak w 2023: tekst po lewej, zdjęcie w ramie wiszącej od góry strony po prawej.
@@ -112,7 +135,7 @@ export default function StronaGlowna() {
             </h1>
           </div>
 
-          <div className="relative mt-7 px-5 md:col-start-2 md:row-span-2 md:row-start-1 md:-mt-[5.25rem] md:px-0">
+          <div className="relative mt-7 px-5 md:col-start-2 md:row-span-2 md:row-start-1 md:-mt-(--naglowek) md:px-0">
             <div className="overflow-hidden rounded-t-karta rounded-b-[40px] border-b-[6px] border-marka md:rounded-t-none md:rounded-b-[80px]">
               <Obraz
                 nazwa="hero-ciagnik-w-oponie"
@@ -172,48 +195,48 @@ export default function StronaGlowna() {
         </div>
       </section>
 
-      {/* Przełącznik modeli na pasie w tincie czerwieni, z zaokrągloną górą. */}
+      {/* Bieżniki: półka ze wszystkimi oponami w jednej skali, pod nią scena wybranego modelu. */}
       <section
         id="modele"
         aria-labelledby="modele-tytul"
         className="scroll-mt-2 rounded-t-[40px] bg-tint pt-12 pb-16 md:rounded-t-[64px] md:pt-20 md:pb-24"
       >
         <div className="mx-auto max-w-strona px-5 md:px-8">
-          <PrzelacznikModeli
-            zakladki={MODELE.map((m) => ({
+          <div className="wejscie mb-8 md:mb-10 md:flex md:items-end md:justify-between md:gap-10">
+            <h2 id="modele-tytul" className="text-naglowek">
+              Bieżniki WellPlus
+            </h2>
+            <p className="mt-2 max-w-[48ch] text-cichy md:mt-0 md:text-right">
+              {odmiana(MODELE.length, ["model", "modele", "modeli"])}, każdy na inną oś albo trasę. Wybierz oponę,
+              żeby zobaczyć, do czego służy.
+            </p>
+          </div>
+          <WyborModelu
+            modele={MODELE.map((m) => ({
               id: m.slug,
+              kod: m.nazwa.replace(/^POWER\s+/, ""),
               nazwa: m.nazwa,
-              opis: OS_NAZWA[m.os],
+              os: OS_NAZWA[m.os],
+              miniatura: <Obraz nazwa={m.zdjecia[0].obraz} alt="" sizes="(min-width: 48rem) 6rem, 15vw" />,
             }))}
-            naglowek={
-              <>
-                <h2 id="modele-tytul" className="text-naglowek">
-                  Bieżniki WellPlus
-                </h2>
-                <p className="mt-2 max-w-[44ch] text-cichy">
-                  {odmiana(MODELE.length, ["model", "modele", "modeli"])}, każdy na inną oś albo trasę. Wybierz
-                  model, żeby zobaczyć, do czego służy.
-                </p>
-              </>
-            }
           >
             {MODELE.map((m, i) => (
               <PanelModelu key={m.slug} m={m} pierwszy={i === 0} />
             ))}
-          </PrzelacznikModeli>
+          </WyborModelu>
         </div>
       </section>
 
       {/* Zdjęcia z katalogu: trasa i budowa, opony stoją na dolnej krawędzi zdjęcia. */}
       <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pt-16 pb-8 md:px-8 md:pt-24">
-        <h2 id="zastosowania-tytul" className="text-naglowek">
+        <h2 id="zastosowania-tytul" className="wejscie text-naglowek">
           Na trasę i&nbsp;na budowę
         </h2>
         <div className="mt-8 space-y-16 md:mt-10 md:space-y-24">
           {ZASTOSOWANIA.map((z) => {
             const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
             return (
-              <article key={z.klucz} aria-labelledby={`zast-${z.klucz}`} className="relative">
+              <article key={z.klucz} aria-labelledby={`zast-${z.klucz}`} className="wejscie relative">
                 <div className="overflow-hidden rounded-karta">
                   <Obraz
                     nazwa={z.zdjecie}
@@ -264,7 +287,7 @@ export default function StronaGlowna() {
 
       {/* Ciemna płyta z rozmiarami i nocnym zdjęciem z katalogu (ciemny kolor użyty drugi raz w stopce). */}
       <section aria-labelledby="rozmiary-tytul" className="mx-auto max-w-strona px-5 py-16 md:px-8 md:py-24">
-        <div className="relative overflow-hidden rounded-karta bg-noc text-noc-tekst">
+        <div className="wejscie relative overflow-hidden rounded-karta bg-noc text-noc-tekst">
           <div className="absolute inset-y-0 right-0 hidden w-[46%] lg:block">
             <Obraz
               nazwa="trasa-noc"
@@ -324,6 +347,6 @@ export default function StronaGlowna() {
       </section>
 
       <Kontakt />
-    </>
+    </Strona>
   );
 }
