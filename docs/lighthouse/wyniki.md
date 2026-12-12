@@ -30,3 +30,9 @@
 | v2 2026-12-12 en+de | http://localhost:8091/en | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 894 KiB |
 | v2 2026-12-12 en+de | http://localhost:8091/de/lkw-reifen/power-s | telefon | 94 | 100 | 100 | 100 | 1.7 s | 0 | Total size was 695 KiB |
 | v2 2026-12-12 en+de | http://localhost:8091/de/lkw-reifen/power-s | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 | Total size was 790 KiB |
+| po-przegladzie-2 | http://localhost:8091/ | telefon | 99 | 100 | 100 | 100 | 2.1 s | 0 | Total size was 934 KiB |
+| po-przegladzie-2 | http://localhost:8091/ | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 885 KiB |
+| po-przegladzie-2 | http://localhost:8091/de/lkw-reifen/power-s | telefon | 97 | 100 | 100 | 100 | 1.7 s | 0 | Total size was 696 KiB |
+| po-przegladzie-2 | http://localhost:8091/de/lkw-reifen/power-s | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 | Total size was 790 KiB |
+| po-przegladzie-2 | http://localhost:8091/en/truck-tyres | telefon | 100 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 671 KiB |
+| po-przegladzie-2 | http://localhost:8091/en/truck-tyres | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 704 KiB |
