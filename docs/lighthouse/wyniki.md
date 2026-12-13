@@ -36,3 +36,9 @@
 | po-przegladzie-2 | http://localhost:8091/de/lkw-reifen/power-s | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 | Total size was 790 KiB |
 | po-przegladzie-2 | http://localhost:8091/en/truck-tyres | telefon | 100 | 100 | 100 | 100 | 1.6 s | 0 | Total size was 671 KiB |
 | po-przegladzie-2 | http://localhost:8091/en/truck-tyres | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 704 KiB |
+| poprawki-13-12 | http://localhost:8091/ | telefon | 99 | 100 | 100 | 100 | 2.1 s | 0 | Total size was 908 KiB |
+| poprawki-13-12 | http://localhost:8091/ | desktop | 100 | 97 | 100 | 100 | 0.4 s | 0 | Total size was 846 KiB |
+| poprawki-13-12 | http://localhost:8091/poradnik/kiedy-wymienic-opone-ciezarowa | telefon | 100 | 100 | 100 | 100 | 0.9 s | 0 | Total size was 658 KiB |
+| poprawki-13-12 | http://localhost:8091/poradnik/kiedy-wymienic-opone-ciezarowa | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 687 KiB |
+| poprawki-13-12b | http://localhost:8091/ | telefon | 99 | 100 | 100 | 100 | 2.1 s | 0 | Total size was 908 KiB |
+| poprawki-13-12b | http://localhost:8091/ | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 846 KiB |

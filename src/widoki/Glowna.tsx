@@ -197,7 +197,8 @@ export function Glowna({ j }: { j: Jezyk }) {
       {/* Dwa wejścia według zastosowania, zaraz pod pierwszym ekranem i przed półką (uwaga Dawida 13.12: trzy takie
           same kafle zdjęcie + panel pod rząd). Pierwszy ekran wybiera oś, karty wybierają trasę albo budowę; klik
           przewija do półki i wyróżnia na niej pasujące opony (WyborModelu, kotwica z t.kotwice.zastosowanie). Karta
-          to jeden odnośnik (nazwa w h3, rozciągnięta na całą kartę). Na telefonie zdjęcie z boku, karta niska. */}
+          to jeden odnośnik (nazwa w h3, rozciągnięta na całą kartę). Na telefonie zdjęcie z boku, karta niska.
+          Bez .wejscie: na desktopie karty są w pierwszym widoku, a wejście przy ładowaniu to tylko blady tekst. */}
       <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pb-14 md:px-8 md:pb-20">
         <h2 id="zastosowania-tytul" className="font-marka text-[1.5rem] leading-tight font-medium md:text-[1.75rem]">
           {g.zastosowaniaTytul}
@@ -208,7 +209,7 @@ export function Glowna({ j }: { j: Jezyk }) {
             return (
               <li
                 key={z.klucz}
-                className="wejscie group relative grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-karta bg-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-2 sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-1 md:grid-rows-[auto_1fr]"
+                className="group relative grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-karta bg-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-2 sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-1 md:grid-rows-[auto_1fr]"
               >
                 <div className="overflow-hidden">
                   <Obraz
