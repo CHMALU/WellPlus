@@ -14,7 +14,7 @@
 - `src/app/` — `(pl)/` (root layout pl, `page.tsx`, `opony-ciezarowe/page.tsx`, `opony-ciezarowe/[model]/page.tsx`),
   `[lang]/` (root layout en/de, `page.tsx`, `[lista]/page.tsx`, `[lista]/[model]/page.tsx`), `global-not-found.tsx`
   (404 → `out/404.html`), `sitemap.ts`, `robots.ts`, `globals.css` (tokeny `@theme`).
-- `src/components/` — `WyborModelu` (półka modeli na głównej, klient: ARIA tabs, hash `#power-x`, kierunek wjazdu), `Strona` (React
+- `src/components/` — `WyborModelu` (półka modeli na głównej, klient: ARIA tabs, hash `#power-x`, kierunek wjazdu, wyróżnienie grupy z kart zastosowań: `#na-trase`, `#na-budowe`), `Strona` (React
   ViewTransition wokół treści strony), `NaglowekPrzyklejony` (klient: tło po przewinięciu), `PrzelacznikJezyka`
   (klient: PL/EN/DE do odpowiednika strony), `OponaNaKole` (opona na białej karcie), `TabelaRozmiarow` (tabela,
   na telefonie wiersze), `KatalogRozmiarow` (filtr osi, klient), `Kontakt`, `Legenda`, `KlasaEU`, `Obraz`

@@ -91,3 +91,11 @@ do importera, **pobrać** katalog.
   i ruchu. Niemiecka tabela na telefonie: etykieta „Rollwid.” (pełna nazwa w nagłówku tabeli i legendzie), długie
   nagłówki kolumn z miękkim dzieleniem (`Roll&shy;widerstand`, `Profil&shy;tiefe`). Tymczasowe (decyzje
   w `docs/SPEC.md`).
+- 2026-12-13 (uwagi Dawida): „Na trasę i na budowę” i „Znajdź swój rozmiar” wyglądały jak trzy takie same kafle
+  zdjęcie + panel pod rząd. Karty zastosowań są teraz mniejsze, obok siebie (telefon: jedna pod drugą, zdjęcie z boku)
+  i stoją między pierwszym ekranem a „Bieżniki WellPlus”; klik przewija do półki, pasujące opony podnoszą się
+  i jaśnieją, reszta przygasa, wiersz pod półką zdejmuje wyróżnienie. Bez slidera (przy dwóch kartach karuzela tylko
+  chowa drugą). Pierwszy ekran wybiera oś, karty trasę: w „Na jaką oś?” zamiast „budowa i teren” jest „wszystkie
+  osie” (POWER A), żeby nie dublować karty budowy. Rozmiary stoją po bieżnikach. h1 głównej ze spacją przed
+  podtytułem (tekst nie skleja się w „WellPlusopony”), kontrola w `scripts/po-buildzie.mjs`.
+

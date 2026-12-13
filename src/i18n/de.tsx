@@ -32,7 +32,13 @@ export const de: Slownik = {
     importer: "Importeur",
     jezyk: "Sprache",
   },
-  kotwice: { modele: "modelle", kontakt: "kontakt", obrecz: "felge", legenda: "legende" },
+  kotwice: {
+    modele: "modelle",
+    kontakt: "kontakt",
+    obrecz: "felge",
+    legenda: "legende",
+    zastosowanie: { regionalne: "regionalverkehr", "on-off": "on-offroad" },
+  },
   stopka: { importer: "Importeur:", kraj: ", Polen", mapa: "Karte", wszystkieRozmiary: "Alle Größen" },
   katalog: {
     opis: "Herstellerkatalog 2023 (PDF, auf Englisch)",
@@ -118,7 +124,7 @@ export const de: Slownik = {
       "power-s": "Lenkachse",
       "power-d": "Antriebsachse",
       "power-t": "Trailerachse",
-      "power-a": "Baustelle und Gelände",
+      "power-a": "alle Achsen",
     },
     lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
       <>
@@ -137,6 +143,8 @@ export const de: Slownik = {
     oraz: " und ",
     rozmiaryIDane: (nazwa) => `Größen und Daten zum ${nazwa}`,
     zastosowaniaTytul: "Für Straße und Baustelle",
+    pokazBiezniki: (ile) => `${ile} anzeigen`,
+    pokazWszystkie: "Alle anzeigen",
     zastosowania: {
       regionalne: {
         alt: "Sattelzug auf leerer Straße in der Abenddämmerung (Foto aus dem WellPlus-Katalog)",

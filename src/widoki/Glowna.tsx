@@ -24,10 +24,13 @@ const unikalne = (o: string) =>
 /** Szybki wybór na krawędzi zdjęcia: oś → zakładka przełącznika modeli (#power-…). Napisy w słowniku. */
 const SZYBKI_WYBOR = ["power-s", "power-d", "power-t", "power-a"] as const;
 
-const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string }[] = [
-  { klucz: "regionalne", zdjecie: "trasa-zmierzch" },
-  { klucz: "on-off", zdjecie: "budowa-wywrotka" },
+/** Karty zastosowań: zdjęcie z katalogu i kadr (ciężarówka po lewej stronie obu zdjęć). */
+const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string; pozycja: string }[] = [
+  { klucz: "regionalne", zdjecie: "trasa-zmierzch", pozycja: "object-[22%_50%]" },
+  { klucz: "on-off", zdjecie: "budowa-wywrotka", pozycja: "object-[30%_60%]" },
 ];
+
+const wielkaLitera = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function PanelModelu({ j, m, pierwszy }: { j: Jezyk; m: Model; pierwszy: boolean }) {
   const t = slownik(j);
@@ -116,7 +119,9 @@ export function Glowna({ j }: { j: Jezyk }) {
               {g.haslo}
             </p>
             <h1 id="tytul" className="mt-3 text-tytul leading-[0.95] tracking-[-0.03em]">
-              WellPlus
+              {/* Spacja przed blokiem: bez niej tekst h1 skleja się w „WellPlusopony ciężarowe” (wyszukiwarka, czytnik
+                  ekranu); w układzie nic nie zmienia, bo podtytuł jest blokiem. */}
+              WellPlus{" "}
               <span className="mt-3 block text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] tracking-[-0.01em] text-cichy">
                 {g.podtytul}
               </span>
@@ -189,6 +194,53 @@ export function Glowna({ j }: { j: Jezyk }) {
         </div>
       </section>
 
+      {/* Dwa wejścia według zastosowania, zaraz pod pierwszym ekranem i przed półką (uwaga Dawida 13.12: trzy takie
+          same kafle zdjęcie + panel pod rząd). Pierwszy ekran wybiera oś, karty wybierają trasę albo budowę; klik
+          przewija do półki i wyróżnia na niej pasujące opony (WyborModelu, kotwica z t.kotwice.zastosowanie). Karta
+          to jeden odnośnik (nazwa w h3, rozciągnięta na całą kartę). Na telefonie zdjęcie z boku, karta niska. */}
+      <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pb-14 md:px-8 md:pb-20">
+        <h2 id="zastosowania-tytul" className="font-marka text-[1.5rem] leading-tight font-medium md:text-[1.75rem]">
+          {g.zastosowaniaTytul}
+        </h2>
+        <ul className="mt-5 grid gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+          {ZASTOSOWANIA.map((z) => {
+            const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
+            return (
+              <li
+                key={z.klucz}
+                className="wejscie group relative grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-karta bg-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-2 sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-1 md:grid-rows-[auto_1fr]"
+              >
+                <div className="overflow-hidden">
+                  <Obraz
+                    nazwa={z.zdjecie}
+                    alt={g.zastosowania[z.klucz].alt}
+                    sizes="(min-width: 76rem) 35rem, (min-width: 48rem) 46vw, 11rem"
+                    className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] md:h-52 lg:h-60 ${z.pozycja}`}
+                  />
+                </div>
+                <div className="flex flex-col p-4 sm:p-5 md:p-6">
+                  <h3 className="font-marka text-[1.25rem] leading-tight font-medium first-letter:uppercase md:text-[1.5rem]">
+                    <a
+                      href={`#${t.kotwice.zastosowanie[z.klucz]}`}
+                      className="after:absolute after:inset-0 focus-visible:outline-none"
+                    >
+                      {d.zastosowanie[z.klucz]}
+                    </a>
+                  </h3>
+                  <p className="mt-1.5 text-maly text-cichy md:text-[1rem]">{g.zastosowania[z.klucz].zdanie}</p>
+                  <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-marka font-medium md:mt-auto md:pt-5">
+                    <span className="text-marka">POWER {modele.map((m) => m.nazwa.replace(/^POWER\s+/, "")).join(", ")}</span>
+                    <span className="text-maly underline decoration-marka/40 decoration-2 underline-offset-[6px] transition-[text-decoration-color] group-hover:decoration-marka">
+                      {g.pokazBiezniki(odmiana(j, modele.length, FORMY.bieznik[j]))}
+                    </span>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       {/* Bieżniki: półka ze wszystkimi oponami w jednej skali, pod nią scena wybranego modelu. */}
       <section
         id={t.kotwice.modele}
@@ -206,6 +258,14 @@ export function Glowna({ j }: { j: Jezyk }) {
           </div>
           <WyborModelu
             etykieta={g.modeleTytul}
+            grupy={ZASTOSOWANIA.map((z) => ({
+              id: t.kotwice.zastosowanie[z.klucz],
+              modele: MODELE.filter((m) => m.zastosowanie === z.klucz).map((m) => m.slug),
+              opis: `${wielkaLitera(d.zastosowanie[z.klucz])}: ${MODELE.filter((m) => m.zastosowanie === z.klucz)
+                .map((m) => m.nazwa)
+                .join(", ")}`,
+            }))}
+            pokazWszystkie={g.pokazWszystkie}
             modele={MODELE.map((m) => ({
               id: m.slug,
               kod: m.nazwa.replace(/^POWER\s+/, ""),
@@ -218,58 +278,6 @@ export function Glowna({ j }: { j: Jezyk }) {
               <PanelModelu key={m.slug} j={j} m={m} pierwszy={i === 0} />
             ))}
           </WyborModelu>
-        </div>
-      </section>
-
-      {/* Zdjęcia z katalogu: trasa i budowa, opony stoją na dolnej krawędzi zdjęcia. */}
-      <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pt-16 pb-8 md:px-8 md:pt-24">
-        <h2 id="zastosowania-tytul" className="wejscie text-naglowek">
-          {g.zastosowaniaTytul}
-        </h2>
-        <div className="mt-8 space-y-16 md:mt-10 md:space-y-24">
-          {ZASTOSOWANIA.map((z) => {
-            const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
-            return (
-              <article key={z.klucz} aria-labelledby={`zast-${z.klucz}`} className="wejscie relative">
-                <div className="overflow-hidden rounded-karta">
-                  <Obraz
-                    nazwa={z.zdjecie}
-                    alt={g.zastosowania[z.klucz].alt}
-                    sizes="(min-width: 76rem) 72rem, 94vw"
-                    className="h-60 w-full object-cover object-left sm:h-80 md:h-[27rem]"
-                  />
-                </div>
-                <div className="relative mx-4 -mt-10 rounded-karta bg-bialy p-6 shadow-karta md:absolute md:top-6 md:right-6 md:m-0 md:w-[23rem] md:p-7">
-                  <h3 id={`zast-${z.klucz}`} className="font-marka text-[1.5rem] leading-tight first-letter:uppercase">
-                    {d.zastosowanie[z.klucz]}
-                  </h3>
-                  <p className="mt-2 text-cichy">{g.zastosowania[z.klucz].zdanie}</p>
-                  {/* Opony grupy jako linki do stron modeli (zdjęcie + nazwa), też na telefonie. */}
-                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-4">
-                    {modele.map((m) => (
-                      <li key={m.slug}>
-                        <Link
-                          href={sciezka(j, { typ: "model", slug: m.slug })}
-                          title={`${m.nazwa}: ${d.os[m.os]}`}
-                          className="group flex flex-col items-center gap-2 font-marka font-medium text-marka"
-                        >
-                          <Obraz
-                            nazwa={m.zdjecia[0].obraz}
-                            alt=""
-                            sizes="5rem"
-                            className="h-24 w-auto drop-shadow-[0_10px_8px_rgb(60_10_15/0.18)] transition-[translate] duration-200 group-hover:-translate-y-1"
-                          />
-                          <span className="underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-marka">
-                            {m.nazwa}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            );
-          })}
         </div>
       </section>
 

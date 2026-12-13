@@ -41,7 +41,8 @@ A report that something is fixed is not evidence: verify with a screenshot, a sc
 Wyjątki projektu (v2, `docs/design/kierunek.md`): charakter starej strony z 2023 zachowany na prośbę właściciela:
 ciepła biel z różowym tintem, Poppins (400 w nagłówkach, też tekst; Barlow w tabelach i danych), rama zdjęcia na pierwszym
 ekranie z zaokrąglonym dołem i czerwoną krawędzią, opona na białej karcie z cieniem (cień tylko na kartach leżących na zdjęciu albo nad sekcją),
-półka pięciu opon z przesuwaną kreską wyboru (`WyborModelu`). Promienie według ról: pigułka (przyciski, chipy), karta 28,
+półka pięciu opon z przesuwaną kreską wyboru (`WyborModelu`); nad nią dwie karty zastosowań (trasa, budowa), które
+wyróżniają na półce pasujące opony (uwaga Dawida 13.12). Promienie według ról: pigułka (przyciski, chipy), karta 28,
 pole 12, klasa 3; 0 tylko w tabelach. Ruch z umiarem, tylko jako odpowiedź na działanie (uwaga Dawida 12.12): wjazd
 opony z kierunku wyboru, wejście sekcji przy przewijaniu (`.wejscie`, CSS), hover, przejścia podstron (React
 `<ViewTransition>` w `Strona`); bez automatów; wszystko wyłączone przy reduced motion. Nagłówek przyklejony

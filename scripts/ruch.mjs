@@ -92,6 +92,33 @@ for (const [widok, w, h] of [
   const aktywnyPoKotwicy = await strona.getAttribute('[role="tab"][aria-selected="true"]', "id");
   wynik(aktywnyPoKotwicy === "zakladka-power-d", `${widok}: #power-d wybiera POWER D (${aktywnyPoKotwicy})`);
 
+  // Karty zastosowań nad półką: klik przewija do półki, wyróżnia pasujące opony i wybiera pierwszą; drugi klik w tę
+  // samą kartę (bez zmiany adresu) też działa; „Pokaż wszystkie” zdejmuje wyróżnienie; wybór spoza grupy też.
+  const polka = () =>
+    strona.evaluate(() => ({
+      wybrany: document.querySelector('[role="tab"][aria-selected="true"]').id.replace("zakladka-", ""),
+      jasne: [...document.querySelectorAll('[role="tab"]')].filter((t) => parseFloat(getComputedStyle(t.firstElementChild).opacity) > 0.6).map((t) => t.id.replace("zakladka-", "")),
+      przygaszone: [...document.querySelectorAll('[role="tab"]')].filter((t) => parseFloat(getComputedStyle(t.firstElementChild).opacity) < 0.3).length,
+      status: document.querySelector('#modele [role="status"]').textContent,
+      top: Math.round(document.querySelector("#modele").getBoundingClientRect().top),
+    }));
+  for (const [nr, grupa, pierwszy] of [[2, ["power-a", "power-d-plus"], "power-a"], [1, ["power-s", "power-d", "power-t"], "power-s"]]) {
+    for (const raz of [1, 2]) {
+      await strona.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await strona.click(`#zastosowania-tytul ~ ul > li:nth-child(${nr}) h3 a`);
+      await strona.waitForTimeout(1200);
+      const p = await polka();
+      wynik(
+        p.wybrany === pierwszy && grupa.every((g) => p.jasne.includes(g)) && p.przygaszone === 5 - grupa.length && p.status.length > 0 && p.top >= 0 && p.top < h / 2,
+        `${widok}: karta ${nr} (klik ${raz}) → wybrany ${p.wybrany}, wyróżnione ${p.jasne.join(" ")}, „${p.status}”, półka na ${p.top} px`,
+      );
+    }
+  }
+  await strona.click('#modele [role="status"] button');
+  await strona.waitForTimeout(400);
+  const poZdjeciu = await polka();
+  wynik(!poZdjeciu.status && poZdjeciu.przygaszone === 0 && poZdjeciu.jasne.length === 1, `${widok}: „Pokaż wszystkie” zdejmuje wyróżnienie (przygaszone: ${poZdjeciu.przygaszone}, jasne: ${poZdjeciu.jasne.join(" ")})`);
+
   // Zmiana modelu: klatki sceny (opona wjeżdża z kierunku wybranej opony).
   const scena = await strona.evaluate(() => {
     const polka = document.querySelector('[role="tablist"]');

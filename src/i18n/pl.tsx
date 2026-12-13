@@ -25,7 +25,13 @@ export const pl: Slownik = {
     importer: "Importer",
     jezyk: "Język",
   },
-  kotwice: { modele: "modele", kontakt: "kontakt", obrecz: "obrecz", legenda: "legenda" },
+  kotwice: {
+    modele: "modele",
+    kontakt: "kontakt",
+    obrecz: "obrecz",
+    legenda: "legenda",
+    zastosowanie: { regionalne: "na-trase", "on-off": "na-budowe" },
+  },
   stopka: { importer: "Importer:", kraj: "", mapa: "Mapa", wszystkieRozmiary: "Wszystkie rozmiary" },
   katalog: {
     opis: "Katalog producenta 2023 (PDF, po angielsku)",
@@ -106,7 +112,7 @@ export const pl: Slownik = {
     altHero:
       "Czerwony ciągnik z naczepą na autostradzie, widziany przez wnętrze opony WellPlus POWER S (okładka katalogu 2023)",
     naJakaOs: "Na jaką oś?",
-    szybkiWybor: { "power-s": "prowadząca", "power-d": "napędowa", "power-t": "naczepa", "power-a": "budowa i teren" },
+    szybkiWybor: { "power-s": "prowadząca", "power-d": "napędowa", "power-t": "naczepa", "power-a": "wszystkie osie" },
     lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
       <>
         {bieznikow} na oś prowadzącą, napędową, naczepę i&nbsp;do jazdy w&nbsp;terenie, {rozmiarow} na obręcze{" "}
@@ -123,6 +129,8 @@ export const pl: Slownik = {
     oraz: " i\u00a0",
     rozmiaryIDane: (nazwa) => `Rozmiary i\u00a0dane ${nazwa}`,
     zastosowaniaTytul: "Na trasę i\u00a0na budowę",
+    pokazBiezniki: (ile) => `Pokaż ${ile}`,
+    pokazWszystkie: "Pokaż wszystkie",
     zastosowania: {
       regionalne: {
         alt: "Ciągnik siodłowy z naczepą na pustej drodze o zmierzchu (zdjęcie z katalogu WellPlus)",

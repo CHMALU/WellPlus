@@ -43,7 +43,14 @@ export interface Slownik {
     jezyk: string;
   };
   /** Identyfikatory sekcji w adresie (#modele, #models). */
-  kotwice: { modele: string; kontakt: string; obrecz: string; legenda: string };
+  kotwice: {
+    modele: string;
+    kontakt: string;
+    obrecz: string;
+    legenda: string;
+    /** Karty zastosowań nad półką: kotwica wyróżnia pasujące modele na półce (WyborModelu). */
+    zastosowanie: Record<Zastosowanie, string>;
+  };
   stopka: { importer: string; kraj: string; mapa: string; wszystkieRozmiary: string };
   katalog: { opis: string; krotko: string; zrodlo: string; wedlug: string; wedlugLink: string };
   zdjecieKatalogu: string;
@@ -99,6 +106,10 @@ export interface Slownik {
     oraz: string;
     rozmiaryIDane: (nazwa: string) => ReactNode;
     zastosowaniaTytul: ReactNode;
+    /** Przycisk karty zastosowania: „Pokaż 3 bieżniki”. */
+    pokazBiezniki: (ile: string) => string;
+    /** Zdjęcie wyróżnienia modeli na półce. */
+    pokazWszystkie: string;
     zastosowania: Record<Zastosowanie, { alt: string; zdanie: string }>;
     znajdzRozmiar: string;
     znajdzRozmiarTekst: ReactNode;

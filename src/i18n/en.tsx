@@ -27,7 +27,13 @@ export const en: Slownik = {
     importer: "Importer",
     jezyk: "Language",
   },
-  kotwice: { modele: "models", kontakt: "contact", obrecz: "rim", legenda: "key" },
+  kotwice: {
+    modele: "models",
+    kontakt: "contact",
+    obrecz: "rim",
+    legenda: "key",
+    zastosowanie: { regionalne: "regional", "on-off": "on-off-road" },
+  },
   stopka: { importer: "Importer:", kraj: ", Poland", mapa: "Map", wszystkieRozmiary: "All sizes" },
   katalog: {
     opis: "Manufacturer’s 2023 catalogue (PDF)",
@@ -112,7 +118,7 @@ export const en: Slownik = {
       "power-s": "steer",
       "power-d": "drive",
       "power-t": "trailer",
-      "power-a": "construction and off-road",
+      "power-a": "all positions",
     },
     lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
       <>
@@ -129,6 +135,8 @@ export const en: Slownik = {
     oraz: " and ",
     rozmiaryIDane: (nazwa) => `${nazwa} sizes and data`,
     zastosowaniaTytul: "On the road and on site",
+    pokazBiezniki: (ile) => `Show ${ile}`,
+    pokazWszystkie: "Show all",
     zastosowania: {
       regionalne: {
         alt: "Tractor unit with semi-trailer on an empty road at dusk (photo from the WellPlus catalogue)",
