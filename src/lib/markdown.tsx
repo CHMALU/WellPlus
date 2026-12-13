@@ -51,15 +51,20 @@ export function Markdown({ tekst }: { tekst: string }) {
       }
       const [naglowek, ...reszta] = wiersze;
       bloki.push(
-        <div key={klucz++} className="artykul-tabela" role="region" aria-label={naglowek.join(", ")} tabIndex={0}>
+        <div key={klucz++} className="artykul-tabela" role="region" aria-label={naglowek.filter(Boolean).join(", ")} tabIndex={0}>
           <table>
             <thead>
               <tr>
-                {naglowek.map((k, n) => (
-                  <th key={n} scope="col">
-                    {wiersz(k)}
-                  </th>
-                ))}
+                {/* Pusta komórka narożna (tabela z nagłówkami wierszy) to <td>: pusty <th> nic nie nazywa. */}
+                {naglowek.map((k, n) =>
+                  k ? (
+                    <th key={n} scope="col">
+                      {wiersz(k)}
+                    </th>
+                  ) : (
+                    <td key={n} />
+                  ),
+                )}
               </tr>
             </thead>
             <tbody>

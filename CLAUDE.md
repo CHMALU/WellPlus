@@ -14,6 +14,7 @@ Stara strona: gałąź `legacy` (tag `legacy-2023`).
   danych opon (cechy, osie, warianty): `src/dane/tlumaczenia.ts`; liczby tylko z `modele.ts`.
 - SEO: `src/lib/seo.ts` (canonical, hreflang z x-default = en, pełny Open Graph), `src/lib/daneStrukturalne.ts`
   (JSON-LD). `scripts/po-buildzie.mjs` sprawdza lang, hreflang (zwrotność), OG, JSON-LD i sitemap.
+- Poradnik (`/poradnik`) jest tylko po polsku (`src/dane/poradnik.ts`): bez hreflang, en/de bez odpowiednika.
 - Polski tekst bez zmian przy pracy nad en/de; EN/DE czeka na native speakera (decyzje w `docs/SPEC.md`).
 
 ## Zasady
