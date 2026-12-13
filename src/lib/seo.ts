@@ -53,6 +53,19 @@ export function metadaneStrony(
   };
 }
 
+/**
+ * Metadane strony poradnika (tylko pl): canonical bez hreflang (nie ma wersji w innych językach), Open Graph bez
+ * alternatywnych lokalizacji, typ „article” dla artykułu.
+ */
+export function metadanePoradnika(s: StronaId, { tytul, opis }: { tytul: string; opis: string }): Metadata {
+  return {
+    title: tytul,
+    description: opis,
+    alternates: { canonical: adres("pl", s) },
+    openGraph: { ...og("pl", s, tytul, opis), alternateLocale: [], type: s.typ === "artykul" ? "article" : "website" },
+  };
+}
+
 /** Metadane root layoutu języka (domyślny tytuł, szablon „… | WellPlus”, ikony). */
 export function metadaneUkladu(j: Jezyk): Metadata {
   const t = slownik(j);

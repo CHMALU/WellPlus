@@ -34,7 +34,13 @@ export const en: Slownik = {
     legenda: "key",
     zastosowanie: { regionalne: "regional", "on-off": "on-off-road" },
   },
-  stopka: { importer: "Importer:", kraj: ", Poland", mapa: "Map", wszystkieRozmiary: "All sizes" },
+  stopka: {
+    importer: "Importer:",
+    kraj: ", Poland",
+    mapa: "Map",
+    wszystkieRozmiary: "All sizes",
+    stronaImportera: "Importer’s website: chmal.pl",
+  },
   katalog: {
     opis: "Manufacturer’s 2023 catalogue (PDF)",
     krotko: "Catalogue (PDF)",
@@ -56,6 +62,11 @@ export const en: Slownik = {
     altSiedziba: "Chmal company building on ul. Gospodarcza in Żary: service hall with six doors and customer office",
     mapa: "Show on Google Maps",
     zapytaj: (nazwa) => `Ask about ${nazwa}`,
+    gdzieKupic: {
+      tytul: "Where to buy",
+      firmy: ["Businesses:", "B2B trade portal for truck tyres oponyipc.pl"],
+      indywidualni: ["Private customers:", "truck tyres in the zielonaopona.pl online shop"],
+    },
   },
   legenda: {
     tytul: "How to read the markings",

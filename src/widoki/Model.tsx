@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { Model as ModelOpony, Zastosowanie } from "@/dane/modele";
 import { MODELE } from "@/dane/modele";
+import { ARTYKULY, PORADNIK_TEKSTY } from "@/dane/poradnik";
 import { opisDanych } from "@/dane/tlumaczenia";
 import { Obraz } from "@/components/Obraz";
 import { OponaNaKole } from "@/components/OponaNaKole";
@@ -29,18 +30,22 @@ export function metadaneModelu(j: Jezyk, m: ModelOpony): Metadata {
   const t = slownik(j);
   const d = opisDanych(j);
   const os = { nazwa: m.nazwa, osNa: d.osNa[m.os], typOpony: d.typOpony[m.os] };
-  return metadaneStrony(j, { typ: "model", slug: m.slug }, {
-    tytul: t.meta.modelTytul(os),
-    opis: t.meta.modelOpis({
-      ...os,
-      zast: m.zastosowanie,
-      zastosowanieDo: d.zastosowanieDo[m.zastosowanie],
-      rozmiarow: rozmiarow(m.rozmiary, j),
-      // Bez U+2060 (blokada łamania z zakresObreczy): w meta i OG nic nie daje, a podglądy potrafią go pokazać.
-      zakres: zakresObreczy(m.rozmiary, j).replaceAll("\u2060", ""),
-    }),
-    tytulOg: `${STRONA.nazwa} ${m.nazwa}`,
-  });
+  return metadaneStrony(
+    j,
+    { typ: "model", slug: m.slug },
+    {
+      tytul: t.meta.modelTytul(os),
+      opis: t.meta.modelOpis({
+        ...os,
+        zast: m.zastosowanie,
+        zastosowanieDo: d.zastosowanieDo[m.zastosowanie],
+        rozmiarow: rozmiarow(m.rozmiary, j),
+        // Bez U+2060 (blokada łamania z zakresObreczy): w meta i OG nic nie daje, a podglądy potrafią go pokazać.
+        zakres: zakresObreczy(m.rozmiary, j).replaceAll("\u2060", ""),
+      }),
+      tytulOg: `${STRONA.nazwa} ${m.nazwa}`,
+    },
+  );
 }
 
 /** Strona modelu (pl: /opony-ciezarowe/power-s, en: /en/truck-tyres/power-s, de: /de/lkw-reifen/power-s). */
@@ -165,11 +170,21 @@ export function Model({ j, m }: { j: Jezyk; m: ModelOpony }) {
                     className="group flex h-full items-center gap-4 rounded-karta bg-bialy p-3 pr-4 hover:-translate-y-1 hover:shadow-karta"
                   >
                     <span className="relative flex h-24 w-16 shrink-0 items-end justify-center">
-                      <span aria-hidden="true" className="absolute inset-x-0 top-1/2 aspect-square -translate-y-1/2 rounded-full bg-tint" />
-                      <Obraz nazwa={x.zdjecia[0].obraz} alt="" sizes="4rem" className="relative h-full w-auto max-w-none" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-1/2 aspect-square -translate-y-1/2 rounded-full bg-tint"
+                      />
+                      <Obraz
+                        nazwa={x.zdjecia[0].obraz}
+                        alt=""
+                        sizes="4rem"
+                        className="relative h-full w-auto max-w-none"
+                      />
                     </span>
                     <span>
-                      <span className="block font-marka font-medium whitespace-nowrap text-marka group-hover:underline">{x.nazwa}</span>
+                      <span className="block font-marka font-medium whitespace-nowrap text-marka group-hover:underline">
+                        {x.nazwa}
+                      </span>
                       <span className="block text-maly text-cichy">{d.os[x.os]}</span>
                     </span>
                   </Link>
@@ -177,6 +192,30 @@ export function Model({ j, m }: { j: Jezyk; m: ModelOpony }) {
               ))}
             </ul>
           </nav>
+
+          {/* Poradnik jest tylko po polsku: artykuły, które opisują ten model. */}
+          {j === "pl" && ARTYKULY.some((a) => a.modele.includes(m.slug)) && (
+            <nav aria-labelledby="z-poradnika" className="wejscie pt-14">
+              <h2 id="z-poradnika" className="text-naglowek">
+                {PORADNIK_TEKSTY.naStronieModelu}
+              </h2>
+              <ul className="mt-6 grid gap-3 md:grid-cols-2">
+                {ARTYKULY.filter((a) => a.modele.includes(m.slug)).map((a) => (
+                  <li key={a.slug}>
+                    <Link
+                      href={sciezka("pl", { typ: "artykul", slug: a.slug })}
+                      className="group block h-full rounded-karta bg-bialy p-5 hover:-translate-y-1 hover:shadow-karta md:p-6"
+                    >
+                      <span className="block font-marka text-[1.25rem] leading-tight font-medium group-hover:text-marka group-hover:underline">
+                        {a.tytul}
+                      </span>
+                      <span className="mt-2 block text-cichy">{a.lead}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
       </section>
 

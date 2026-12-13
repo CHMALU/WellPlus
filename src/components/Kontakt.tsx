@@ -1,7 +1,7 @@
 import { Obraz } from "@/components/Obraz";
 import type { Jezyk } from "@/i18n/jezyki";
 import { slownik } from "@/i18n/slownik";
-import { IMPORTER } from "@/lib/strona";
+import { IMPORTER, SKLEPY } from "@/lib/strona";
 import { typografia } from "@/lib/typografia";
 
 /** Kontakt z importerem. Ten sam układ na każdej stronie (WCAG 3.2.6), nad ciemną stopką. */
@@ -54,6 +54,22 @@ export function Kontakt({
               {IMPORTER.email}
             </a>
           </p>
+          <div className="mt-8 border-t border-linia-mocna/40 pt-6">
+            <h3 className="font-marka text-wiekszy font-medium">{t.kontakt.gdzieKupic.tytul}</h3>
+            <ul className="mt-3 space-y-2">
+              {(["firmy", "indywidualni"] as const).map((k) => (
+                <li key={k}>
+                  <span className="text-cichy">{t.kontakt.gdzieKupic[k][0]}</span>{" "}
+                  <a
+                    href={SKLEPY[k]}
+                    className="underline decoration-marka decoration-2 underline-offset-4 hover:text-marka"
+                  >
+                    {t.kontakt.gdzieKupic[k][1]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <figure>
           {/* Rama jak zdjęcie na pierwszym ekranie: zaokrąglony dół i czerwona krawędź. */}

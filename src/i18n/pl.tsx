@@ -32,7 +32,13 @@ export const pl: Slownik = {
     legenda: "legenda",
     zastosowanie: { regionalne: "na-trase", "on-off": "na-budowe" },
   },
-  stopka: { importer: "Importer:", kraj: "", mapa: "Mapa", wszystkieRozmiary: "Wszystkie rozmiary" },
+  stopka: {
+    importer: "Importer:",
+    kraj: "",
+    mapa: "Mapa",
+    wszystkieRozmiary: "Wszystkie rozmiary",
+    stronaImportera: "Strona importera: chmal.pl",
+  },
   katalog: {
     opis: "Katalog producenta 2023 (PDF, po angielsku)",
     krotko: "Katalog (PDF)",
@@ -54,6 +60,11 @@ export const pl: Slownik = {
     altSiedziba: "Budynek firmy Chmal przy ul. Gospodarczej w Żarach: hala serwisu z sześcioma bramami i biuro obsługi",
     mapa: "Pokaż na mapie Google",
     zapytaj: (nazwa) => `Zapytaj o\u00a0${nazwa}`,
+    gdzieKupic: {
+      tytul: "Gdzie kupić",
+      firmy: ["Firmy:", "hurtowy portal B2B z\u00a0oponami ciężarowymi oponyipc.pl"],
+      indywidualni: ["Klienci indywidualni:", "opony ciężarowe w\u00a0sklepie internetowym zielonaopona.pl"],
+    },
   },
   legenda: {
     tytul: "Jak czytać oznaczenia",
@@ -115,8 +126,7 @@ export const pl: Slownik = {
     szybkiWybor: { "power-s": "prowadząca", "power-d": "napędowa", "power-t": "naczepa", "power-a": "wszystkie osie" },
     lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
       <>
-        {bieznikow} na oś prowadzącą, napędową, naczepę i&nbsp;do jazdy w&nbsp;terenie, {rozmiarow} na obręcze{" "}
-        {zakres}
+        {bieznikow} na oś prowadzącą, napędową, naczepę i&nbsp;do jazdy w&nbsp;terenie, {rozmiarow} na obręcze {zakres}
         {oznaczone ? ", każdy z\u00a0oznaczeniami M+S i\u00a03PMSF" : ""}. Do Polski sprowadza je {importer} z&nbsp;Żar.
       </>
     ),

@@ -1,6 +1,8 @@
 // Dane strukturalne (JSON-LD, schema.org) w języku strony. Tylko to, co widać na stronie i wynika z danych:
 // bez ofert, cen i ocen (strona marki nic nie sprzedaje). Importer jest Organization z `brand`, nie producentem.
 import type { Model } from "@/dane/modele";
+import type { Artykul } from "@/dane/poradnik";
+import { PORADNIK_TEKSTY } from "@/dane/poradnik";
 import { opisDanych } from "@/dane/tlumaczenia";
 import type { Jezyk } from "@/i18n/jezyki";
 import { JEZYKI } from "@/i18n/jezyki";
@@ -77,6 +79,52 @@ export function jsonLdModel(j: Jezyk, m: Model) {
       },
     ],
   };
+}
+
+/** Poradnik (lista): BreadcrumbList jak widoczna ścieżka. */
+export function jsonLdPoradnik() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [okruszkiPoradnika()],
+  };
+}
+
+/** Artykuł poradnika: Article (bez dat: teksty nie są wpisami z datą) + BreadcrumbList. */
+export function jsonLdArtykul(a: Artykul) {
+  const url = adres("pl", { typ: "artykul", slug: a.slug });
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#artykul`,
+        headline: a.tytul,
+        description: a.metaOpis,
+        inLanguage: "pl",
+        url,
+        mainEntityOfPage: url,
+        image: `${STRONA.url}/og/wellplus.png`,
+        author: { "@type": "Organization", name: IMPORTER.nazwa, url: IMPORTER.www },
+        publisher: { "@type": "Organization", name: IMPORTER.nazwa, url: IMPORTER.www },
+      },
+      okruszkiPoradnika(a),
+    ],
+  };
+}
+
+function okruszkiPoradnika(a?: Artykul) {
+  const lista = [
+    { "@type": "ListItem", position: 1, name: STRONA.nazwa, item: adres("pl", GLOWNA) },
+    { "@type": "ListItem", position: 2, name: PORADNIK_TEKSTY.tytul, item: adres("pl", { typ: "poradnik" }) },
+  ];
+  if (a)
+    lista.push({
+      "@type": "ListItem",
+      position: 3,
+      name: a.tytul,
+      item: adres("pl", { typ: "artykul", slug: a.slug }),
+    });
+  return { "@type": "BreadcrumbList", itemListElement: lista };
 }
 
 /** <script type="application/ld+json"> bez znaku „<” w treści (ochrona przed zamknięciem skryptu). */

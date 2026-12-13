@@ -51,7 +51,14 @@ export interface Slownik {
     /** Karty zastosowań nad półką: kotwica wyróżnia pasujące modele na półce (WyborModelu). */
     zastosowanie: Record<Zastosowanie, string>;
   };
-  stopka: { importer: string; kraj: string; mapa: string; wszystkieRozmiary: string };
+  stopka: {
+    importer: string;
+    kraj: string;
+    mapa: string;
+    wszystkieRozmiary: string;
+    /** Opisowy tekst linku do strony importera (chmal.pl). */
+    stronaImportera: string;
+  };
   katalog: { opis: string; krotko: string; zrodlo: string; wedlug: string; wedlugLink: string };
   zdjecieKatalogu: string;
   altOpony: (nazwa: string, wariant?: string) => string;
@@ -62,6 +69,8 @@ export interface Slownik {
     altSiedziba: string;
     mapa: string;
     zapytaj: (nazwa: string) => string;
+    /** „Gdzie kupić”: [etykieta, opisowy tekst linku] dla firm i klientów indywidualnych (SKLEPY w lib/strona.ts). */
+    gdzieKupic: { tytul: string; firmy: [string, string]; indywidualni: [string, string] };
   };
   legenda: { tytul: string; pozycje: { dt: string; dd: string }[] };
   tabela: {
@@ -97,7 +106,13 @@ export interface Slownik {
     altHero: string;
     naJakaOs: string;
     szybkiWybor: Record<"power-s" | "power-d" | "power-t" | "power-a", string>;
-    lead: (p: { bieznikow: string; rozmiarow: string; zakres: ReactNode; oznaczone: boolean; importer: string }) => ReactNode;
+    lead: (p: {
+      bieznikow: string;
+      rozmiarow: string;
+      zakres: ReactNode;
+      oznaczone: boolean;
+      importer: string;
+    }) => ReactNode;
     dobierz: string;
     wszystkieRozmiary: string;
     modeleTytul: string;

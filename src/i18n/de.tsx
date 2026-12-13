@@ -39,7 +39,13 @@ export const de: Slownik = {
     legenda: "legende",
     zastosowanie: { regionalne: "regionalverkehr", "on-off": "on-offroad" },
   },
-  stopka: { importer: "Importeur:", kraj: ", Polen", mapa: "Karte", wszystkieRozmiary: "Alle Größen" },
+  stopka: {
+    importer: "Importeur:",
+    kraj: ", Polen",
+    mapa: "Karte",
+    wszystkieRozmiary: "Alle Größen",
+    stronaImportera: "Website des Importeurs: chmal.pl",
+  },
   katalog: {
     opis: "Herstellerkatalog 2023 (PDF, auf Englisch)",
     krotko: "Katalog (PDF)",
@@ -58,10 +64,14 @@ export const de: Slownik = {
       </>
     ),
     telefon: { stacjonarny: "Festnetz", komórkowy: "Mobil" },
-    altSiedziba:
-      "Firmengebäude von Chmal in der ul. Gospodarcza in Żary: Servicehalle mit sechs Toren und Kundenbüro",
+    altSiedziba: "Firmengebäude von Chmal in der ul. Gospodarcza in Żary: Servicehalle mit sechs Toren und Kundenbüro",
     mapa: "Auf Google Maps anzeigen",
     zapytaj: (nazwa) => `Fragen zu ${nazwa}`,
+    gdzieKupic: {
+      tytul: "Bezugsquellen",
+      firmy: ["Gewerbekunden:", "B2B-Großhandelsportal für LKW-Reifen oponyipc.pl"],
+      indywidualni: ["Privatkunden:", "LKW-Reifen im Onlineshop zielonaopona.pl"],
+    },
   },
   legenda: {
     tytul: "So lesen Sie die Kennzeichnung",
@@ -128,8 +138,7 @@ export const de: Slownik = {
     },
     lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
       <>
-        {bieznikow} für Lenk-, Antriebs- und Trailerachse sowie für den Geländeeinsatz, {rozmiarow} für Felgen{" "}
-        {zakres}
+        {bieznikow} für Lenk-, Antriebs- und Trailerachse sowie für den Geländeeinsatz, {rozmiarow} für Felgen {zakres}
         {oznaczone ? ", alle mit M+S und 3PMSF" : ""}. Importeur in Polen ist die {importer} in Żary.
       </>
     ),

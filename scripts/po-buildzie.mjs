@@ -23,6 +23,8 @@ const JEZYKI = ["pl", "en", "de"];
 /** Strony z canonical: adres → { lang, alternates } (do sprawdzenia zwrotności hreflang). */
 const strony = {};
 const typyLd = new Set();
+/** Strony poradnika (tylko pl, bez hreflang). */
+const poradnik = new Set();
 const atrybut = (tag, nazwa) => tag.match(new RegExp(`\\s${nazwa}="([^"]*)"`, "i"))?.[1];
 const zPliku = (u) => (u.startsWith(BAZA) ? u.slice(BAZA.length) || "/" : null);
 
@@ -37,9 +39,16 @@ function seo(strona, t) {
   for (const l of t.match(/<link rel="alternate"[^>]*hreflang[^>]*>/gi) ?? [])
     alt[atrybut(l, "hreflang")] = atrybut(l, "href");
   const klucze = Object.keys(alt).sort().join(",");
-  if (klucze !== "de,en,pl,x-default") blad(`hreflang: ${klucze}`);
-  if (alt[jezyk] !== url) blad(`hreflang ${jezyk} nie wskazuje siebie`);
-  strony[url] = { jezyk, alt };
+  // Poradnik jest tylko po polsku: bez hreflang (nie ma wersji, na które mógłby wskazywać).
+  const tylkoPl = /^\/poradnik(\/|$)/.test(strona);
+  if (tylkoPl) {
+    if (klucze) blad(`hreflang na stronie tylko po polsku: ${klucze}`);
+    poradnik.add(url);
+  } else {
+    if (klucze !== "de,en,pl,x-default") blad(`hreflang: ${klucze}`);
+    if (alt[jezyk] !== url) blad(`hreflang ${jezyk} nie wskazuje siebie`);
+    strony[url] = { jezyk, alt };
+  }
   const og = {};
   for (const m of t.matchAll(/<meta property="(og:[^"]+)" content="([^"]*)"/g)) og[m[1]] ??= m[2];
   for (const k of ["og:type", "og:locale", "og:site_name", "og:url", "og:image", "og:title", "og:description"])
@@ -64,12 +73,14 @@ function seo(strona, t) {
         Organization: ["name", "url", "address", "brand"],
         Product: ["name", "brand", "image", "description", "url"],
         BreadcrumbList: ["itemListElement"],
+        Article: ["headline", "description", "url", "author", "publisher", "inLanguage"],
       }[w["@type"]];
       if (!wymagane) blad(`JSON-LD: nieoczekiwany typ ${w["@type"]}`);
       else if (brak(wymagane).length) blad(`JSON-LD ${w["@type"]}: brak ${brak(wymagane).join(", ")}`);
       if (w.offers || w.aggregateRating || w.review) blad(`JSON-LD ${w["@type"]}: oferty/oceny (nie ma ich na stronie)`);
       if (w["@type"] === "Product" && !istnieje(zPliku(w.image) ?? "")) blad(`Product.image nie istnieje`);
       if (w["@type"] === "Product" && w.url !== url) blad(`Product.url ≠ canonical`);
+      if (w["@type"] === "Article" && w.url !== url) blad(`Article.url ≠ canonical`);
       if (w["@type"] === "BreadcrumbList") {
         const el = w.itemListElement ?? [];
         if (el.length < 2 || el.some((e, i) => e.position !== i + 1 || !e.name || (i < el.length - 1 && !e.item)))
@@ -95,10 +106,12 @@ function sprawdzSitemap() {
   const mapa = fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
   const wpisy = [...mapa.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   const adresy = wpisy.map((w) => w.match(/<loc>([^<]+)<\/loc>/)[1]);
-  if (adresy.sort().join() !== Object.keys(strony).sort().join()) bledy.push("sitemap: adresy ≠ strony z canonical");
-  for (const w of wpisy)
-    if ((w.match(/<xhtml:link rel="alternate" hreflang="(pl|en|de|x-default)"/g) ?? []).length !== 4)
-      bledy.push(`sitemap: wpis bez 4 xhtml:link (${w.match(/<loc>([^<]+)/)[1]})`);
+  if (adresy.sort().join() !== [...Object.keys(strony), ...poradnik].sort().join()) bledy.push("sitemap: adresy ≠ strony z canonical");
+  for (const w of wpisy) {
+    const loc = w.match(/<loc>([^<]+)/)[1];
+    const linki = (w.match(/<xhtml:link rel="alternate" hreflang="(pl|en|de|x-default)"/g) ?? []).length;
+    if (poradnik.has(loc) ? linki !== 0 : linki !== 4) bledy.push(`sitemap: zła liczba xhtml:link (${linki}) przy ${loc}`);
+  }
   console.log(`po-buildzie sitemap: ${wpisy.length} wpisów, ${(mapa.match(/<xhtml:link/g) ?? []).length} xhtml:link`);
 }
 
@@ -151,7 +164,7 @@ sprawdzKlastry();
 sprawdzSitemap();
 console.log(`po-buildzie: ${html.length} stron, ${linki} linków i zasobów sprawdzonych`);
 console.log(`po-buildzie nagłówki: ${naglowki} sprawdzonych pod kątem sklejonych słów`);
-console.log(`po-buildzie SEO: ${Object.keys(strony).length} stron z hreflang, JSON-LD: ${[...typyLd].sort().join(", ")}`);
+console.log(`po-buildzie SEO: ${Object.keys(strony).length} stron z hreflang, ${poradnik.size} stron poradnika (tylko pl), JSON-LD: ${[...typyLd].sort().join(", ")}`);
 if (bledy.length) {
   console.error(bledy.join("\n"));
   process.exit(1);

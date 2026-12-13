@@ -66,3 +66,17 @@ wygenerowana przez AI (proces: skill `ui-bez-slopu`, kierunek w `docs/design/kie
    „POWER S – steer axle truck tyre | WellPlus”. Ujednolicenie pl („POWER S – opona ciężarowa na oś
    prowadzącą”) do decyzji.
 8. **Jedna strona 404 po polsku** z odnośnikami do /en i /de (Apache ma jeden `ErrorDocument`).
+
+## Poradnik i linki do sklepów (decyzje Dawida 2026-12-13)
+- Poradnik `/poradnik` (bez dat, to nie blog): 2 artykuły po polsku, `src/dane/poradnik.ts` (Markdown,
+  `src/lib/markdown.tsx`), źródła faktów w `docs/poradnik-zrodla.md`. Tematy inne niż na maxxopony.pl (ten sam tekst
+  na dwóch domenach to duplikat): dobór bieżnika do trasy (regionalny / on-off), kiedy wymienić oponę. Linki artykuł →
+  modele i rozmiary, ze stron modeli (pl) „Z poradnika”, w stopce (pl). JSON-LD Article + BreadcrumbList, w sitemapie
+  bez hreflang. **EN/DE bez poradnika** (canonical bez hreflang; przełącznik prowadzi na główną en/de);
+  tłumaczenia poradnika to opcja na później.
+- „Gdzie kupić” w sekcji kontaktu (wszystkie języki): firmy → oponyipc.pl (portal B2B), klienci indywidualni →
+  zielonaopona.pl, kategoria opon ciężarowych (marki WellPlus i MÄXX w filtrach, sprawdzone 2026-12-13). W stopce
+  opisowy link do importera (chmal.pl). Uwaga: zielonaopona.pl to stary sklep (PHP 5.6, odpowiedź ok. 3 s).
+- Do zrobienia poza tym repo (nie ruszane): linki w drugą stronę z chmal.pl, oponyipc.pl i zielonaopona.pl do
+  well-plus.pl (np. przy marce WellPlus), tylko tam, gdzie pomagają klientowi.
+

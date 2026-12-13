@@ -31,6 +31,13 @@ sprawdz() { # adres, oczekiwany kod, [oczekiwany Location]
 sprawdz / 200
 sprawdz /index.html 301 /
 sprawdz /opony-ciezarowe 200
+# Poradnik (tylko pl)
+sprawdz /poradnik 200
+sprawdz /poradnik/ 301 /poradnik
+sprawdz /poradnik/bieznik-regionalny-czy-budowa 200
+sprawdz /poradnik/kiedy-wymienic-opone-ciezarowa 200
+sprawdz /poradnik/kiedy-wymienic-opone-ciezarowa.html 301 /poradnik/kiedy-wymienic-opone-ciezarowa
+sprawdz /en/poradnik 404
 sprawdz /opony-ciezarowe.html 301 /opony-ciezarowe
 sprawdz /opony-ciezarowe/ 301 /opony-ciezarowe
 sprawdz /opony-ciezarowe/power-s 200

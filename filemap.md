@@ -14,6 +14,8 @@
 - `src/app/` — `(pl)/` (root layout pl, `page.tsx`, `opony-ciezarowe/page.tsx`, `opony-ciezarowe/[model]/page.tsx`),
   `[lang]/` (root layout en/de, `page.tsx`, `[lista]/page.tsx`, `[lista]/[model]/page.tsx`), `global-not-found.tsx`
   (404 → `out/404.html`), `sitemap.ts`, `robots.ts`, `globals.css` (tokeny `@theme`).
+- Poradnik (tylko pl): `src/dane/poradnik.ts` (artykuły w Markdown + teksty interfejsu), `src/lib/markdown.tsx`
+  (renderer), `src/widoki/Poradnik.tsx` (lista i artykuł), trasy `src/app/(pl)/poradnik/`; źródła: `docs/poradnik-zrodla.md`.
 - `src/components/` — `WyborModelu` (półka modeli na głównej, klient: ARIA tabs, hash `#power-x`, kierunek wjazdu, wyróżnienie grupy z kart zastosowań: `#na-trase`, `#na-budowe`), `Strona` (React
   ViewTransition wokół treści strony), `NaglowekPrzyklejony` (klient: tło po przewinięciu), `PrzelacznikJezyka`
   (klient: PL/EN/DE do odpowiednika strony), `OponaNaKole` (opona na białej karcie), `TabelaRozmiarow` (tabela,

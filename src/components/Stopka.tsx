@@ -33,9 +33,19 @@ export function Stopka({ j }: { j: Jezyk }) {
               {t.katalog.opis}
             </a>
           </li>
+          {j === "pl" && (
+            <li>
+              <Link
+                href={sciezka("pl", { typ: "poradnik" })}
+                className="inline-block py-1.5 hover:text-bialy hover:underline"
+              >
+                Poradnik
+              </Link>
+            </li>
+          )}
           <li>
             <a href={IMPORTER.www} className="inline-block py-1.5 hover:text-bialy hover:underline">
-              chmal.pl
+              {t.stopka.stronaImportera}
             </a>
           </li>
         </ul>
