@@ -70,7 +70,7 @@ export interface Slownik {
     mapa: string;
     zapytaj: (nazwa: string) => string;
     /** „Gdzie kupić”: [etykieta, opisowy tekst linku] dla firm i klientów indywidualnych (SKLEPY w lib/strona.ts). */
-    gdzieKupic: { tytul: string; firmy: [string, string]; indywidualni: [string, string] };
+    gdzieKupic: { tytul: string; firmy: [string, string]; indywidualni: [string, string]; jezykStron: string };
   };
   legenda: { tytul: string; pozycje: { dt: string; dd: string }[] };
   tabela: {

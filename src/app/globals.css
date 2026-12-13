@@ -322,8 +322,8 @@ html {
     border-radius: var(--radius-pole);
     background: var(--color-bialy);
     font-family: var(--font-dane);
-    font-size: var(--text-tabela);
-    line-height: var(--text-tabela--line-height);
+    font-size: 1rem;
+    line-height: 1.45;
   }
   .artykul-tabela:focus-visible {
     outline: 2px solid var(--color-marka);
@@ -341,7 +341,7 @@ html {
     vertical-align: top;
     border-bottom: 1px solid var(--color-linia);
   }
-  .artykul thead th {
+  .artykul thead > tr > * {
     font-weight: 600;
     color: var(--color-cichy);
     border-bottom-color: var(--color-linia-mocna);
@@ -351,5 +351,61 @@ html {
   }
   .artykul tbody tr:last-child > * {
     border-bottom: 0;
+  }
+  /* Telefon: wiersze tabeli jako bloki „nazwa kolumny: wartość” zamiast przewijania w bok (przegląd 13.12: przewijana
+     tabela chowała najważniejsze kolumny). Nagłówek kolumn zostaje dla czytnika ekranu (ukryty wizualnie). */
+  .artykul-etykieta {
+    display: none;
+  }
+  @media (width < 40rem) {
+    .artykul-tabela {
+      overflow: visible;
+      background: none;
+      border-radius: 0;
+    }
+    .artykul table,
+    .artykul tbody,
+    .artykul tr,
+    .artykul th,
+    .artykul td {
+      display: block;
+    }
+    .artykul table {
+      min-width: 0;
+    }
+    .artykul thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .artykul tbody tr {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-pole);
+      background: var(--color-bialy);
+    }
+    .artykul tbody tr + tr {
+      margin-top: 0.6rem;
+    }
+    .artykul tbody th,
+    .artykul tbody td {
+      padding: 0;
+      border: 0;
+    }
+    .artykul tbody th {
+      padding-bottom: 0.35rem;
+    }
+    .artykul tbody td {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 0.75rem;
+      padding-block: 0.2rem;
+    }
+    .artykul-etykieta {
+      display: block;
+      color: var(--color-cichy);
+    }
   }
 }

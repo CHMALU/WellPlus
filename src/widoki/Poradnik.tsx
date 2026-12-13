@@ -43,7 +43,7 @@ function Okruszki({ a }: { a?: DaneArtykulu }) {
 }
 
 /** Karty artykułów: cała karta jest odnośnikiem (nazwa w nagłówku rozciągnięta na kartę). */
-function KartyArtykulow({ artykuly, poziom }: { artykuly: DaneArtykulu[]; poziom: "h2" | "h3" }) {
+export function KartyArtykulow({ artykuly, poziom }: { artykuly: DaneArtykulu[]; poziom: "h2" | "h3" }) {
   const N = poziom;
   return (
     <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
@@ -97,7 +97,9 @@ export function Artykul({ a }: { a: DaneArtykulu }) {
       <article className="mx-auto max-w-strona px-5 pb-16 md:px-8 md:pb-24">
         <Okruszki a={a} />
         <header className="mt-6 max-w-[68ch] md:mt-10">
-          <h1 className="text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] leading-[1.05] tracking-[-0.025em]">{a.tytul}</h1>
+          <h1 className="text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] leading-[1.05] tracking-[-0.025em] text-balance">
+            {a.tytul}
+          </h1>
           <p className="mt-5 text-[1.25rem] leading-relaxed text-cichy">{a.lead}</p>
         </header>
         <div className="artykul mt-8 md:mt-10">

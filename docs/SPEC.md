@@ -79,4 +79,10 @@ wygenerowana przez AI (proces: skill `ui-bez-slopu`, kierunek w `docs/design/kie
   opisowy link do importera (chmal.pl). Uwaga: zielonaopona.pl to stary sklep (PHP 5.6, odpowiedź ok. 3 s).
 - Do zrobienia poza tym repo (nie ruszane): linki w drugą stronę z chmal.pl, oponyipc.pl i zielonaopona.pl do
   well-plus.pl (np. przy marce WellPlus), tylko tam, gdzie pomagają klientowi.
+- Po niezależnym przeglądzie 13.12 zrobione: tabele poradnika na telefonie jako bloki „kolumna: wartość”, ostre
+  zdjęcia kart zastosowań na telefonie (`sizes`), „on/off road” zamiast „(w katalogu: on&off road)”, karty „Z poradnika”
+  jak na liście poradnika („Czytaj”), linki „Gdzie kupić” z domeną na początku i dopiskiem o języku w en/de, twarde
+  spacje w nazwie importera, `#kontakt` w artykułach. Do decyzji Dawida (niezrobione): okruszki strony modelu
+  („Rozmiary”) a aktywne „Modele” w nagłówku; poradnik tylko w stopce; czarno-białe zdjęcia kart; hasło EN
+  „Tyres? Only” (native speaker).
 

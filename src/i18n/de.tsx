@@ -69,8 +69,9 @@ export const de: Slownik = {
     zapytaj: (nazwa) => `Fragen zu ${nazwa}`,
     gdzieKupic: {
       tytul: "Bezugsquellen",
-      firmy: ["Gewerbekunden:", "B2B-Großhandelsportal für LKW-Reifen oponyipc.pl"],
-      indywidualni: ["Privatkunden:", "LKW-Reifen im Onlineshop zielonaopona.pl"],
+      firmy: ["Gewerbekunden:", "oponyipc.pl, B2B-Großhandelsportal"],
+      indywidualni: ["Privatkunden:", "zielonaopona.pl, Onlineshop mit LKW-Reifen"],
+      jezykStron: "Beide Websites sind auf Polnisch.",
     },
   },
   legenda: {
@@ -161,7 +162,7 @@ export const de: Slownik = {
       },
       "on-off": {
         alt: "Roter Kipper auf der Baustelle, unter den Rädern fliegt Erde (Foto aus dem WellPlus-Katalog)",
-        zdanie: "Profile für Straße und Baustelle (im Katalog: on&off road).",
+        zdanie: "On/Off-Road-Profile für Straße und Baustelle.",
       },
     },
     znajdzRozmiar: "Finden Sie Ihre Größe",

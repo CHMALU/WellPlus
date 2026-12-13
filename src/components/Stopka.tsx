@@ -15,7 +15,7 @@ export function Stopka({ j }: { j: Jezyk }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG */}
           <img src="/logo-jasne.svg" alt="WellPlus" width={168} height={25} className="h-7 w-auto" />
           <p className="mt-4 max-w-[40ch] text-noc-cichy">
-            {t.stopka.importer} {typografia(j)(IMPORTER.nazwa)}, {IMPORTER.ulica}, {IMPORTER.kodMiasto}
+            {t.stopka.importer} {typografia(j)(IMPORTER.nazwaWTekscie)}, {IMPORTER.ulica}, {IMPORTER.kodMiasto}
             {t.stopka.kraj}.{" "}
             <a href={IMPORTER.mapa} className="underline underline-offset-2 hover:text-bialy">
               {t.stopka.mapa}

@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
  * Mały Markdown artykułów poradnika (renderowany przy buildzie, bez zależności): `## nagłówek`, akapity, listy
  * `- ` i `1. `, tabele `| … |`, `**pogrubienie**`, `[tekst](adres)`. Adresy wewnętrzne („/…”) jako <Link>.
  * Wygląd w CSS (`.artykul` w globals.css), tu tylko semantyczny HTML. Tabela w przewijanym regionie z fokusem
- * (szeroka tabela na telefonie nie rozpycha strony; WCAG: region przewijany musi być osiągalny klawiaturą).
+ * (szeroka tabela nie rozpycha strony; WCAG: region przewijany musi być osiągalny klawiaturą). Na telefonie CSS
+ * układa wiersze jako bloki „nazwa kolumny: wartość” (nazwa w komórce, ukryta przed czytnikiem, który ma nagłówek);
+ * role ARIA trzymają semantykę tabeli mimo zmiany `display`.
  */
 export function Markdown({ tekst }: { tekst: string }) {
   const bloki: ReactNode[] = [];
@@ -51,32 +53,45 @@ export function Markdown({ tekst }: { tekst: string }) {
       }
       const [naglowek, ...reszta] = wiersze;
       bloki.push(
-        <div key={klucz++} className="artykul-tabela" role="region" aria-label={naglowek.filter(Boolean).join(", ")} tabIndex={0}>
-          <table>
-            <thead>
-              <tr>
+        <div
+          key={klucz++}
+          className="artykul-tabela"
+          role="region"
+          aria-label={naglowek.filter(Boolean).join(", ")}
+          tabIndex={0}
+        >
+          <table role="table">
+            <thead role="rowgroup">
+              <tr role="row">
                 {/* Pusta komórka narożna (tabela z nagłówkami wierszy) to <td>: pusty <th> nic nie nazywa. */}
                 {naglowek.map((k, n) =>
                   k ? (
-                    <th key={n} scope="col">
+                    <th key={n} scope="col" role="columnheader">
                       {wiersz(k)}
                     </th>
                   ) : (
-                    <td key={n} />
+                    <td key={n} role="cell" />
                   ),
                 )}
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {reszta.map((w, n) => (
-                <tr key={n}>
+                <tr key={n} role="row">
                   {w.map((k, m) =>
                     m === 0 ? (
-                      <th key={m} scope="row">
+                      <th key={m} scope="row" role="rowheader">
                         {wiersz(k)}
                       </th>
                     ) : (
-                      <td key={m}>{wiersz(k)}</td>
+                      <td key={m} role="cell">
+                        {naglowek[m] && (
+                          <span className="artykul-etykieta" aria-hidden="true">
+                            {wiersz(naglowek[m])}
+                          </span>
+                        )}
+                        <span>{wiersz(k)}</span>
+                      </td>
                     ),
                   )}
                 </tr>

@@ -28,7 +28,7 @@ export function Kontakt({
           <h2 id="kontakt-tytul" className="text-naglowek">
             {tytul ?? t.kontakt.tytul}
           </h2>
-          <p className="mt-3 max-w-[46ch]">{t.kontakt.tekst(typo(IMPORTER.nazwa))}</p>
+          <p className="mt-3 max-w-[46ch]">{t.kontakt.tekst(typo(IMPORTER.nazwaWTekscie))}</p>
           <ul className="mt-8 space-y-3">
             {IMPORTER.telefony.map((tel, i) => (
               <li key={tel.href} className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -69,6 +69,9 @@ export function Kontakt({
                 </li>
               ))}
             </ul>
+            {t.kontakt.gdzieKupic.jezykStron && (
+              <p className="mt-2 text-maly text-cichy">{t.kontakt.gdzieKupic.jezykStron}</p>
+            )}
           </div>
         </div>
         <figure>
@@ -83,7 +86,7 @@ export function Kontakt({
           </div>
           <figcaption className="mt-4 text-cichy">
             <address className="not-italic">
-              {typo(IMPORTER.nazwa)}
+              {typo(IMPORTER.nazwaWTekscie)}
               <br />
               {IMPORTER.ulica}, {IMPORTER.kodMiasto}
             </address>

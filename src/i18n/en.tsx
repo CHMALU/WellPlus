@@ -64,8 +64,9 @@ export const en: Slownik = {
     zapytaj: (nazwa) => `Ask about ${nazwa}`,
     gdzieKupic: {
       tytul: "Where to buy",
-      firmy: ["Businesses:", "B2B trade portal for truck tyres oponyipc.pl"],
-      indywidualni: ["Private customers:", "truck tyres in the zielonaopona.pl online shop"],
+      firmy: ["Businesses:", "oponyipc.pl, B2B wholesale portal"],
+      indywidualni: ["Private customers:", "zielonaopona.pl, online shop with truck tyres"],
+      jezykStron: "Both websites are in Polish.",
     },
   },
   legenda: {
@@ -155,7 +156,7 @@ export const en: Slownik = {
       },
       "on-off": {
         alt: "Red tipper truck on a construction site, soil flying from under the wheels (photo from the WellPlus catalogue)",
-        zdanie: "Tread patterns for roads and construction sites (on&off road in the catalogue).",
+        zdanie: "On/off-road tread patterns for roads and construction sites.",
       },
     },
     znajdzRozmiar: "Find your size",

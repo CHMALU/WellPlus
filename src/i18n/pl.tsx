@@ -62,8 +62,9 @@ export const pl: Slownik = {
     zapytaj: (nazwa) => `Zapytaj o\u00a0${nazwa}`,
     gdzieKupic: {
       tytul: "Gdzie kupić",
-      firmy: ["Firmy:", "hurtowy portal B2B z\u00a0oponami ciężarowymi oponyipc.pl"],
-      indywidualni: ["Klienci indywidualni:", "opony ciężarowe w\u00a0sklepie internetowym zielonaopona.pl"],
+      firmy: ["Firmy:", "oponyipc.pl, hurtowy portal B2B"],
+      indywidualni: ["Klienci indywidualni:", "zielonaopona.pl, sklep internetowy z\u00a0oponami ciężarowymi"],
+      jezykStron: "",
     },
   },
   legenda: {
@@ -148,7 +149,7 @@ export const pl: Slownik = {
       },
       "on-off": {
         alt: "Czerwona wywrotka na budowie, spod kół leci ziemia (zdjęcie z katalogu WellPlus)",
-        zdanie: "Bieżniki na drogi i\u00a0teren budowy (w\u00a0katalogu: on&off road).",
+        zdanie: "Bieżniki on/off road na drogi i\u00a0teren budowy.",
       },
     },
     znajdzRozmiar: "Znajdź swój rozmiar",

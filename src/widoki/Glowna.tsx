@@ -173,7 +173,7 @@ export function Glowna({ j }: { j: Jezyk }) {
                   </span>
                 ),
                 oznaczone: MODELE.every((m) => m.mPlusS && m.pmsf),
-                importer: typo(IMPORTER.nazwa),
+                importer: typo(IMPORTER.nazwaWTekscie),
               })}
             </p>
             <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -215,7 +215,7 @@ export function Glowna({ j }: { j: Jezyk }) {
                   <Obraz
                     nazwa={z.zdjecie}
                     alt={g.zastosowania[z.klucz].alt}
-                    sizes="(min-width: 76rem) 35rem, (min-width: 48rem) 46vw, 11rem"
+                    sizes="(min-width: 76rem) 35rem, (min-width: 48rem) 46vw, 34rem"
                     className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] md:h-52 lg:h-60 ${z.pozycja}`}
                   />
                 </div>

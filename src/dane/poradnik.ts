@@ -6,7 +6,7 @@
 export const PORADNIK_TEKSTY = {
   tytul: "Poradnik",
   metaTytul: "Poradnik: opony ciężarowe w praktyce",
-  lead: "Jak dobrać bieżnik do trasy i\u00a0kiedy wymienić oponę ciężarową. Konkretnie, z\u00a0danymi z\u00a0katalogu WellPlus i\u00a0z\u00a0przepisami.",
+  lead: "Jak dobrać bieżnik do trasy i\u00a0kiedy wymienić oponę ciężarową. Piszemy na podstawie katalogu WellPlus 2023 i\u00a0przepisów.",
   metaOpis:
     "Poradnik WellPlus o oponach ciężarowych: dobór bieżnika do trasy regionalnej i budowy, minimalna głębokość bieżnika, pogłębianie i bieżnikowanie.",
   czytaj: "Czytaj",
@@ -87,7 +87,7 @@ Opisy w katalogu rozkładają akcenty inaczej. Przy POWER A chodzi o przebieg
 Przed zamówieniem odpowiedz sobie na kilka pytań:
 
 - **Ile jest jazdy w terenie?** Krótki dojazd utwardzoną drogą do bazy nie wymaga bieżnika terenowego. Codzienne wjazdy na plac budowy, do żwirowni albo na kamienistą drogę już tak.
-- **Z czym zdejmujesz zużyte opony?** Jeśli są zjechane równo do minimum, liczy się przebieg. Jeśli mają przecięcia, wyrwane bloki albo uszkodzony bok, potrzebujesz bieżnika odpornego na kamienie.
+- **W jakim stanie zdejmujesz zużyte opony?** Jeśli są zjechane równo do minimum, liczy się przebieg. Jeśli mają przecięcia, wyrwane bloki albo uszkodzony bok, potrzebujesz bieżnika odpornego na kamienie.
 - **Na jaką oś?** Spośród tych pięciu modeli oponą on/off road na oś prowadzącą jest tylko POWER A. Na oś napędową masz do wyboru POWER A i POWER D+.
 - **Czy chcesz bieżnikować?** Karkas pocięty w terenie zwykle się do tego nie nadaje.
 
@@ -95,7 +95,7 @@ Etykieta UE niewiele tu pomoże: podaje opór toczenia, przyczepność na mokrym
 
 Pamiętaj też o przepisach: na jednej osi wszystkie opony muszą mieć tę samą konstrukcję i rzeźbę bieżnika (§ 11 ust. 7 pkt 1 rozporządzenia w sprawie warunków technicznych pojazdów). Zmiana bieżnika z regionalnego na terenowy oznacza więc wymianę kompletu na osi.
 
-Rozmiary wszystkich modeli znajdziesz na [liście rozmiarów opon WellPlus](/opony-ciezarowe). Jeśli bieżnik zbliża się już do granicy, przeczytaj, [kiedy wymienić oponę ciężarową](/poradnik/kiedy-wymienic-opone-ciezarowa). W razie wątpliwości [zadzwoń do importera](/#kontakt) i opisz swoją trasę.`,
+Rozmiary wszystkich modeli znajdziesz na [liście rozmiarów opon WellPlus](/opony-ciezarowe). Jeśli bieżnik zbliża się już do granicy, przeczytaj, [kiedy wymienić oponę ciężarową](/poradnik/kiedy-wymienic-opone-ciezarowa). W razie wątpliwości [zadzwoń do importera](#kontakt) i opisz swoją trasę.`,
   },
   {
     slug: "kiedy-wymienic-opone-ciezarowa",
@@ -168,7 +168,7 @@ Producenci opon zalecają pogłębianie, gdy zostało około 2–4 mm bieżnika
 
 Bieżnikowanie to nałożenie nowego bieżnika na sprawdzony karkas. W Unii Europejskiej bieżnikowane opony do pojazdów użytkowych muszą od 13 września 2006 r. spełniać Regulamin nr 109 EKG ONZ. O tym, czy karkas się nadaje, decydują oględziny. Wykluczyć go mogą przecięcia sięgające kordu, rdza na opasaniu i długa jazda na zbyt niskim ciśnieniu. Zbyt głębokie pogłębienie też może zamknąć drogę do bieżnikowania, dlatego obie decyzje warto planować razem.
 
-Katalog WellPlus 2023 nie podaje, czy opony są przystosowane do pogłębiania i bieżnikowania. Oznaczenie „REGROOVABLE” albo symbol znajdziesz na boku opony, a o konkretny rozmiar [zapytaj importera](/#kontakt).`,
+Katalog WellPlus 2023 nie podaje, czy opony są przystosowane do pogłębiania i bieżnikowania. Oznaczenie „REGROOVABLE” albo symbol znajdziesz na boku opony, a o konkretny rozmiar [zapytaj importera](#kontakt).`,
   },
 ];
 

@@ -42,3 +42,7 @@
 | poprawki-13-12 | http://localhost:8091/poradnik/kiedy-wymienic-opone-ciezarowa | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 687 KiB |
 | poprawki-13-12b | http://localhost:8091/ | telefon | 99 | 100 | 100 | 100 | 2.1 s | 0 | Total size was 908 KiB |
 | poprawki-13-12b | http://localhost:8091/ | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 846 KiB |
+| po-przegladzie-13-12 | http://localhost:8091/ | telefon | 99 | 100 | 100 | 100 | 2.1 s | 0 | Total size was 960 KiB |
+| po-przegladzie-13-12 | http://localhost:8091/ | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 846 KiB |
+| po-przegladzie-13-12 | http://localhost:8091/poradnik/bieznik-regionalny-czy-budowa | telefon | 100 | 100 | 100 | 100 | 0.9 s | 0 | Total size was 658 KiB |
+| po-przegladzie-13-12 | http://localhost:8091/poradnik/bieznik-regionalny-czy-budowa | desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 | Total size was 745 KiB |

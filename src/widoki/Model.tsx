@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { Model as ModelOpony, Zastosowanie } from "@/dane/modele";
 import { MODELE } from "@/dane/modele";
 import { ARTYKULY, PORADNIK_TEKSTY } from "@/dane/poradnik";
+import { KartyArtykulow } from "@/widoki/Poradnik";
 import { opisDanych } from "@/dane/tlumaczenia";
 import { Obraz } from "@/components/Obraz";
 import { OponaNaKole } from "@/components/OponaNaKole";
@@ -199,21 +200,9 @@ export function Model({ j, m }: { j: Jezyk; m: ModelOpony }) {
               <h2 id="z-poradnika" className="text-naglowek">
                 {PORADNIK_TEKSTY.naStronieModelu}
               </h2>
-              <ul className="mt-6 grid gap-3 md:grid-cols-2">
-                {ARTYKULY.filter((a) => a.modele.includes(m.slug)).map((a) => (
-                  <li key={a.slug}>
-                    <Link
-                      href={sciezka("pl", { typ: "artykul", slug: a.slug })}
-                      className="group block h-full rounded-karta bg-bialy p-5 hover:-translate-y-1 hover:shadow-karta md:p-6"
-                    >
-                      <span className="block font-marka text-[1.25rem] leading-tight font-medium group-hover:text-marka group-hover:underline">
-                        {a.tytul}
-                      </span>
-                      <span className="mt-2 block text-cichy">{a.lead}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6">
+                <KartyArtykulow artykuly={ARTYKULY.filter((a) => a.modele.includes(m.slug))} poziom="h3" />
+              </div>
             </nav>
           )}
         </div>

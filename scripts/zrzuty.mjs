@@ -52,10 +52,11 @@ for (const s of sciezki) {
     await strona.addStyleTag({ content: ".wejscie{animation:none!important}" });
     await strona.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) {
-        window.scrollTo(0, y);
+        window.scrollTo({ top: y, behavior: "instant" });
         await new Promise((r) => setTimeout(r, 80));
       }
-      window.scrollTo(0, 0);
+      // instant: przy scroll-behavior: smooth zrzut wychodził w połowie powrotu na górę (przegląd 13.12).
+      window.scrollTo({ top: 0, behavior: "instant" });
     });
     // Leniwe obrazy muszą się doczytać, inaczej na długich zrzutach zostają dziury.
     await strona.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager")));
