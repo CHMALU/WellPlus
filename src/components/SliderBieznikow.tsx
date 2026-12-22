@@ -19,7 +19,7 @@ type Model = {
 /**
  * Slider bieżników (v3, uwagi Dawida: sekcja „rozlana”, „nie siedzi”; wolno zmienić w całości). Jedna scena w czerwieni
  * marki: opony stoją na jednej taśmie, wybrana duża wystaje ponad górną krawędź sceny, następne czekają mniejsze po
- * prawej, za nią stoi litera modelu. Zmiana przesuwa całą taśmę (`--o` = odległość od wybranej, globals.css). Wybór:
+ * prawej. Zmiana przesuwa całą taśmę (`--o` = odległość od wybranej, globals.css). Wybór:
  * zakładki nad sceną, strzałki, klik w oponę obok, przeciągnięcie palcem, klawiatura. Bez automatu.
  *
  * Panele z tekstem renderuje serwer (cała treść w HTML), leżą w jednej komórce siatki, nieaktywne są `inert`.
@@ -131,7 +131,7 @@ export function SliderBieznikow({
             aria-controls={`panel-${x.id}`}
             tabIndex={i === aktywny ? 0 : -1}
             onClick={() => wybierz(i)}
-            className="inline-flex min-h-12 items-baseline justify-center gap-2 rounded-pigulka bg-bialy px-2 font-marka leading-[3rem] whitespace-nowrap hover:text-marka aria-selected:bg-tekst aria-selected:text-bialy md:px-5"
+            className="inline-flex min-h-12 items-baseline justify-center gap-2 rounded-pigulka bg-bialy px-2 font-marka leading-[3rem] ring-1 ring-linia ring-inset aria-selected:ring-0 whitespace-nowrap hover:text-marka aria-selected:bg-tekst aria-selected:text-bialy md:px-5"
           >
             <span className="sr-only">POWER </span>
             <span className="text-[1.125rem] font-semibold">{x.kod}</span>
@@ -167,14 +167,6 @@ export function SliderBieznikow({
         }}
       >
         <div className="relative rounded-karta bg-marka text-bialy">
-          <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-karta">
-            {modele.map((x, i) => (
-              <span key={x.id} data-aktywna={i === aktywny ? "" : undefined} className="litera-modelu font-marka">
-                {x.kod}
-              </span>
-            ))}
-          </div>
-
           <div className="tasma-okno pointer-events-none absolute inset-x-0 -top-10 h-[21.5rem] overflow-hidden lg:-top-14 lg:bottom-0 lg:h-auto lg:rounded-b-karta">
             {modele.map((x, i) => {
               const o = i - aktywny;

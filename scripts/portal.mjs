@@ -85,7 +85,14 @@ const zapisz = async (nazwa, alfa) => {
   await sharp(px, { raw: { width: W, height: H, channels: 4 } }).extract(KADR).webp({ quality: 92, alphaQuality: 100, effort: 5 }).toFile(plik);
   console.log(plik);
 };
-await zapisz("hero-ciagnik", (i) => ciagnik[i]);
+// Pod podwoziem i kołami warstwa bierze też kilkanaście px cienia z oryginału, z miękkim brzegiem: twarda maska
+// zostawiała jasną obwódkę między kołem a domalowaną drogą.
+const brzeg = await sharp(ciagnik, { raw: { width: W, height: H, channels: 1 } }).blur(16).toColourspace("b-w").raw().toBuffer();
+await zapisz("hero-ciagnik", (i) => {
+  const y = Math.floor(i / W);
+  const cien = Math.min(1, (brzeg[i] / 255) * 2.4) * Math.min(1, Math.max(0, (y - 1720) / 120));
+  return Math.max(ciagnik[i], Math.round(cien * 255));
+});
 
 // ---- Tło za ciągnikiem (portal bez ciągnika). ----
 const px = (x, y) => (y * W + x) * 3;

@@ -143,11 +143,11 @@ export const pl: Slownik = {
     zastosowania: {
       regionalne: {
         alt: "Ciągnik siodłowy z naczepą na pustej drodze o zmierzchu (zdjęcie z katalogu WellPlus)",
-        zdanie: "Bieżniki na oś prowadzącą, napędową i\u00a0naczepę do codziennych tras.",
+        zdanie: "Na oś prowadzącą, napędową i\u00a0naczepę.",
       },
       "on-off": {
         alt: "Czerwona wywrotka na budowie, spod kół leci ziemia (zdjęcie z katalogu WellPlus)",
-        zdanie: "Bieżniki on/off road na drogi i\u00a0teren budowy.",
+        zdanie: "On/off road, na drogi i\u00a0teren budowy.",
       },
     },
     znajdzRozmiar: "Znajdź swój rozmiar",

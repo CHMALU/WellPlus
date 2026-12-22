@@ -108,6 +108,8 @@ do importera, **pobrać** katalog.
   - Tekst: jedno krótkie zdanie, importer osobnym wierszem. Karta „Na jaką oś?” usunięta: oś jest w zakładkach slidera.
   - Odstępy: 96 px przed „Na trasę i na budowę”, 80 px przed bieżnikami (telefon 64/64).
   - **Bieżniki**: slider na jednej czerwonej scenie (`SliderBieznikow`); wybrana opona wystaje ponad scenę, następne
-    czekają na tej samej taśmie, za oponą litera modelu. Strzałki, zakładki, klik w oponę, przeciągnięcie, klawiatura,
+    czekają na tej samej taśmie. Strzałki, zakładki, klik w oponę, przeciągnięcie, klawiatura,
     wariant bieżnika. Bez automatu (uwaga z 12.12). Półka, miniatury i wyróżnianie grup usunięte.
   - Jeden kierunek zamiast dwóch wariantów: żaden drugi pomysł z obecnych materiałów nie był równorzędny.
+  - Po przeglądzie świeżym okiem: litera modelu za oponą usunięta (z „T” zostawały prostokąty jak usterka), telefon:
+    opona wychodzi spod nagłówka strony i tekst jest pod nią (rozmyty wierzch opony wyglądał na mgłę), miękki cień pod kołami.

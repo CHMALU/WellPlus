@@ -150,11 +150,11 @@ export const de: Slownik = {
     zastosowania: {
       regionalne: {
         alt: "Sattelzug auf leerer Straße in der Abenddämmerung (Foto aus dem WellPlus-Katalog)",
-        zdanie: "Profile für Lenk-, Antriebs- und Trailerachse im täglichen Einsatz.",
+        zdanie: "Für Lenk-, Antriebs- und Trailerachse.",
       },
       "on-off": {
         alt: "Roter Kipper auf der Baustelle, unter den Rädern fliegt Erde (Foto aus dem WellPlus-Katalog)",
-        zdanie: "On/Off-Road-Profile für Straße und Baustelle.",
+        zdanie: "On/Off-Road, für Straße und Baustelle.",
       },
     },
     znajdzRozmiar: "Finden Sie Ihre Größe",

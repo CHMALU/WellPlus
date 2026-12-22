@@ -145,11 +145,11 @@ export const en: Slownik = {
     zastosowania: {
       regionalne: {
         alt: "Tractor unit with semi-trailer on an empty road at dusk (photo from the WellPlus catalogue)",
-        zdanie: "Tread patterns for steer, drive and trailer axles on everyday routes.",
+        zdanie: "For steer, drive and trailer axles.",
       },
       "on-off": {
         alt: "Red tipper truck on a construction site, soil flying from under the wheels (photo from the WellPlus catalogue)",
-        zdanie: "On/off-road tread patterns for roads and construction sites.",
+        zdanie: "On/off road, for roads and construction sites.",
       },
     },
     znajdzRozmiar: "Find your size",

@@ -137,12 +137,6 @@ html {
 .hero-ciagnik {
   transform-origin: 23% 65%;
 }
-/* Telefon: opona nie wisi od krawędzi ekranu, więc ucięty na okładce wierzch wygasa. */
-@media (width < 48rem) {
-  .hero-opona {
-    mask-image: linear-gradient(to bottom, transparent, #000 16%);
-  }
-}
 .hero-reflektor {
   position: absolute;
   width: 17%;
@@ -249,32 +243,6 @@ html {
   height: 2.2rem;
   background: radial-gradient(closest-side, rgb(50 0 5 / 0.6), transparent);
 }
-/* Litera modelu za oponą: ciemniejsza czerwień, zmienia się razem z taśmą. */
-.litera-modelu {
-  position: absolute;
-  top: 9.5rem;
-  left: var(--tx);
-  font-size: 27rem;
-  font-weight: 600;
-  line-height: 0;
-  letter-spacing: -0.06em;
-  color: var(--color-marka-ciemna);
-  opacity: 0;
-  transform: translateX(-20%);
-  transition:
-    transform 0.6s cubic-bezier(0.3, 0.9, 0.25, 1),
-    opacity 0.35s ease-out;
-}
-.litera-modelu[data-aktywna] {
-  opacity: 1;
-  transform: translateX(-72%);
-}
-@media (min-width: 64rem) {
-  .litera-modelu {
-    top: 50%;
-    font-size: clamp(32rem, 52vw, 42rem);
-  }
-}
 .panel-ukryty {
   visibility: hidden;
   opacity: 0;
@@ -283,7 +251,7 @@ html {
     visibility 0s 0.15s;
 }
 .panel-aktywny {
-  transition: opacity 0.3s 0.12s ease-out;
+  transition: opacity 0.3s 0.22s ease-out;
 }
 /* Pierwsze wejście sekcji: opony wjeżdżają na scenę z prawej razem z przewijaniem. */
 @supports (animation-timeline: view()) {

@@ -79,10 +79,11 @@ export function Glowna({ j }: { j: Jezyk }) {
 
       {/* Pierwszy ekran v3 (uwaga Dawida: „nie robi wow”): okładka katalogu wycięta z tła (scripts/portal.mjs), opona stoi na
           stronie jak brama, a ciągnik wyjeżdża z niej w stronę czytelnika i raz mruga światłami. Po lewej tylko hasło,
-          nazwa, jedno zdanie i dwa przejścia; wybór osi jest w sliderze bieżników niżej. Telefon: nazwa, opona, zdanie. */}
+          nazwa, jedno zdanie i dwa przejścia; wybór osi jest w sliderze bieżników niżej. Telefon: opona wychodzi spod
+          nagłówka strony, tekst pod nią (kolejność w HTML bez zmian: najpierw h1). */}
       <section aria-labelledby="tytul" className="relative isolate overflow-x-clip md:-mt-(--naglowek)">
-        <div className="mx-auto max-w-strona px-5 md:grid md:min-h-[clamp(38rem,min(100svh,62vw),58rem)] md:grid-rows-[1fr_auto_auto_1.2fr] md:px-8 md:pt-(--naglowek)">
-          <div className="pt-5 md:row-start-2 md:pt-0">
+        <div className="mx-auto max-w-strona px-5 max-md:flex max-md:flex-col md:grid md:min-h-[clamp(38rem,min(100svh,62vw),58rem)] md:grid-rows-[1fr_auto_auto_1.2fr] md:px-8 md:pt-(--naglowek)">
+          <div className="max-md:-mt-14 md:row-start-2">
             <p className="flex items-center gap-3 font-marka font-medium md:text-wiekszy">
               <span aria-hidden="true" className="h-6 w-1 rounded-pigulka bg-marka" />
               {g.haslo}
@@ -95,7 +96,7 @@ export function Glowna({ j }: { j: Jezyk }) {
             </h1>
           </div>
 
-          <div className="hero-scena -z-10 max-md:relative max-md:mt-1 max-md:-mr-6 max-md:-ml-5 md:absolute md:top-0 md:left-[calc(50%-2rem)] md:w-[54vw] min-[80rem]:left-[calc(50%-5.5rem)] min-[80rem]:w-[min(57vw,56rem)]">
+          <div className="hero-scena -z-10 max-md:relative max-md:order-first max-md:-mr-6 max-md:-ml-5 md:absolute md:top-0 md:left-[calc(50%-2rem)] md:w-[54vw] min-[80rem]:left-[calc(50%-5.5rem)] min-[80rem]:w-[min(57vw,56rem)]">
             <Obraz
               nazwa="hero-portal"
               alt={g.altHero}
@@ -116,7 +117,7 @@ export function Glowna({ j }: { j: Jezyk }) {
             </div>
           </div>
 
-          <div className="max-md:-mt-12 md:row-start-3 md:mt-7 md:max-w-[min(27rem,38vw)]">
+          <div className="mt-4 md:row-start-3 md:mt-7 md:max-w-[min(27rem,38vw)]">
             {/* Liczby z danych (src/dane/modele.ts), nie wpisane ręcznie. */}
             <p className="text-wiekszy text-pretty">
               {g.lead({
@@ -153,7 +154,7 @@ export function Glowna({ j }: { j: Jezyk }) {
           pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Karta to jeden odnośnik (nazwa w h3, rozciągnięta).
           Odstępy (uwagi Dawida): od pierwszego ekranu wyraźny, do bieżników mniejszy, bo karty do nich prowadzą. */}
       <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pt-16 md:px-8 md:pt-24">
-        <h2 id="zastosowania-tytul" className="wejscie text-naglowek">
+        <h2 id="zastosowania-tytul" className="text-naglowek">
           {g.zastosowaniaTytul}
         </h2>
         <ul className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6">
