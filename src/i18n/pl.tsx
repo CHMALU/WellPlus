@@ -123,25 +123,23 @@ export const pl: Slownik = {
     podtytul: "opony ciężarowe",
     altHero:
       "Czerwony ciągnik z naczepą na autostradzie, widziany przez wnętrze opony WellPlus POWER S (okładka katalogu 2023)",
-    naJakaOs: "Na jaką oś?",
-    szybkiWybor: { "power-s": "prowadząca", "power-d": "napędowa", "power-t": "naczepa", "power-a": "wszystkie osie" },
-    lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
+    lead: ({ bieznikow, rozmiarow, zakres, oznaczone }) => (
       <>
-        {bieznikow} na oś prowadzącą, napędową, naczepę i&nbsp;do jazdy w&nbsp;terenie, {rozmiarow} na obręcze {zakres}
-        {oznaczone ? ", każdy z\u00a0oznaczeniami M+S i\u00a03PMSF" : ""}. Do Polski sprowadza je {importer} z&nbsp;Żar.
+        {bieznikow} na każdą oś, na trasę i&nbsp;na budowę. {rozmiarow} na obręcze {zakres}
+        {oznaczone ? ", wszystkie z\u00a0oznaczeniami M+S i\u00a03PMSF" : ""}.
       </>
     ),
     dobierz: "Dobierz bieżnik",
     wszystkieRozmiary: "Wszystkie rozmiary",
     modeleTytul: "Bieżniki WellPlus",
-    modeleOpis: (modeli) => `${modeli}, każdy na inną oś albo trasę. Wybierz oponę, żeby zobaczyć, do czego służy.`,
     panelOpis: ({ osNa, rozmiarow, zakres, oznaczenia }) =>
       `Opona na ${osNa}, ${rozmiarow} na obręcze ${zakres}, z\u00a0oznaczeniami ${oznaczenia}.`,
     oraz: " i\u00a0",
     rozmiaryIDane: (nazwa) => `Rozmiary i\u00a0dane ${nazwa}`,
     zastosowaniaTytul: "Na trasę i\u00a0na budowę",
     pokazBiezniki: (ile) => `Pokaż ${ile}`,
-    pokazWszystkie: "Pokaż wszystkie",
+    slider: { poprzedni: "Poprzedni bieżnik", nastepny: "Następny bieżnik", wariant: "Wariant bieżnika" },
+    importerWPolsce: (importer) => `Importer w\u00a0Polsce: ${importer} z\u00a0Żar`,
     zastosowania: {
       regionalne: {
         alt: "Ciągnik siodłowy z naczepą na pustej drodze o zmierzchu (zdjęcie z katalogu WellPlus)",

@@ -47,8 +47,10 @@
   --text-wiekszy--line-height: 1.6;
   --text-naglowek: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
   --text-naglowek--line-height: 1.15;
-  --text-tytul: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+  --text-tytul: clamp(3.5rem, 1.2rem + 7vw, 7.25rem);
   --text-tytul--line-height: 1;
+  --text-podtytul: clamp(1.625rem, 0.9rem + 2.3vw, 3rem);
+  --text-podtytul--line-height: 1.1;
 
   /* Promienie według ról (kierunek v2). */
   --radius-*: initial;
@@ -130,67 +132,173 @@ html {
   }
 }
 
-/* Zmiana modelu (WyborModelu): poprzedni panel wyjeżdża w stronę przeciwną do kierunku i gaśnie (potem znika:
-   visibility w klatkach), nowy wjeżdża z kierunku wybranej opony (--kierunek = 1 albo -1). Oba ruchy zachodzą na
-   siebie, więc nie ma pustej klatki. Animacja rusza, gdy panel dostaje klasę. */
-@keyframes opona-wjazd {
-  from {
-    opacity: 0;
-    translate: calc(var(--kierunek, 1) * 4rem) 0;
+/* Pierwszy ekran: ciągnik wyjeżdża z opony. Obie warstwy mają ten sam kadr; punkt skalowania to punkt zbiegu drogi
+   w środku opony (scripts/portal.mjs). Potem reflektory mrugają dwa razy, a przy przewijaniu scena podjeżdża bliżej. */
+.hero-ciagnik {
+  transform-origin: 23% 65%;
+}
+/* Telefon: opona nie wisi od krawędzi ekranu, więc ucięty na okładce wierzch wygasa. */
+@media (width < 48rem) {
+  .hero-opona {
+    mask-image: linear-gradient(to bottom, transparent, #000 16%);
   }
 }
-@keyframes opona-wyjazd {
-  from {
-    visibility: visible;
+.hero-reflektor {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, rgb(255 250 235 / 0.75) 22%, rgb(255 244 214 / 0.25) 52%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ciagnik {
+    animation: ciagnik-wyjazd 1.25s cubic-bezier(0.22, 0.75, 0.2, 1) both;
   }
+  .hero-opona {
+    transform-origin: 40% 40%;
+    animation: opona-brama 1.25s cubic-bezier(0.22, 0.75, 0.2, 1) both;
+  }
+  .hero-reflektor {
+    animation: reflektor 0.8s 1.2s linear both;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hero-scena {
+      animation: scena-przewijanie linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+      transform-origin: 40% 70%;
+    }
+  }
+}
+@keyframes ciagnik-wyjazd {
+  from {
+    transform: scale(0.42);
+  }
+}
+@keyframes opona-brama {
+  from {
+    transform: scale(1.06);
+  }
+}
+@keyframes reflektor {
+  0%,
+  30%,
+  46%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  20%,
+  58%,
+  72% {
+    opacity: 1;
+  }
+}
+@keyframes scena-przewijanie {
   to {
-    visibility: hidden;
-    opacity: 0;
-    translate: calc(var(--kierunek, 1) * -3rem) 0;
+    transform: scale(1.1);
   }
 }
-@keyframes tekst-wejscie {
+
+/* Slider bieżników (SliderBieznikow): taśma z oponami. `--o` = odległość modelu od wybranego (0 = wybrany), miejsca
+   opon liczą się z niej, więc zmiana modelu przesuwa całą taśmę naraz. Wymiary: `--tx` środek wybranej opony,
+   `--krok` odstęp między oponami, `--wys` wysokość wybranej. */
+.scena-bieznikow {
+  --tx: 42%;
+  --krok: 10.5rem;
+  --wys: 19.5rem;
+}
+@media (min-width: 64rem) {
+  .scena-bieznikow {
+    --tx: 67%;
+    --krok: clamp(12rem, 22vw, 18.5rem);
+    --wys: min(calc(100% - 1.5rem), 60vw); /* od krawędzi okna taśmy, więc wystaje ponad scenę */
+  }
+}
+.opona-na-tasmie {
+  position: absolute;
+  bottom: 1.25rem;
+  left: var(--tx);
+  height: var(--wys);
+  aspect-ratio: 0.62;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(-50% + var(--o) * var(--krok)));
+  transition:
+    transform 0.6s cubic-bezier(0.3, 0.9, 0.25, 1),
+    opacity 0.35s ease-out;
+}
+.opona-czeka {
+  transform: translateX(calc(-50% + var(--o) * var(--krok))) scale(0.6);
+}
+.opona-czeka:hover {
+  transform: translateX(calc(-50% + var(--o) * var(--krok))) scale(0.63);
+}
+.opona-minela {
+  transition-duration: 0.6s, 0.16s; /* znika szybko: dwie półprzezroczyste opony na sobie wyglądały na błąd */
+  opacity: 0;
+  transform: translateX(calc(-50% - var(--krok))) scale(0.8);
+}
+.opona-cien {
+  position: absolute;
+  bottom: -0.9rem;
+  left: 2%;
+  width: 96%;
+  height: 2.2rem;
+  background: radial-gradient(closest-side, rgb(50 0 5 / 0.6), transparent);
+}
+/* Litera modelu za oponą: ciemniejsza czerwień, zmienia się razem z taśmą. */
+.litera-modelu {
+  position: absolute;
+  top: 9.5rem;
+  left: var(--tx);
+  font-size: 27rem;
+  font-weight: 600;
+  line-height: 0;
+  letter-spacing: -0.06em;
+  color: var(--color-marka-ciemna);
+  opacity: 0;
+  transform: translateX(-20%);
+  transition:
+    transform 0.6s cubic-bezier(0.3, 0.9, 0.25, 1),
+    opacity 0.35s ease-out;
+}
+.litera-modelu[data-aktywna] {
+  opacity: 1;
+  transform: translateX(-72%);
+}
+@media (min-width: 64rem) {
+  .litera-modelu {
+    top: 50%;
+    font-size: clamp(32rem, 52vw, 42rem);
+  }
+}
+.panel-ukryty {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease-in,
+    visibility 0s 0.15s;
+}
+.panel-aktywny {
+  transition: opacity 0.3s 0.12s ease-out;
+}
+/* Pierwsze wejście sekcji: opony wjeżdżają na scenę z prawej razem z przewijaniem. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tasma-okno > * {
+      animation: tasma-wjazd linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes tasma-wjazd {
   from {
-    opacity: 0;
-    translate: 0 0.75rem;
+    translate: 12rem 0;
   }
-}
-@keyframes tekst-wyjscie {
-  from {
-    visibility: visible;
-  }
-  to {
-    visibility: hidden;
-    opacity: 0;
-  }
-}
-/* Czasy (przegląd 2): stare opony z podpisami gasną w 0–160 ms, nowe wchodzą 100–500 ms; tekst przenika w miejscu
-   (stary gaśnie z ease-in, nowy rośnie z ease-out od 90 ms), więc kolumna nigdy nie jest pusta, a obie warstwy
-   naraz są półprzezroczyste tylko przez kilkadziesiąt ms. Ten sam przebieg w obie strony. */
-.panel-wchodzi .scena-opona {
-  animation: opona-wjazd 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.panel-wchodzi .scena-opona + .scena-opona {
-  animation-delay: 0.14s;
-}
-.panel-wchodzi .scena-tekst {
-  animation: tekst-wejscie 0.3s 0.09s ease-out both;
-}
-/* Wyjeżdżający panel leży nad nowym, a jego karta sceny jest przezroczysta: nowa (ta sama w tym miejscu) jest pod
-   spodem, więc nic nie zasłania wyjeżdżającej opony i nie ma pustej klatki. */
-.panel-wychodzi {
-  position: relative;
-  z-index: 1;
-  animation: tekst-wyjscie 0.18s linear both;
-}
-.panel-wychodzi .scena {
-  background-color: transparent;
-}
-.panel-wychodzi .scena-opona {
-  animation: opona-wyjazd 0.16s cubic-bezier(0.4, 0, 1, 1) both;
-}
-.panel-wychodzi .scena-tekst {
-  animation: tekst-wyjscie 0.16s ease-in both;
 }
 
 /* Wejście sekcji przy przewijaniu: animacja sterowana przewijaniem (CSS, bez JS). Bez wsparcia przeglądarki

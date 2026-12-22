@@ -75,12 +75,12 @@ for (const [widok, w, h] of [
   wynik(gora === 0 && tloGora !== tloDol, `${widok}: nagłówek przyklejony (top ${gora}), tło po przewinięciu (${tloGora} → ${tloDol})`);
   await strona.screenshot({ path: `${katalog}/naglowek-przewiniety-${widok}.jpg`, quality: 75, type: "jpeg" });
 
-  // Kotwice: cel nie chowa się pod nagłówkiem (link w nagłówku i szybki wybór osi).
+  // Kotwice: cel nie chowa się pod nagłówkiem (link w nagłówku i przycisk pierwszego ekranu).
   const wysNaglowka = await strona.evaluate(() => document.querySelector("header").getBoundingClientRect().height);
   // Na telefonie nagłówek nie ma linków „Modele” i „Kontakt” (miejsce na przełącznik języka).
   for (const [opis, klik, cel] of [
     ...(widok === "desktop" ? [["Modele (nagłówek)", 'header a[href="/#modele"]', "#modele-tytul"]] : []),
-    ["szybki wybór: napędowa", 'a[href="#power-d"]', "#modele"],
+    ["Dobierz bieżnik", 'main a[href="#modele"]', "#modele"],
     ...(widok === "desktop" ? [["Kontakt (nagłówek)", 'header a[href="/#kontakt"]', "#kontakt-tytul"]] : []),
   ]) {
     await strona.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -89,35 +89,57 @@ for (const [widok, w, h] of [
     const top = await strona.evaluate((s) => document.querySelector(s).getBoundingClientRect().top, cel);
     wynik(top >= wysNaglowka - 1 && top < h / 2, `${widok}: ${opis} → ${cel} na ${Math.round(top)} px (nagłówek ${Math.round(wysNaglowka)} px)`);
   }
-  const aktywnyPoKotwicy = await strona.getAttribute('[role="tab"][aria-selected="true"]', "id");
-  wynik(aktywnyPoKotwicy === "zakladka-power-d", `${widok}: #power-d wybiera POWER D (${aktywnyPoKotwicy})`);
+  await strona.evaluate(() => {
+    location.hash = "#power-d";
+  });
+  await strona.waitForTimeout(1000);
+  const wybrany = () => strona.evaluate(() => document.querySelector('[role="tab"][aria-selected="true"]').id.replace("zakladka-", ""));
+  wynik((await wybrany()) === "power-d", `${widok}: #power-d wybiera POWER D (${await wybrany()})`);
 
-  // Karty zastosowań nad półką: klik przewija do półki, wyróżnia pasujące opony i wybiera pierwszą; drugi klik w tę
-  // samą kartę (bez zmiany adresu) też działa; „Pokaż wszystkie” zdejmuje wyróżnienie; wybór spoza grupy też.
-  const polka = () =>
-    strona.evaluate(() => ({
-      wybrany: document.querySelector('[role="tab"][aria-selected="true"]').id.replace("zakladka-", ""),
-      jasne: [...document.querySelectorAll('[role="tab"]')].filter((t) => parseFloat(getComputedStyle(t.firstElementChild).opacity) > 0.6).map((t) => t.id.replace("zakladka-", "")),
-      przygaszone: [...document.querySelectorAll('[role="tab"]')].filter((t) => parseFloat(getComputedStyle(t.firstElementChild).opacity) < 0.3).length,
-      status: document.querySelector('#modele [role="status"]').textContent,
-      top: Math.round(document.querySelector("#modele").getBoundingClientRect().top),
-    }));
-  for (const [nr, grupa, pierwszy] of [[2, ["power-a", "power-d-plus"], "power-a"], [1, ["power-s", "power-d", "power-t"], "power-s"]]) {
+  // Karty zastosowań: klik przewija do slidera i wybiera pierwszy bieżnik grupy; drugi klik w tę samą kartę
+  // (bez zmiany adresu) też działa.
+  for (const [nr, pierwszy] of [[2, "power-a"], [1, "power-s"]]) {
     for (const raz of [1, 2]) {
       await strona.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       await strona.click(`#zastosowania-tytul ~ ul > li:nth-child(${nr}) h3 a`);
       await strona.waitForTimeout(1200);
-      const p = await polka();
-      wynik(
-        p.wybrany === pierwszy && grupa.every((g) => p.jasne.includes(g)) && p.przygaszone === 5 - grupa.length && p.status.length > 0 && p.top >= 0 && p.top < h / 2,
-        `${widok}: karta ${nr} (klik ${raz}) → wybrany ${p.wybrany}, wyróżnione ${p.jasne.join(" ")}, „${p.status}”, półka na ${p.top} px`,
-      );
+      const top = await strona.evaluate(() => Math.round(document.querySelector("#modele").getBoundingClientRect().top));
+      wynik((await wybrany()) === pierwszy && top >= 0 && top < h / 2, `${widok}: karta ${nr} (klik ${raz}) → ${await wybrany()}, slider na ${top} px`);
     }
   }
-  await strona.click('#modele [role="status"] button');
+
+  // Slider: strzałki, klik w oponę obok, przeciągnięcie, wariant bieżnika, krańce, jeden dostępny panel.
+  const [wstecz, dalej] = [".scena-bieznikow button[aria-label^=Poprzedni]", ".scena-bieznikow button[aria-label^=Następny]"];
+  wynik(await strona.isDisabled(wstecz), `${widok}: na pierwszym modelu „Poprzedni” wyłączony`);
+  await strona.click(dalej);
+  await strona.waitForTimeout(700);
+  wynik((await wybrany()) === "power-d", `${widok}: „Następny” → ${await wybrany()}`);
+  const punkt = async (id) => {
+    await strona.evaluate(() => document.querySelector("#modele [role=tablist]").scrollIntoView({ behavior: "instant" }));
+    await strona.waitForTimeout(150);
+    const r = await strona.locator(`[data-opona="${id}"]`).boundingBox();
+    return [Math.min(r.x + r.width / 2, w - 40), r.y + r.height / 2];
+  };
+  await strona.mouse.click(...(await punkt("power-t")));
+  await strona.waitForTimeout(700);
+  wynik((await wybrany()) === "power-t", `${widok}: klik w oponę obok → ${await wybrany()}`);
+  const [px, py] = await punkt("power-t");
+  await strona.mouse.move(px, py);
+  await strona.mouse.down();
+  await strona.mouse.move(px - 120, py + 5, { steps: 6 });
+  await strona.mouse.up();
+  await strona.waitForTimeout(700);
+  wynik((await wybrany()) === "power-a", `${widok}: przeciągnięcie w lewo → ${await wybrany()}`);
+  await strona.click("#zakladka-power-d-plus");
+  await strona.waitForTimeout(700);
+  wynik(await strona.isDisabled(dalej), `${widok}: na ostatnim modelu „Następny” wyłączony`);
+  const panele = await strona.evaluate(() => [...document.querySelectorAll('[role="tabpanel"]')].filter((x) => !x.inert).map((x) => x.id));
+  wynik(panele.join() === "panel-power-d-plus", `${widok}: dostępny tylko panel wybranego modelu (${panele.join()})`);
+  await strona.click("#zakladka-power-s");
+  await strona.click('.scena-bieznikow [role="group"] button:nth-child(2)');
   await strona.waitForTimeout(400);
-  const poZdjeciu = await polka();
-  wynik(!poZdjeciu.status && poZdjeciu.przygaszone === 0 && poZdjeciu.jasne.length === 1, `${widok}: „Pokaż wszystkie” zdejmuje wyróżnienie (przygaszone: ${poZdjeciu.przygaszone}, jasne: ${poZdjeciu.jasne.join(" ")})`);
+  const wariant = await strona.evaluate(() => [...document.querySelectorAll('[data-opona="power-s"] img')].map((i) => getComputedStyle(i.parentElement.closest("span")).opacity).join());
+  wynik(wariant === "0,1", `${widok}: przełącznik wariantu pokazuje drugą oponę (${wariant})`);
 
   // Zmiana modelu: klatki sceny (opona wjeżdża z kierunku wybranej opony).
   const scena = await strona.evaluate(() => {
@@ -150,20 +172,21 @@ for (const [widok, w, h] of [
   await s2.goto(baza + "/#modele", { waitUntil: "networkidle" });
   await s2.click("#zakladka-power-a");
   const czas = await s2.evaluate(() => {
-    const el = document.querySelector('#panel-power-a .scena-opona');
-    return parseFloat(getComputedStyle(el).animationDuration);
+    const el = document.querySelector('[data-opona="power-a"]');
+    return parseFloat(getComputedStyle(el).transitionDuration);
   });
   const wejscie = await s2.evaluate(() => getComputedStyle(document.querySelector(".wejscie")).animationName);
-  wynik(czas < 0.01 && wejscie === "none", `${widok}: reduced motion — scena ${czas}s, wejście sekcji: ${wejscie}`);
+  const ciagnik = await s2.evaluate(() => getComputedStyle(document.querySelector(".hero-ciagnik")).animationName);
+  wynik(czas < 0.01 && wejscie === "none" && ciagnik === "none", `${widok}: reduced motion — slider ${czas}s, wejście sekcji: ${wejscie}, ciągnik: ${ciagnik}`);
   await ciche.close();
 
-  // Wersje językowe: /de (lang, kotwica z nagłówka, szybki wybór), przełącznik z /opony-ciezarowe/power-s na EN
+  // Wersje językowe: /de (lang, kotwice), przełącznik z /opony-ciezarowe/power-s na EN
   // (odpowiednik strony, pełne wczytanie), przejście podstrony w obrębie /en.
   await strona.goto(baza + "/de", { waitUntil: "networkidle" });
   wynik((await strona.evaluate(() => document.documentElement.lang)) === "de", `${widok}: /de ma <html lang="de">`);
   for (const [opis, klik, cel] of [
     ...(widok === "desktop" ? [["/de Modelle (nagłówek)", 'header a[href="/de#modelle"]', "#modele-tytul"]] : []),
-    ["/de szybki wybór: Antriebsachse", 'a[href="#power-d"]', "#modelle"],
+    ["/de Profil wählen", 'main a[href="#modelle"]', "#modelle"],
   ]) {
     await strona.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await strona.click(klik);
@@ -171,6 +194,8 @@ for (const [widok, w, h] of [
     const top = await strona.evaluate((s) => document.querySelector(s).getBoundingClientRect().top, cel);
     wynik(top >= wysNaglowka - 1 && top < h / 2, `${widok}: ${opis} → ${cel} na ${Math.round(top)} px`);
   }
+  await strona.goto(baza + "/de#power-d", { waitUntil: "networkidle" });
+  await strona.waitForTimeout(500);
   const wybranyDe = await strona.getAttribute('[role="tab"][aria-selected="true"]', "id");
   wynik(wybranyDe === "zakladka-power-d", `${widok}: /de#power-d wybiera POWER D (${wybranyDe})`);
   await strona.goto(baza + "/opony-ciezarowe/power-s", { waitUntil: "networkidle" });

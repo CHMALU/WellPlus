@@ -130,31 +130,23 @@ export const de: Slownik = {
     podtytul: "LKW-Reifen",
     altHero:
       "Roter Sattelzug auf der Autobahn, gesehen durch das Innere eines WellPlus-Reifens POWER S (Titelbild des Katalogs 2023)",
-    naJakaOs: "Für welche Achse?",
-    szybkiWybor: {
-      "power-s": "Lenkachse",
-      "power-d": "Antriebsachse",
-      "power-t": "Trailerachse",
-      "power-a": "alle Achsen",
-    },
-    lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
+    lead: ({ bieznikow, rozmiarow, zakres, oznaczone }) => (
       <>
-        {bieznikow} für Lenk-, Antriebs- und Trailerachse sowie für den Geländeeinsatz, {rozmiarow} für Felgen {zakres}
-        {oznaczone ? ", alle mit M+S und 3PMSF" : ""}. Importeur in Polen ist die {importer} in Żary.
+        {bieznikow} für jede Achse, für Straße und Baustelle. {rozmiarow} für Felgen {zakres}
+        {oznaczone ? ", alle mit M+S und 3PMSF" : ""}.
       </>
     ),
     dobierz: "Profil wählen",
     wszystkieRozmiary: "Alle Größen",
     modeleTytul: "WellPlus-Profile",
-    modeleOpis: (modeli) =>
-      `${modeli}, jedes für eine andere Achse oder einen anderen Einsatzbereich. Wählen Sie einen Reifen, um zu sehen, wofür er gedacht ist.`,
     panelOpis: ({ osNa, rozmiarow, zakres, oznaczenia }) =>
       `Reifen für ${osNa}, ${rozmiarow} für Felgen ${zakres}, mit Kennzeichnung ${oznaczenia}.`,
     oraz: " und ",
     rozmiaryIDane: (nazwa) => `Größen und Daten zum ${nazwa}`,
     zastosowaniaTytul: "Für Straße und Baustelle",
     pokazBiezniki: (ile) => `${ile} anzeigen`,
-    pokazWszystkie: "Alle anzeigen",
+    slider: { poprzedni: "Vorheriges Profil", nastepny: "Nächstes Profil", wariant: "Profilvariante" },
+    importerWPolsce: (importer) => `Importeur in Polen: ${importer}, Żary`,
     zastosowania: {
       regionalne: {
         alt: "Sattelzug auf leerer Straße in der Abenddämmerung (Foto aus dem WellPlus-Katalog)",

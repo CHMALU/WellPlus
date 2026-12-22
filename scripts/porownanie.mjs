@@ -1,5 +1,5 @@
-// Zrzuty trzech wersji (stara, v1, v2) i strona porównawcza docs/porownanie/index.html.
-//   node scripts/porownanie.mjs [wersje=stara,v1,v2]
+// Zrzuty czterech wersji (stara, v1, v2, v3) i strona porównawcza docs/porownanie/index.html.
+//   node scripts/porownanie.mjs [wersje=stara,v1,v2,v3]
 // Wymaga działającego podglądu: bash scripts/porownanie.sh. Uruchamiaj przez ciezkie.slice (CLAUDE.md).
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -10,24 +10,24 @@ const REPO = path.basename(process.cwd());
 const KONF = {
   wellplus: {
     nazwa: "WellPlus",
-    porty: { stara: 8101, v1: 8102, v2: 8103 },
+    porty: { stara: 8101, v1: 8102, v2: 8103, v3: 8104 },
     strony: [
-      ["glowna", "Strona główna", { stara: "/", v1: "/", v2: "/" }],
-      ["rozmiary", "Rozmiary / katalog", { stara: "/opony-ciezarowe", v1: "/opony-ciezarowe", v2: "/opony-ciezarowe" }],
-      ["model", "Strona modelu (POWER D)", { v1: "/opony-ciezarowe/power-d", v2: "/opony-ciezarowe/power-d" }],
+      ["glowna", "Strona główna", { stara: "/", v1: "/", v2: "/", v3: "/" }],
+      ["rozmiary", "Rozmiary / katalog", { stara: "/opony-ciezarowe", v1: "/opony-ciezarowe", v2: "/opony-ciezarowe", v3: "/opony-ciezarowe" }],
+      ["model", "Strona modelu (POWER D)", { v1: "/opony-ciezarowe/power-d", v2: "/opony-ciezarowe/power-d", v3: "/opony-ciezarowe/power-d" }],
     ],
   },
   maxx: {
     nazwa: "MÄXX",
     porty: { stara: 8111, v1: 8112, v2: 8113 },
     strony: [
-      ["glowna", "Strona główna", { stara: "/", v1: "/", v2: "/" }],
-      ["lista", "Lista rozmiarów", { v1: "/opony", v2: "/opony" }],
-      ["model", "Strona modelu (MT3420)", { stara: "/MT3420", v1: "/opony/mt3420", v2: "/opony/mt3420" }],
+      ["glowna", "Strona główna", { stara: "/", v1: "/", v2: "/", v3: "/" }],
+      ["lista", "Lista rozmiarów", { v1: "/opony", v2: "/opony", v3: "/opony" }],
+      ["model", "Strona modelu (MT3420)", { stara: "/MT3420", v1: "/opony/mt3420", v2: "/opony/mt3420", v3: "/opony/mt3420" }],
     ],
   },
 }[REPO];
-const wersje = (process.argv[2] || "stara,v1,v2").split(",");
+const wersje = (process.argv[2] || "stara,v1,v2,v3").split(",");
 const KAT = "docs/porownanie";
 fs.mkdirSync(`${KAT}/zrzuty`, { recursive: true });
 
@@ -72,8 +72,8 @@ for (const w of wersje) {
 await przegladarka.close();
 
 // Strona porównawcza: wiersz = strona, kolumny = wersje; przełącznik desktop/telefon.
-const kol = ["stara", "v1", "v2"];
-const opis = { stara: "Stara (2023, gałąź legacy)", v1: "v1 (2026-12-11, gałąź main)", v2: "v2 (gałąź v2)" };
+const kol = ["stara", "v1", "v2", "v3"];
+const opis = { stara: "Stara (2023, gałąź legacy)", v1: "v1 (2026-12-11, gałąź main wtedy)", v2: "v2 (2026-12-12, gałąź main)", v3: "v3 (gałąź v3)" };
 const wiersze = KONF.strony
   .map(([klucz, tytul, adresy]) => {
     const komorki = kol
@@ -89,13 +89,13 @@ const wiersze = KONF.strony
 fs.writeFileSync(
   `${KAT}/index.html`,
   `<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${KONF.nazwa}: stara, v1, v2</title>
+<title>${KONF.nazwa}: stara, v1, v2, v3</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#eee}h1{font-size:20px;margin:0 0 4px}
 p{margin:0 0 12px;max-width:70ch}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{vertical-align:top;padding:8px;border:1px solid #ccc;background:#fff}
 thead th{position:sticky;top:0;z-index:1}th[scope=row]{width:110px;text-align:left}img{width:100%;display:block}
 .t{display:none}body.tel .d{display:none}body.tel .t{display:block;max-width:390px;margin:auto}.adres{font-size:12px;color:#555;margin-top:4px}.brak{color:#777;text-align:center}
 label{display:inline-block;margin-bottom:12px;font-weight:600}</style>
-<h1>${KONF.nazwa}: stara strona, v1 i v2 obok siebie</h1>
+<h1>${KONF.nazwa}: stara strona, v1, v2 i v3 obok siebie</h1>
 <p>Zrzuty całych stron (desktop 1440 px, telefon 390 px). Kliknij zrzut, żeby otworzyć w pełnym rozmiarze. Na żywo: <code>bash scripts/porownanie.sh</code>, potem adresy pod zrzutami.</p>
 <label><input type="checkbox" onchange="document.body.classList.toggle('tel',this.checked)"> pokaż telefon</label>
 <table><thead><tr><th></th>${kol.map((w) => `<th scope="col">${opis[w]}</th>`).join("")}</tr></thead><tbody>

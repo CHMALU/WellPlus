@@ -4,7 +4,7 @@ import { MODELE, obrecz, wszystkieRozmiary } from "@/dane/modele";
 import { opisDanych } from "@/dane/tlumaczenia";
 import { Obraz } from "@/components/Obraz";
 import { Kontakt } from "@/components/Kontakt";
-import { WyborModelu } from "@/components/WyborModelu";
+import { SliderBieznikow } from "@/components/SliderBieznikow";
 import { Strona } from "@/components/Strona";
 import type { Jezyk } from "@/i18n/jezyki";
 import { FORMY, odmiana } from "@/i18n/liczebniki";
@@ -21,80 +21,48 @@ const liczbaRozmiarow = new Set(rozmiary.map((r) => r.rozmiar)).size;
 const unikalne = (o: string) =>
   [...new Set(rozmiary.filter((r) => obrecz(r.rozmiar) === o).map((r) => r.rozmiar))].sort();
 
-/** Szybki wybór na krawędzi zdjęcia: oś → zakładka przełącznika modeli (#power-…). Napisy w słowniku. */
-const SZYBKI_WYBOR = ["power-s", "power-d", "power-t", "power-a"] as const;
-
 /** Karty zastosowań: zdjęcie z katalogu i kadr (ciężarówka po lewej stronie obu zdjęć). */
 const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string; pozycja: string }[] = [
   { klucz: "regionalne", zdjecie: "trasa-zmierzch", pozycja: "object-[22%_50%]" },
   { klucz: "on-off", zdjecie: "budowa-wywrotka", pozycja: "object-[30%_60%]" },
 ];
 
-const wielkaLitera = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-function PanelModelu({ j, m, pierwszy }: { j: Jezyk; m: Model; pierwszy: boolean }) {
+/** Tekst modelu w sliderze: oś, nazwa, zdanie z danych, trzy cechy z katalogu, przejście do rozmiarów. */
+function PanelModelu({ j, m }: { j: Jezyk; m: Model }) {
   const t = slownik(j);
   const d = opisDanych(j);
   const typo = typografia(j);
-  const dwie = m.zdjecia.length > 1;
   const oznaczenia = [m.mPlusS && "M+S", m.pmsf && "3PMSF"].filter(Boolean).join(t.glowna.oraz);
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-14 lg:gap-20">
-      {/* Scena: opona (albo dwa warianty bieżnika) na białej karcie, cień na podłodze; wjeżdża przy zmianie modelu. */}
-      <div className="scena relative flex h-[18rem] items-end justify-center gap-4 rounded-karta bg-bialy px-4 pt-6 sm:h-[24rem] sm:gap-8 sm:px-8 lg:h-[28rem]">
-        <span
-          aria-hidden="true"
-          className="absolute bottom-[1.6rem] left-1/2 h-6 w-[70%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(60_10_15/0.22),transparent)] sm:bottom-[1.9rem]"
-        />
-        {m.zdjecia.map((z) => (
-          <figure key={z.obraz} className="scena-opona relative flex h-full min-w-0 flex-col items-center justify-end">
-            <Obraz
-              nazwa={z.obraz}
-              alt={t.altOpony(m.nazwa, d.wariant(z.podpis))}
-              sizes={dwie ? "(min-width: 48rem) 13rem, 40vw" : "(min-width: 48rem) 18rem, 60vw"}
-              priorytet={pierwszy}
-              className="h-auto max-h-[calc(100%-2.25rem)] w-auto max-w-full drop-shadow-[0_18px_14px_rgb(60_10_15/0.18)]"
-            />
-            <figcaption className={`mt-3 h-6 text-maly text-cichy ${z.podpis ? "" : "invisible"}`}>
-              {d.wariant(z.podpis) || "–"}
-            </figcaption>
-          </figure>
+    <>
+      <h3 className="font-marka text-[clamp(2.5rem,1.7rem+2.6vw,4rem)] leading-none tracking-[-0.03em] whitespace-nowrap">
+        {m.nazwa}
+      </h3>
+      <p className="mt-4 text-wiekszy leading-normal font-medium text-pretty">
+        {t.glowna.panelOpis({
+          osNa: d.osNa[m.os],
+          rozmiarow: rozmiarow(m.rozmiary, j),
+          zakres: zakresObreczy(m.rozmiary, j),
+          oznaczenia,
+        })}
+      </p>
+      <ul className="mt-5 space-y-2.5">
+        {d.cechy(m).slice(0, 3).map((c) => (
+          <li key={c} className="relative pl-5 leading-normal text-pretty">
+            <span aria-hidden="true" className="absolute top-[0.55em] left-0 size-2 rounded-pigulka bg-bialy" />
+            {typo(c)}
+          </li>
         ))}
-      </div>
-      <div className="scena-tekst md:pt-10 lg:pt-14">
-        <h3 className="font-marka text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] leading-none tracking-[-0.02em] text-marka">{m.nazwa}</h3>
-        <p className="mt-3 text-wiekszy">
-          {t.glowna.panelOpis({
-            osNa: d.osNa[m.os],
-            rozmiarow: rozmiarow(m.rozmiary, j),
-            zakres: zakresObreczy(m.rozmiary, j),
-            oznaczenia,
-          })}
-        </p>
-        <ul className="mt-6 max-w-[52ch] space-y-3">
-          {d.cechy(m).slice(0, 3).map((c) => (
-            <li key={c} className="relative pl-6">
-              <span aria-hidden="true" className="absolute top-[0.6em] left-0 size-2.5 rounded-pigulka bg-marka" />
-              {typo(c)}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link
-            href={sciezka(j, { typ: "model", slug: m.slug })}
-            className="inline-flex min-h-12 items-center rounded-pigulka bg-marka px-7 font-marka font-medium text-bialy hover:-translate-y-0.5 hover:bg-marka-ciemna hover:shadow-karta"
-          >
-            {t.glowna.rozmiaryIDane(m.nazwa)}
-          </Link>
-          <a
-            href={KATALOG_PDF.href}
-            className="font-marka font-medium underline decoration-marka decoration-2 underline-offset-[6px] hover:text-marka-ciemna"
-          >
-            {t.katalog.krotko}
-          </a>
-        </p>
-      </div>
-    </div>
+      </ul>
+      <p className="mt-7">
+        <Link
+          href={sciezka(j, { typ: "model", slug: m.slug })}
+          className="inline-flex min-h-12 items-center rounded-pigulka bg-bialy px-7 font-marka font-medium text-marka-ciemna hover:-translate-y-0.5 hover:bg-tint"
+        >
+          {t.glowna.rozmiaryIDane(m.nazwa)}
+        </Link>
+      </p>
+    </>
   );
 }
 
@@ -109,61 +77,48 @@ export function Glowna({ j }: { j: Jezyk }) {
     <Strona>
       <script type="application/ld+json" dangerouslySetInnerHTML={skryptJsonLd(jsonLdGlowna(j))} />
 
-      {/* Pierwszy ekran jak w 2023: tekst po lewej, zdjęcie w ramie wiszącej od góry strony po prawej.
-          Na telefonie: hasło i nazwa, pod nimi zdjęcie z kartą osi, potem opis (nazwa marki w pierwszym ekranie). */}
-      <section aria-labelledby="tytul" className="mx-auto max-w-strona md:px-8">
-        <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:grid-rows-[auto_1fr] md:gap-x-12 lg:gap-x-16">
-          <div className="px-5 pt-4 md:col-start-1 md:row-start-1 md:px-0 md:pt-24 lg:pt-32">
-            <p className="flex items-center gap-3 font-marka font-medium">
+      {/* Pierwszy ekran v3 (uwaga Dawida: „nie robi wow”): okładka katalogu wycięta z tła (scripts/portal.mjs), opona stoi na
+          stronie jak brama, a ciągnik wyjeżdża z niej w stronę czytelnika i raz mruga światłami. Po lewej tylko hasło,
+          nazwa, jedno zdanie i dwa przejścia; wybór osi jest w sliderze bieżników niżej. Telefon: nazwa, opona, zdanie. */}
+      <section aria-labelledby="tytul" className="relative isolate overflow-x-clip md:-mt-(--naglowek)">
+        <div className="mx-auto max-w-strona px-5 md:grid md:min-h-[clamp(38rem,min(100svh,62vw),58rem)] md:grid-rows-[1fr_auto_auto_1.2fr] md:px-8 md:pt-(--naglowek)">
+          <div className="pt-5 md:row-start-2 md:pt-0">
+            <p className="flex items-center gap-3 font-marka font-medium md:text-wiekszy">
               <span aria-hidden="true" className="h-6 w-1 rounded-pigulka bg-marka" />
               {g.haslo}
             </p>
-            <h1 id="tytul" className="mt-3 text-tytul leading-[0.95] tracking-[-0.03em]">
+            <h1 id="tytul" className="mt-3 text-tytul leading-[0.95] tracking-[-0.04em]">
               {/* Spacja przed blokiem: bez niej tekst h1 skleja się w „WellPlusopony ciężarowe” (wyszukiwarka, czytnik
                   ekranu); w układzie nic nie zmienia, bo podtytuł jest blokiem. */}
               WellPlus{" "}
-              <span className="mt-3 block text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] tracking-[-0.01em] text-cichy">
-                {g.podtytul}
-              </span>
+              <span className="mt-2 block text-podtytul tracking-[-0.02em]">{g.podtytul}</span>
             </h1>
           </div>
 
-          <div className="relative mt-7 px-5 md:col-start-2 md:row-span-2 md:row-start-1 md:-mt-(--naglowek) md:px-0">
-            <div className="overflow-hidden rounded-t-karta rounded-b-[40px] border-b-[6px] border-marka md:rounded-t-none md:rounded-b-[80px]">
+          <div className="hero-scena -z-10 max-md:relative max-md:mt-1 max-md:-mr-6 max-md:-ml-5 md:absolute md:top-0 md:left-[calc(50%-2rem)] md:w-[54vw] min-[80rem]:left-[calc(50%-5.5rem)] min-[80rem]:w-[min(57vw,56rem)]">
+            <Obraz
+              nazwa="hero-portal"
+              alt={g.altHero}
+              sizes="(min-width: 48rem) min(57vw, 56rem), 110vw"
+              priorytet
+              className="hero-opona h-auto w-full"
+            />
+            <div className="hero-ciagnik absolute inset-0">
               <Obraz
-                nazwa="hero-ciagnik-w-oponie"
-                alt={g.altHero}
-                sizes="(min-width: 76rem) 40rem, (min-width: 48rem) 52vw, 92vw"
+                nazwa="hero-ciagnik"
+                alt=""
+                sizes="(min-width: 48rem) min(57vw, 56rem), 110vw"
                 priorytet
-                className="h-[min(21rem,48vh)] w-full object-cover object-[62%_50%] md:h-[min(46rem,calc(100vh-2rem))] md:object-[70%_35%]"
+                className="h-auto w-full"
               />
+              <span aria-hidden="true" className="hero-reflektor top-[71.5%] left-[56.5%]" />
+              <span aria-hidden="true" className="hero-reflektor top-[70%] left-[91.4%]" />
             </div>
-            {/* Szybki wybór osi na krawędzi zdjęcia (wzór: karty wejścia Sleep Foundation). */}
-            <nav
-              aria-labelledby="szybki-wybor"
-              className="relative mx-4 -mt-10 rounded-karta bg-bialy p-5 shadow-karta md:absolute md:bottom-12 md:-left-16 md:m-0 md:w-[22rem]"
-            >
-              <h2 id="szybki-wybor" className="font-marka text-wiekszy font-medium">
-                {g.naJakaOs}
-              </h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {SZYBKI_WYBOR.map((slug) => (
-                  <li key={slug}>
-                    <a
-                      href={`#${slug}`}
-                      className="inline-flex min-h-11 items-center rounded-pigulka border border-linia-mocna px-4 font-medium hover:border-marka hover:text-marka"
-                    >
-                      {g.szybkiWybor[slug]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
 
-          <div className="px-5 pt-8 pb-14 md:col-start-1 md:row-start-2 md:px-0 md:pt-6 md:pb-24">
+          <div className="max-md:-mt-12 md:row-start-3 md:mt-7 md:max-w-[min(27rem,38vw)]">
             {/* Liczby z danych (src/dane/modele.ts), nie wpisane ręcznie. */}
-            <p className="max-w-[46ch] text-wiekszy">
+            <p className="text-wiekszy text-pretty">
               {g.lead({
                 bieznikow: odmiana(j, MODELE.length, FORMY.bieznik[j]),
                 rozmiarow: rozmiarow(liczbaRozmiarow, j),
@@ -173,13 +128,12 @@ export function Glowna({ j }: { j: Jezyk }) {
                   </span>
                 ),
                 oznaczone: MODELE.every((m) => m.mPlusS && m.pmsf),
-                importer: typo(IMPORTER.nazwaWTekscie),
               })}
             </p>
             <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
                 href={`#${t.kotwice.modele}`}
-                className="inline-flex min-h-12 items-center rounded-pigulka bg-marka px-7 font-marka font-medium text-bialy hover:bg-marka-ciemna"
+                className="inline-flex min-h-13 items-center rounded-pigulka bg-marka px-8 font-marka font-medium text-bialy hover:-translate-y-0.5 hover:bg-marka-ciemna"
               >
                 {g.dobierz}
               </a>
@@ -190,37 +144,38 @@ export function Glowna({ j }: { j: Jezyk }) {
                 {g.wszystkieRozmiary}
               </Link>
             </p>
+            <p className="mt-8 text-maly text-balance text-cichy">{g.importerWPolsce(typo(IMPORTER.nazwaWTekscie))}</p>
           </div>
         </div>
       </section>
 
-      {/* Dwa wejścia według zastosowania, zaraz pod pierwszym ekranem i przed półką (uwaga Dawida 13.12: trzy takie
-          same kafle zdjęcie + panel pod rząd). Pierwszy ekran wybiera oś, karty wybierają trasę albo budowę; klik
-          przewija do półki i wyróżnia na niej pasujące opony (WyborModelu, kotwica z t.kotwice.zastosowanie). Karta
-          to jeden odnośnik (nazwa w h3, rozciągnięta na całą kartę). Na telefonie zdjęcie z boku, karta niska.
-          Bez .wejscie: na desktopie karty są w pierwszym widoku, a wejście przy ładowaniu to tylko blady tekst. */}
-      <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pb-14 md:px-8 md:pb-20">
-        <h2 id="zastosowania-tytul" className="font-marka text-[1.5rem] leading-tight font-medium md:text-[1.75rem]">
+      {/* Dwa wejścia według zastosowania: zdjęcia z katalogu z tekstem na nich; klik przewija do slidera i wybiera
+          pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Karta to jeden odnośnik (nazwa w h3, rozciągnięta).
+          Odstępy (uwagi Dawida): od pierwszego ekranu wyraźny, do bieżników mniejszy, bo karty do nich prowadzą. */}
+      <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pt-16 md:px-8 md:pt-24">
+        <h2 id="zastosowania-tytul" className="wejscie text-naglowek">
           {g.zastosowaniaTytul}
         </h2>
-        <ul className="mt-5 grid gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
+        <ul className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6">
           {ZASTOSOWANIA.map((z) => {
             const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
             return (
               <li
                 key={z.klucz}
-                className="group relative grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-karta bg-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-2 sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-1 md:grid-rows-[auto_1fr]"
+                className="wejscie group relative isolate flex min-h-[19rem] flex-col justify-end overflow-hidden rounded-karta bg-noc text-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-2 md:min-h-[25rem]"
               >
-                <div className="overflow-hidden">
-                  <Obraz
-                    nazwa={z.zdjecie}
-                    alt={g.zastosowania[z.klucz].alt}
-                    sizes="(min-width: 76rem) 35rem, (min-width: 48rem) 46vw, 34rem"
-                    className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] md:h-52 lg:h-60 ${z.pozycja}`}
-                  />
-                </div>
-                <div className="flex flex-col p-4 sm:p-5 md:p-6">
-                  <h3 className="font-marka text-[1.25rem] leading-tight font-medium first-letter:uppercase md:text-[1.5rem]">
+                <Obraz
+                  nazwa={z.zdjecie}
+                  alt={g.zastosowania[z.klucz].alt}
+                  sizes="(min-width: 76rem) 54rem, (min-width: 48rem) 75vw, 44rem"
+                  className={`absolute inset-x-0 top-0 -z-20 h-[78%] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${z.pozycja}`}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-linear-to-t from-noc from-24% via-noc/70 via-45% to-transparent to-70%"
+                />
+                <div className="p-5 md:p-7">
+                  <h3 className="font-marka text-[1.5rem] leading-tight first-letter:uppercase md:text-[1.75rem]">
                     <a
                       href={`#${t.kotwice.zastosowanie[z.klucz]}`}
                       className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -228,10 +183,10 @@ export function Glowna({ j }: { j: Jezyk }) {
                       {d.zastosowanie[z.klucz]}
                     </a>
                   </h3>
-                  <p className="mt-1.5 text-maly text-cichy md:text-[1rem]">{g.zastosowania[z.klucz].zdanie}</p>
-                  <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-marka font-medium md:mt-auto md:pt-5">
-                    <span className="text-marka">POWER {modele.map((m) => m.nazwa.replace(/^POWER\s+/, "")).join(", ")}</span>
-                    <span className="text-maly underline decoration-marka/40 decoration-2 underline-offset-[6px] transition-[text-decoration-color] group-hover:decoration-marka">
+                  <p className="mt-1.5 text-noc-tekst">{g.zastosowania[z.klucz].zdanie}</p>
+                  <p className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 font-marka font-medium">
+                    <span>POWER {modele.map((m) => m.nazwa.replace(/^POWER\s+/, "")).join(", ")}</span>
+                    <span className="inline-flex min-h-11 items-center rounded-pigulka bg-bialy px-5 text-[0.9375rem] text-tekst transition-colors group-hover:bg-marka group-hover:text-bialy">
                       {g.pokazBiezniki(odmiana(j, modele.length, FORMY.bieznik[j]))}
                     </span>
                   </p>
@@ -242,44 +197,39 @@ export function Glowna({ j }: { j: Jezyk }) {
         </ul>
       </section>
 
-      {/* Bieżniki: półka ze wszystkimi oponami w jednej skali, pod nią scena wybranego modelu. */}
+      {/* Bieżniki: slider na jednej scenie w czerwieni marki (SliderBieznikow). */}
       <section
         id={t.kotwice.modele}
         aria-labelledby="modele-tytul"
-        className="scroll-mt-2 rounded-t-[40px] bg-tint pt-12 pb-16 md:rounded-t-[64px] md:pt-20 md:pb-24"
+        className="mx-auto max-w-strona overflow-x-clip px-5 pt-16 md:px-8 md:pt-20"
       >
-        <div className="mx-auto max-w-strona px-5 md:px-8">
-          <div className="wejscie mb-8 md:mb-10 md:flex md:items-end md:justify-between md:gap-10">
-            <h2 id="modele-tytul" className="text-naglowek">
-              {g.modeleTytul}
-            </h2>
-            <p className="mt-2 max-w-[48ch] text-cichy md:mt-0 md:text-right">
-              {g.modeleOpis(odmiana(j, MODELE.length, FORMY.model[j]))}
-            </p>
-          </div>
-          <WyborModelu
-            etykieta={g.modeleTytul}
-            grupy={ZASTOSOWANIA.map((z) => ({
-              id: t.kotwice.zastosowanie[z.klucz],
-              modele: MODELE.filter((m) => m.zastosowanie === z.klucz).map((m) => m.slug),
-              opis: `${wielkaLitera(d.zastosowanie[z.klucz])}: ${MODELE.filter((m) => m.zastosowanie === z.klucz)
-                .map((m) => m.nazwa)
-                .join(", ")}`,
-            }))}
-            pokazWszystkie={g.pokazWszystkie}
-            modele={MODELE.map((m) => ({
-              id: m.slug,
-              kod: m.nazwa.replace(/^POWER\s+/, ""),
-              nazwa: m.nazwa,
-              os: d.os[m.os],
-              miniatura: <Obraz nazwa={m.zdjecia[0].obraz} alt="" sizes="(min-width: 48rem) 6rem, 15vw" />,
-            }))}
-          >
-            {MODELE.map((m, i) => (
-              <PanelModelu key={m.slug} j={j} m={m} pierwszy={i === 0} />
-            ))}
-          </WyborModelu>
-        </div>
+        <h2 id="modele-tytul" className="wejscie mb-5 text-naglowek md:mb-6">
+          {g.modeleTytul}
+        </h2>
+        <SliderBieznikow
+          etykieta={g.modeleTytul}
+          napisy={g.slider}
+          grupy={ZASTOSOWANIA.map((z) => ({
+            id: t.kotwice.zastosowanie[z.klucz],
+            modele: MODELE.filter((m) => m.zastosowanie === z.klucz).map((m) => m.slug),
+          }))}
+          modele={MODELE.map((m) => ({
+            id: m.slug,
+            kod: m.nazwa.replace(/^POWER\s+/, ""),
+            nazwa: m.nazwa,
+            os: d.osKrotko[m.os],
+            opony: m.zdjecia.map((z) => ({
+              podpis: d.wariant(z.podpis) ?? "",
+              obraz: (
+                <Obraz nazwa={z.obraz} alt={t.altOpony(m.nazwa, d.wariant(z.podpis))} sizes="(min-width: 48rem) 21rem, 12rem" />
+              ),
+            })),
+          }))}
+        >
+          {MODELE.map((m) => (
+            <PanelModelu key={m.slug} j={j} m={m} />
+          ))}
+        </SliderBieznikow>
       </section>
 
       {/* Ciemna płyta z rozmiarami i nocnym zdjęciem z katalogu (ciemny kolor użyty drugi raz w stopce). */}

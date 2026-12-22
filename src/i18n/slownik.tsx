@@ -104,27 +104,25 @@ export interface Slownik {
     haslo: string;
     podtytul: string;
     altHero: string;
-    naJakaOs: string;
-    szybkiWybor: Record<"power-s" | "power-d" | "power-t" | "power-a", string>;
     lead: (p: {
       bieznikow: string;
       rozmiarow: string;
       zakres: ReactNode;
       oznaczone: boolean;
-      importer: string;
     }) => ReactNode;
     dobierz: string;
     wszystkieRozmiary: string;
     modeleTytul: string;
-    modeleOpis: (modeli: string) => string;
     panelOpis: (p: { osNa: string; rozmiarow: string; zakres: string; oznaczenia: string }) => string;
     oraz: string;
     rozmiaryIDane: (nazwa: string) => ReactNode;
     zastosowaniaTytul: ReactNode;
     /** Przycisk karty zastosowania: „Pokaż 3 bieżniki”. */
     pokazBiezniki: (ile: string) => string;
-    /** Zdjęcie wyróżnienia modeli na półce. */
-    pokazWszystkie: string;
+    /** Przyciski slidera bieżników (nazwy dla czytnika ekranu) i grupa „wariant bieżnika”. */
+    slider: { poprzedni: string; nastepny: string; wariant: string };
+    /** Wiersz pod przyciskami pierwszego ekranu. */
+    importerWPolsce: (importer: string) => string;
     zastosowania: Record<Zastosowanie, { alt: string; zdanie: string }>;
     znajdzRozmiar: string;
     znajdzRozmiarTekst: ReactNode;

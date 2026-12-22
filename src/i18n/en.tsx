@@ -125,30 +125,23 @@ export const en: Slownik = {
     podtytul: "truck tyres",
     altHero:
       "Red tractor unit with semi-trailer on a motorway, seen through the inside of a WellPlus POWER S tyre (2023 catalogue cover)",
-    naJakaOs: "Which axle?",
-    szybkiWybor: {
-      "power-s": "steer",
-      "power-d": "drive",
-      "power-t": "trailer",
-      "power-a": "all positions",
-    },
-    lead: ({ bieznikow, rozmiarow, zakres, oznaczone, importer }) => (
+    lead: ({ bieznikow, rozmiarow, zakres, oznaczone }) => (
       <>
-        {bieznikow} for steer, drive and trailer axles and for off-road use, {rozmiarow} for {zakres} rims
-        {oznaczone ? ", all marked M+S and 3PMSF" : ""}. They are imported into Poland by {importer}, based in Żary.
+        {bieznikow} for every axle, on the road and on site. {rozmiarow} for {zakres} rims
+        {oznaczone ? ", all marked M+S and 3PMSF" : ""}.
       </>
     ),
     dobierz: "Choose a tread",
     wszystkieRozmiary: "All sizes",
     modeleTytul: "WellPlus tread patterns",
-    modeleOpis: (modeli) => `${modeli}, each for a different axle or application. Select a tyre to see what it is for.`,
     panelOpis: ({ osNa, rozmiarow, zakres, oznaczenia }) =>
       `Tyre for ${osNa}, ${rozmiarow} for ${zakres} rims, marked ${oznaczenia}.`,
     oraz: " and ",
     rozmiaryIDane: (nazwa) => `${nazwa} sizes and data`,
     zastosowaniaTytul: "On the road and on site",
     pokazBiezniki: (ile) => `Show ${ile}`,
-    pokazWszystkie: "Show all",
+    slider: { poprzedni: "Previous tread pattern", nastepny: "Next tread pattern", wariant: "Tread variant" },
+    importerWPolsce: (importer) => `Importer in Poland: ${importer}, Żary`,
     zastosowania: {
       regionalne: {
         alt: "Tractor unit with semi-trailer on an empty road at dusk (photo from the WellPlus catalogue)",

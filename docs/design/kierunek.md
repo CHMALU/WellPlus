@@ -51,6 +51,7 @@ do importera, **pobrać** katalog.
   w sekcjach), mały 12 (pola, klasy UE 4), rama hero `0 0 80 80` (telefon `0 0 40 40`), 0 (tabele, linie).
 - Cień: jeden, miękki, tylko pod kartą opony w przełączniku (jak na starej stronie).
 - Element podpisowy: rama zdjęcia z zaokrąglonym dołem i czerwoną krawędzią + przełącznik modeli z oponą na kole.
+  **Od v3 (22.12, dziennik na końcu):** opona-brama z ciągnikiem na pierwszym ekranie i czerwona scena bieżników.
 
 ## Wyjątki od anty-listy (świadome)
 - Czerwień z logo dla akcji i nazw modeli; kolory klas etykiety UE (jak v1).
@@ -58,7 +59,7 @@ do importera, **pobrać** katalog.
 - Ciemna płyta `#1a1318` z nocnym zdjęciem: kolor wzięty ze zdjęć katalogu, użyty 2 razy (płyta, stopka).
 - Ruch (od 12.12, uwaga Dawida „więcej ruchu z umiarem”): odpowiedź na działanie — wjazd opony z kierunku wyboru,
   kreska wyboru jedzie pod półką, wejście sekcji przy przewijaniu, hover 2–4 px, przejścia podstron; bez automatów;
-  reduced motion wyłącza wszystko.
+  reduced motion wyłącza wszystko. Od v3 także jeden ruch bez działania: przy wejściu ciągnik wyjeżdża z opony.
 
 ## Nie tego
 - Kwadratowych kadrów i szarych pudeł v1; strony bez zdjęcia na pierwszym ekranie.
@@ -99,3 +100,14 @@ do importera, **pobrać** katalog.
   osie” (POWER A), żeby nie dublować karty budowy. Rozmiary stoją po bieżnikach. h1 głównej ze spacją przed
   podtytułem (tekst nie skleja się w „WellPlusopony”), kontrola w `scripts/po-buildzie.mjs`.
 
+- 2026-12-22 (v3, uwagi Dawida: „nie robi wow”, opis rozjechany, odstępy, półka „rozlana”, więcej animacji):
+  - **Pierwszy ekran**: okładka katalogu rozcięta na dwie warstwy (`scripts/portal.mjs`), opona stoi na tle strony jak
+    brama od górnej krawędzi, a ciągnik wyjeżdża z niej przy wejściu (1,25 s), mruga światłami i podjeżdża przy
+    przewijaniu. Za ciągnikiem domalowane niebo, droga i prawa strona opony, widoczne tylko w pierwszych ułamkach
+    sekundy. Magenta lakieru z okładki przesunięta na czerwień logo. Koniec ramy z czerwoną krawędzią.
+  - Tekst: jedno krótkie zdanie, importer osobnym wierszem. Karta „Na jaką oś?” usunięta: oś jest w zakładkach slidera.
+  - Odstępy: 96 px przed „Na trasę i na budowę”, 80 px przed bieżnikami (telefon 64/64).
+  - **Bieżniki**: slider na jednej czerwonej scenie (`SliderBieznikow`); wybrana opona wystaje ponad scenę, następne
+    czekają na tej samej taśmie, za oponą litera modelu. Strzałki, zakładki, klik w oponę, przeciągnięcie, klawiatura,
+    wariant bieżnika. Bez automatu (uwaga z 12.12). Półka, miniatury i wyróżnianie grup usunięte.
+  - Jeden kierunek zamiast dwóch wariantów: żaden drugi pomysł z obecnych materiałów nie był równorzędny.
