@@ -50,3 +50,5 @@
 | v3 | http://localhost:8104/ | desktop | 100 | 97 | 100 | 100 | 0.4 s | 0 | Total size was 909 KiB |
 | v3 | http://localhost:8104/opony-ciezarowe/power-d | telefon | 94 | 100 | 100 | 100 | 1.8 s | 0 | Total size was 773 KiB |
 | v3 | http://localhost:8104/opony-ciezarowe/power-d | desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 | Total size was 798 KiB |
+| v3-koniec | http://localhost:8104/ | telefon | 100 | 100 | 100 | 100 | 1.8 s | 0 | Total size was 908 KiB |
+| v3-koniec | http://localhost:8104/ | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | Total size was 909 KiB |
