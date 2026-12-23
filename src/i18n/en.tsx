@@ -144,10 +144,12 @@ export const en: Slownik = {
     importerWPolsce: (importer) => `Importer in Poland: ${importer}, Żary`,
     zastosowania: {
       regionalne: {
+        haslo: "On the road",
         alt: "Tractor unit with semi-trailer on an empty road at dusk (photo from the WellPlus catalogue)",
         zdanie: "For steer, drive and trailer axles.",
       },
       "on-off": {
+        haslo: "On site",
         alt: "Red tipper truck on a construction site, soil flying from under the wheels (photo from the WellPlus catalogue)",
         zdanie: "On/off road, for roads and construction sites.",
       },

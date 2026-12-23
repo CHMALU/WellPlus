@@ -6,70 +6,64 @@ import type { Jezyk } from "@/i18n/jezyki";
 import { FORMY, odmiana } from "@/i18n/liczebniki";
 import { slownik } from "@/i18n/slownik";
 
-/** Zastosowania w kolejności na stronie (z tej listy powstają też grupy slidera). */
-export const ZASTOSOWANIA: { klucz: Zastosowanie }[] = [{ klucz: "regionalne" }, { klucz: "on-off" }];
+/** Zastosowania: zdjęcie z katalogu i kadr (ciężarówka po lewej stronie obu zdjęć). */
+export const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string; pozycja: string }[] = [
+  { klucz: "regionalne", zdjecie: "trasa-zmierzch", pozycja: "object-[0%_50%]" },
+  { klucz: "on-off", zdjecie: "budowa-wywrotka", pozycja: "object-[20%_60%]" },
+];
 
 /**
  * „Na trasę i na budowę”: dwa wejścia według zastosowania, między pierwszym ekranem a sliderem bieżników. Klik przewija
  * do slidera i wybiera pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Wiersz to jeden odnośnik.
  *
- * Jedno zdjęcie na całą szerokość okna: ciągnik po lewej, tytuł i dwa wejścia na pustej drodze po prawej, bez kafli.
- * Telefon: zdjęcie u góry, wejścia pod nim na ciemnym tle.
+ * Bez osobnego tytułu (h2 tylko dla czytnika ekranu): zdanie „Na trasę / i na budowę” jest rozbite na dwa duże napisy
+ * przy zdjęciach. Zdjęcia w kształcie pigułki wjeżdżają zza krawędzi okna: pierwsze z lewej, drugie z prawej.
  */
 export function Zastosowania({ j }: { j: Jezyk }) {
   const t = slownik(j);
   const g = t.glowna;
-  const d = opisDanych(j);
   return (
-    <section
-      aria-labelledby="zastosowania-tytul"
-      className="relative isolate mt-12 overflow-hidden bg-noc text-bialy md:mt-16 lg:flex lg:min-h-[max(36rem,38.9vw)] lg:items-center"
-    >
-      {/* Od 1024 px zdjęcie jest szersze niż okno i przycięte z lewej: naczepa kończy się przed tekstem. */}
-      <Obraz
-        nazwa="trasa-zmierzch"
-        alt={g.zastosowania.regionalne.alt}
-        sizes="(min-width: 64rem) max(118vw, 93rem), 58rem"
-        className="relative -z-20 h-[17rem] w-full object-cover object-[22%_50%] md:h-[22rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[118%] lg:max-w-none lg:object-[60%_50%]"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-[17rem] bg-linear-to-t from-noc from-12% to-transparent to-60% md:h-[22rem] lg:inset-0 lg:h-full lg:bg-linear-to-r lg:from-transparent lg:from-35% lg:via-noc/75 lg:via-58% lg:to-noc/75"
-      />
-      <div className="mx-auto w-full max-w-strona px-5 pb-10 md:px-8 lg:py-16">
-        <div className="wejscie max-lg:-mt-8 lg:ml-auto lg:w-[31rem]">
-          <h2 id="zastosowania-tytul" className="text-naglowek">
-            {g.zastosowaniaTytul}
-          </h2>
-          <ul className="mt-6 lg:mt-8">
-            {ZASTOSOWANIA.map((z) => {
-              const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
-              return (
-                <li
-                  key={z.klucz}
-                  className="group relative border-t border-bialy/30 py-6 outline-offset-4 outline-bialy has-[a:focus-visible]:outline-3 md:py-7"
-                >
-                  <h3 className="font-marka text-[1.5rem] leading-tight first-letter:uppercase md:text-[1.75rem]">
-                    <a
-                      href={`#${t.kotwice.zastosowanie[z.klucz]}`}
-                      className="after:absolute after:inset-0 focus-visible:outline-none"
-                    >
-                      {d.zastosowanie[z.klucz]}
-                    </a>
-                  </h3>
-                  <p className="mt-1.5 text-noc-tekst">{g.zastosowania[z.klucz].zdanie}</p>
-                  <p className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 font-marka font-medium">
-                    <span>POWER {modele.map((m) => m.nazwa.replace(/^POWER\s+/, "")).join(", ")}</span>
-                    <span className="inline-flex min-h-11 items-center rounded-pigulka bg-bialy px-5 text-[0.9375rem] text-tekst transition-colors group-hover:bg-marka group-hover:text-bialy">
-                      {g.pokazBiezniki(odmiana(j, modele.length, FORMY.bieznik[j]))}
-                    </span>
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
+    <section aria-labelledby="zastosowania-tytul" className="overflow-x-clip pt-14 md:pt-20">
+      <h2 id="zastosowania-tytul" className="sr-only">
+        {g.zastosowaniaTytul}
+      </h2>
+      <ul className="grid gap-10 md:gap-8">
+        {ZASTOSOWANIA.map((z) => {
+          const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
+          return (
+            <li
+              key={z.klucz}
+              className="wejscie group relative grid items-center gap-5 md:grid-cols-2 md:gap-14"
+            >
+              <span className="block h-44 overflow-hidden bg-noc max-md:group-odd:mr-5 max-md:group-even:ml-5 group-odd:rounded-r-pigulka group-even:rounded-l-pigulka md:h-[clamp(15rem,21vw,24rem)] md:group-even:order-2">
+                <Obraz
+                  nazwa={z.zdjecie}
+                  alt={g.zastosowania[z.klucz].alt}
+                  sizes="(min-width: 48rem) max(56vw, 39rem), 30rem"
+                  className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${z.pozycja}`}
+                />
+              </span>
+              <div className="w-full px-5 md:max-w-[36.25rem] md:px-0 md:group-odd:pr-8 md:group-even:justify-self-end md:group-even:pl-8">
+                <h3 className="font-marka text-podtytul">
+                  <a
+                    href={`#${t.kotwice.zastosowanie[z.klucz]}`}
+                    className="after:absolute after:inset-0 focus-visible:outline-none"
+                  >
+                    {g.zastosowania[z.klucz].haslo}
+                  </a>
+                </h3>
+                <p className="mt-2 text-cichy md:text-wiekszy">{g.zastosowania[z.klucz].zdanie}</p>
+                <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-marka font-medium">
+                  <span className="inline-flex min-h-12 items-center rounded-pigulka bg-tekst px-6 text-bialy outline-offset-4 outline-marka transition-colors group-has-[a:focus-visible]:outline-3 group-hover:bg-marka">
+                    {g.pokazBiezniki(odmiana(j, modele.length, FORMY.bieznik[j]))}
+                  </span>
+                  <span>POWER {modele.map((m) => m.nazwa.replace(/^POWER\s+/, "")).join(", ")}</span>
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

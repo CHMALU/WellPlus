@@ -142,10 +142,12 @@ export const pl: Slownik = {
     importerWPolsce: (importer) => `Importer w\u00a0Polsce: ${importer} z\u00a0Żar`,
     zastosowania: {
       regionalne: {
+        haslo: "Na\u00a0trasę",
         alt: "Ciągnik siodłowy z naczepą na pustej drodze o zmierzchu (zdjęcie z katalogu WellPlus)",
         zdanie: "Na oś prowadzącą, napędową i\u00a0naczepę.",
       },
       "on-off": {
+        haslo: "Na\u00a0budowę",
         alt: "Czerwona wywrotka na budowie, spod kół leci ziemia (zdjęcie z katalogu WellPlus)",
         zdanie: "On/off road, na drogi i\u00a0teren budowy.",
       },

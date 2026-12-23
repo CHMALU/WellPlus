@@ -149,10 +149,12 @@ export const de: Slownik = {
     importerWPolsce: (importer) => `Importeur in Polen: ${importer}, Żary`,
     zastosowania: {
       regionalne: {
+        haslo: "Für die Straße",
         alt: "Sattelzug auf leerer Straße in der Abenddämmerung (Foto aus dem WellPlus-Katalog)",
         zdanie: "Für Lenk-, Antriebs- und Trailerachse.",
       },
       "on-off": {
+        haslo: "Für die Baustelle",
         alt: "Roter Kipper auf der Baustelle, unter den Rädern fliegt Erde (Foto aus dem WellPlus-Katalog)",
         zdanie: "On/Off-Road, für Straße und Baustelle.",
       },
