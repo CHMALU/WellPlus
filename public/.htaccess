@@ -16,6 +16,8 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 # Stare adresy z 2023
 RewriteRule "^assets/WellPlus Katalog\.pdf$" /katalog/wellplus-katalog-2023.pdf [R=301,L]
 RewriteRule ^index(\.html)?$ / [R=301,L]
+# Ikona starej strony: Google pamięta jej adres (Googlebot-Image pytał o nią jeszcze w listopadzie 2026)
+RewriteRule ^assets/img/icon-(szeroko|wasko)\.png$ /icon-512.png [R=301,L]
 
 # /strona.html -> /strona (tak samo działała stara strona)
 RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?] [NC]

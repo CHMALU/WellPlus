@@ -6,50 +6,49 @@ import type { Jezyk } from "@/i18n/jezyki";
 import { FORMY, odmiana } from "@/i18n/liczebniki";
 import { slownik } from "@/i18n/slownik";
 
-/** Zastosowania: zdjęcie z katalogu i kadr (ciężarówka po lewej stronie obu zdjęć). */
-export const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string; pozycja: string }[] = [
-  { klucz: "regionalne", zdjecie: "trasa-zmierzch", pozycja: "object-[22%_50%]" },
-  { klucz: "on-off", zdjecie: "budowa-wywrotka", pozycja: "object-[30%_60%]" },
-];
+/** Zastosowania w kolejności na stronie (z tej listy powstają też grupy slidera). */
+export const ZASTOSOWANIA: { klucz: Zastosowanie }[] = [{ klucz: "regionalne" }, { klucz: "on-off" }];
 
 /**
  * „Na trasę i na budowę”: dwa wejścia według zastosowania, między pierwszym ekranem a sliderem bieżników. Klik przewija
- * do slidera i wybiera pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Kafel to jeden odnośnik (nazwa w h3,
- * rozciągnięta).
+ * do slidera i wybiera pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Wiersz to jeden odnośnik.
  *
- * Zaokrąglone kafle leżą na różowym pasie na całą szerokość okna (uwaga Dawida z 23.12: kafle były dobre, brakowało
- * odgraniczenia od czerwonej sceny pod spodem). `relative`: pas zakrywa mgłę spod opony pierwszego ekranu. Tytuł stoi obok kafli, nie nad nimi; nad nimi dopiero poniżej 1024 px.
+ * Jedno zdjęcie na całą szerokość okna: ciągnik po lewej, tytuł i dwa wejścia na pustej drodze po prawej, bez kafli.
+ * Telefon: zdjęcie u góry, wejścia pod nim na ciemnym tle.
  */
 export function Zastosowania({ j }: { j: Jezyk }) {
   const t = slownik(j);
   const g = t.glowna;
   const d = opisDanych(j);
   return (
-    <section aria-labelledby="zastosowania-tytul" className="relative mt-12 bg-tint-mocny md:mt-16">
-      <div className="mx-auto max-w-strona px-5 py-12 md:px-8 md:py-20 lg:grid lg:grid-cols-[16rem_1fr] lg:items-center lg:gap-10">
-        <h2 id="zastosowania-tytul" className="text-naglowek text-balance">
-          {g.zastosowaniaTytul}
-        </h2>
-        <ul className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6 lg:mt-0">
-          {ZASTOSOWANIA.map((z) => {
-            const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
-            return (
-              <li
-                key={z.klucz}
-                className="wejscie group relative isolate flex min-h-[19rem] flex-col justify-end overflow-hidden rounded-karta bg-noc text-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-3 md:min-h-[26rem]"
-              >
-                {/* `sizes`: zdjęcie (2,57:1) wypełnia 78% wysokości kafla, więc jest szersze niż kafel. */}
-                <Obraz
-                  nazwa={z.zdjecie}
-                  alt={g.zastosowania[z.klucz].alt}
-                  sizes="(min-width: 48rem) 53rem, 44rem"
-                  className={`absolute inset-x-0 top-0 -z-20 h-[78%] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${z.pozycja}`}
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-linear-to-t from-noc from-24% via-noc/70 via-45% to-transparent to-70%"
-                />
-                <div className="p-5 md:p-7">
+    <section
+      aria-labelledby="zastosowania-tytul"
+      className="relative isolate mt-12 overflow-hidden bg-noc text-bialy md:mt-16 lg:flex lg:min-h-[max(36rem,38.9vw)] lg:items-center"
+    >
+      {/* Od 1024 px zdjęcie jest szersze niż okno i przycięte z lewej: naczepa kończy się przed tekstem. */}
+      <Obraz
+        nazwa="trasa-zmierzch"
+        alt={g.zastosowania.regionalne.alt}
+        sizes="(min-width: 64rem) max(118vw, 93rem), 58rem"
+        className="relative -z-20 h-[17rem] w-full object-cover object-[22%_50%] md:h-[22rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[118%] lg:max-w-none lg:object-[60%_50%]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-10 h-[17rem] bg-linear-to-t from-noc from-12% to-transparent to-60% md:h-[22rem] lg:inset-0 lg:h-full lg:bg-linear-to-r lg:from-transparent lg:from-35% lg:via-noc/75 lg:via-58% lg:to-noc/75"
+      />
+      <div className="mx-auto w-full max-w-strona px-5 pb-10 md:px-8 lg:py-16">
+        <div className="wejscie max-lg:-mt-8 lg:ml-auto lg:w-[31rem]">
+          <h2 id="zastosowania-tytul" className="text-naglowek">
+            {g.zastosowaniaTytul}
+          </h2>
+          <ul className="mt-6 lg:mt-8">
+            {ZASTOSOWANIA.map((z) => {
+              const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
+              return (
+                <li
+                  key={z.klucz}
+                  className="group relative border-t border-bialy/30 py-6 outline-offset-4 outline-bialy has-[a:focus-visible]:outline-3 md:py-7"
+                >
                   <h3 className="font-marka text-[1.5rem] leading-tight first-letter:uppercase md:text-[1.75rem]">
                     <a
                       href={`#${t.kotwice.zastosowanie[z.klucz]}`}
@@ -65,11 +64,11 @@ export function Zastosowania({ j }: { j: Jezyk }) {
                       {g.pokazBiezniki(odmiana(j, modele.length, FORMY.bieznik[j]))}
                     </span>
                   </p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

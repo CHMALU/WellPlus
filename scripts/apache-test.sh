@@ -45,6 +45,9 @@ sprawdz /opony-ciezarowe/power-d-plus 200
 sprawdz /opony-ciezarowe/power-s.html 301 /opony-ciezarowe/power-s
 sprawdz "/assets/WellPlus%20Katalog.pdf" 301 /katalog/wellplus-katalog-2023.pdf
 sprawdz /katalog/wellplus-katalog-2023.pdf 200
+sprawdz /assets/img/icon-szeroko.png 301 /icon-512.png
+sprawdz /icon-512.png 200
+sprawdz /favicon.ico 200
 sprawdz /sitemap.xml 200
 sprawdz /robots.txt 200
 sprawdz /nie-ma-takiej 404
