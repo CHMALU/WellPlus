@@ -43,6 +43,10 @@ sprawdz /opony-ciezarowe/ 301 /opony-ciezarowe
 sprawdz /opony-ciezarowe/power-s 200
 sprawdz /opony-ciezarowe/power-d-plus 200
 sprawdz /opony-ciezarowe/power-s.html 301 /opony-ciezarowe/power-s
+# Adresy z logów (ruch-poprawki, 2026-12-23)
+sprawdz /kontakt 301 "/#kontakt"
+sprawdz /contact 301 "/en#contact"
+sprawdz /contact-us 301 "/en#contact"
 sprawdz "/assets/WellPlus%20Katalog.pdf" 301 /katalog/wellplus-katalog-2023.pdf
 sprawdz /katalog/wellplus-katalog-2023.pdf 200
 sprawdz /sitemap.xml 200

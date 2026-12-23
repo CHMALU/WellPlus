@@ -13,6 +13,10 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
+# Zgadywane adresy kontaktu (w logach 404, także z Polski) -> sekcja kontaktu na głównej
+RewriteRule ^kontakt(\.html|/)?$ /#kontakt [R=301,L,NE]
+RewriteRule ^contact(-us)?(\.html|/)?$ /en#contact [R=301,L,NE]
+
 # Stare adresy z 2023
 RewriteRule "^assets/WellPlus Katalog\.pdf$" /katalog/wellplus-katalog-2023.pdf [R=301,L]
 RewriteRule ^index(\.html)?$ / [R=301,L]
