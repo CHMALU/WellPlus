@@ -8,62 +8,69 @@ import { slownik } from "@/i18n/slownik";
 
 /** Zastosowania: zdjęcie z katalogu i kadr (ciężarówka po lewej stronie obu zdjęć). */
 export const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string; pozycja: string }[] = [
-  { klucz: "regionalne", zdjecie: "trasa-zmierzch", pozycja: "object-[0%_50%]" },
-  { klucz: "on-off", zdjecie: "budowa-wywrotka", pozycja: "object-[20%_60%]" },
+  { klucz: "regionalne", zdjecie: "trasa-zmierzch", pozycja: "object-[22%_50%]" },
+  { klucz: "on-off", zdjecie: "budowa-wywrotka", pozycja: "object-[30%_60%]" },
 ];
 
 /**
  * „Na trasę i na budowę”: dwa wejścia według zastosowania, między pierwszym ekranem a sliderem bieżników. Klik przewija
- * do slidera i wybiera pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Wiersz to jeden odnośnik.
+ * do slidera i wybiera pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Kafel to jeden odnośnik (nazwa w h3,
+ * rozciągnięta).
  *
- * Bez osobnego tytułu (h2 tylko dla czytnika ekranu): zdanie „Na trasę / i na budowę” jest rozbite na dwa duże napisy
- * przy zdjęciach. Zdjęcia w kształcie pigułki wjeżdżają zza krawędzi okna: pierwsze z lewej, drugie z prawej.
+ * Zaokrąglone kafle leżą na różowym pasie na całą szerokość okna (uwaga Dawida z 23.12: kafle były dobre, brakowało
+ * odgraniczenia od czerwonej sceny pod spodem). `relative`: pas zakrywa mgłę spod opony pierwszego ekranu. Tytuł stoi obok kafli, nie nad nimi; nad nimi dopiero poniżej 1024 px.
  */
 export function Zastosowania({ j }: { j: Jezyk }) {
   const t = slownik(j);
   const g = t.glowna;
+  const d = opisDanych(j);
   return (
-    <section aria-labelledby="zastosowania-tytul" className="overflow-x-clip pt-14 md:pt-20">
-      <h2 id="zastosowania-tytul" className="sr-only">
-        {g.zastosowaniaTytul}
-      </h2>
-      <ul className="grid gap-10 md:gap-8">
-        {ZASTOSOWANIA.map((z) => {
-          const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
-          return (
-            <li
-              key={z.klucz}
-              className="wejscie group relative grid items-center gap-5 md:grid-cols-2 md:gap-14"
-            >
-              <span className="block h-44 overflow-hidden bg-noc max-md:group-odd:mr-5 max-md:group-even:ml-5 group-odd:rounded-r-pigulka group-even:rounded-l-pigulka md:h-[clamp(15rem,21vw,24rem)] md:group-even:order-2">
+    <section aria-labelledby="zastosowania-tytul" className="relative mt-12 bg-tint-mocny md:mt-16">
+      <div className="mx-auto max-w-strona px-5 py-12 md:px-8 md:py-20 lg:grid lg:grid-cols-[16rem_1fr] lg:items-center lg:gap-10">
+        <h2 id="zastosowania-tytul" className="text-naglowek text-balance">
+          {g.zastosowaniaTytul}
+        </h2>
+        <ul className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6 lg:mt-0">
+          {ZASTOSOWANIA.map((z) => {
+            const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
+            return (
+              <li
+                key={z.klucz}
+                className="wejscie group relative isolate flex min-h-[19rem] flex-col justify-end overflow-hidden rounded-karta bg-noc text-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-3 md:min-h-[26rem]"
+              >
+                {/* `sizes`: zdjęcie (2,57:1) wypełnia 78% wysokości kafla, więc jest szersze niż kafel. */}
                 <Obraz
                   nazwa={z.zdjecie}
                   alt={g.zastosowania[z.klucz].alt}
-                  sizes="(min-width: 48rem) max(56vw, 39rem), 30rem"
-                  className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${z.pozycja}`}
+                  sizes="(min-width: 48rem) 53rem, 44rem"
+                  className={`absolute inset-x-0 top-0 -z-20 h-[78%] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${z.pozycja}`}
                 />
-              </span>
-              <div className="w-full px-5 md:max-w-[36.25rem] md:px-0 md:group-odd:pr-8 md:group-even:justify-self-end md:group-even:pl-8">
-                <h3 className="font-marka text-podtytul">
-                  <a
-                    href={`#${t.kotwice.zastosowanie[z.klucz]}`}
-                    className="after:absolute after:inset-0 focus-visible:outline-none"
-                  >
-                    {g.zastosowania[z.klucz].haslo}
-                  </a>
-                </h3>
-                <p className="mt-2 text-cichy md:text-wiekszy">{g.zastosowania[z.klucz].zdanie}</p>
-                <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-marka font-medium">
-                  <span className="inline-flex min-h-12 items-center rounded-pigulka bg-tekst px-6 text-bialy outline-offset-4 outline-marka transition-colors group-has-[a:focus-visible]:outline-3 group-hover:bg-marka">
-                    {g.pokazBiezniki(odmiana(j, modele.length, FORMY.bieznik[j]))}
-                  </span>
-                  <span>POWER {modele.map((m) => m.nazwa.replace(/^POWER\s+/, "")).join(", ")}</span>
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-linear-to-t from-noc from-24% via-noc/70 via-45% to-transparent to-70%"
+                />
+                <div className="p-5 md:p-7">
+                  <h3 className="font-marka text-[1.5rem] leading-tight first-letter:uppercase md:text-[1.75rem]">
+                    <a
+                      href={`#${t.kotwice.zastosowanie[z.klucz]}`}
+                      className="after:absolute after:inset-0 focus-visible:outline-none"
+                    >
+                      {d.zastosowanie[z.klucz]}
+                    </a>
+                  </h3>
+                  <p className="mt-1.5 text-noc-tekst">{g.zastosowania[z.klucz].zdanie}</p>
+                  <p className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 font-marka font-medium">
+                    <span>POWER {modele.map((m) => m.nazwa.replace(/^POWER\s+/, "")).join(", ")}</span>
+                    <span className="inline-flex min-h-11 items-center rounded-pigulka bg-bialy px-5 text-[0.9375rem] text-tekst transition-colors group-hover:bg-marka group-hover:text-bialy">
+                      {g.pokazBiezniki(odmiana(j, modele.length, FORMY.bieznik[j]))}
+                    </span>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

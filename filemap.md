@@ -16,7 +16,7 @@
   (404 → `out/404.html`), `sitemap.ts`, `robots.ts`, `globals.css` (tokeny `@theme`).
 - Poradnik (tylko pl): `src/dane/poradnik.ts` (artykuły w Markdown + teksty interfejsu), `src/lib/markdown.tsx`
   (renderer), `src/widoki/Poradnik.tsx` (lista i artykuł), trasy `src/app/(pl)/poradnik/`; źródła: `docs/poradnik-zrodla.md`.
-- `src/components/` — `SliderBieznikow` (slider modeli na głównej, klient: ARIA tabs, strzałki, przeciąganie, hash `#power-x` i grupy `#na-trase`, `#na-budowe`), `Strona` (React
+- `src/components/` — `SliderBieznikow` (slider modeli na głównej, klient: ARIA tabs, strzałki, przeciąganie, hash `#power-x` i grupy `#na-trase`, `#na-budowe`), `Zastosowania` (dwa wejścia „Na trasę i na budowę” na głównej + lista grup slidera), `Strona` (React
   ViewTransition wokół treści strony), `NaglowekPrzyklejony` (klient: tło po przewinięciu), `PrzelacznikJezyka`
   (klient: PL/EN/DE do odpowiednika strony), `OponaNaKole` (opona na białej karcie), `TabelaRozmiarow` (tabela,
   na telefonie wiersze), `KatalogRozmiarow` (filtr osi, klient), `Kontakt`, `Legenda`, `KlasaEU`, `Obraz`

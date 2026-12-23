@@ -121,3 +121,9 @@ do importera, **pobrać** katalog.
   drugim). Tekst trzyma krawędzie treści strony, wysokość 26–40 rem zależnie od okna, fokus białą ramką wewnątrz połówki
   (czerwona ginęła na ciemnym zdjęciu). Pas wchodzi jako całość. Rytm strony: pas zdjęć → czerwona karta → ciemny pas.
   Pas między kartami a bieżnikami odrzucony: zdjęcia wybierają bieżnik w scenie tuż pod nimi.
+- 2026-12-23 (uwaga Dawida: tytuł nad zdjęciami „nie siedzi”, pas zdjęć na całą szerokość „niezbyt”, zaokrąglone kafle były
+  dobre, brakowało odgraniczenia od czerwonej sceny): kafle wróciły i leżą na pasie `tint-mocny` na całą szerokość okna,
+  tytuł stoi obok nich (poniżej 1024 px nad nimi). Różowy, a nie noc: ciemne zdjęcia giną na ciemnym tle, a ciemny pas
+  jest już niżej („Znajdź swój rozmiar”); zwykły `tint` prawie nie różni się od papieru. Rytm: różowy pas → czerwona
+  karta na papierze → ciemny pas. Stan: **propozycja**, wybiera Dawid. Odrzucone wersje w historii gałęzi
+  `zastosowania-tlo`: B (jedno zdjęcie z dwoma wejściami) i C (dwa duże napisy przy zdjęciach-pigułkach, bez tytułu).

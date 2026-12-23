@@ -123,7 +123,7 @@ export interface Slownik {
     slider: { poprzedni: string; nastepny: string; wariant: string };
     /** Wiersz pod przyciskami pierwszego ekranu. */
     importerWPolsce: (importer: string) => string;
-    zastosowania: Record<Zastosowanie, { haslo: string; alt: string; zdanie: string }>;
+    zastosowania: Record<Zastosowanie, { alt: string; zdanie: string }>;
     znajdzRozmiar: string;
     znajdzRozmiarTekst: ReactNode;
     obrecz: (cale: string) => string;
