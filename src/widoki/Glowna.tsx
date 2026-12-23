@@ -233,19 +233,21 @@ export function Glowna({ j }: { j: Jezyk }) {
         </SliderBieznikow>
       </section>
 
-      {/* Ciemna płyta z rozmiarami i nocnym zdjęciem z katalogu (ciemny kolor użyty drugi raz w stopce). */}
-      <section aria-labelledby="rozmiary-tytul" className="mx-auto max-w-strona px-5 py-16 md:px-8 md:py-24">
-        <div className="wejscie relative overflow-hidden rounded-karta bg-noc text-noc-tekst">
-          <div className="absolute inset-y-0 right-0 hidden w-[46%] lg:block">
-            <Obraz
-              nazwa="trasa-noc"
-              alt=""
-              sizes="34rem"
-              className="h-full w-full object-cover object-[15%_55%]"
-            />
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-noc via-noc/40 to-transparent" />
-          </div>
-          <div className="relative p-6 sm:p-10 lg:w-[62%] lg:p-14">
+      {/* Ciemny pas z rozmiarami na całą szerokość, zdjęcie z katalogu dochodzi do prawej krawędzi okna. Bez ramki
+          i zaokrągleń (uwaga z 23.12: trzy takie same prostokąty pod rząd); przechodzi wprost w kontakt.
+          `sizes` większe niż pół okna: kadr jest wysoki, więc obraz skaluje się do wysokości pasa (ok. 2,6 × 900 px). */}
+      <section aria-labelledby="rozmiary-tytul" className="relative mt-16 overflow-hidden bg-noc text-noc-tekst md:mt-24">
+        <div className="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
+          <Obraz
+            nazwa="trasa-noc"
+            alt=""
+            sizes="(min-width: 64rem) 144rem, 1px"
+            className="h-full w-full object-cover object-[15%_55%]"
+          />
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-noc via-noc/40 to-transparent" />
+        </div>
+        <div className="wejscie relative mx-auto max-w-strona px-5 py-16 md:px-8 md:py-24">
+          <div className="lg:w-[56%]">
             <h2 id="rozmiary-tytul" className="text-naglowek text-bialy">
               {g.znajdzRozmiar}
             </h2>

@@ -113,3 +113,6 @@ do importera, **pobrać** katalog.
   - Jeden kierunek zamiast dwóch wariantów: żaden drugi pomysł z obecnych materiałów nie był równorzędny.
   - Po przeglądzie świeżym okiem: litera modelu za oponą usunięta (z „T” zostawały prostokąty jak usterka), telefon:
     opona wychodzi spod nagłówka strony i tekst jest pod nią (rozmyty wierzch opony wyglądał na mgłę), miękki cień pod kołami.
+- 2026-12-23 (uwaga znajomego Dawida: sekcje poza pierwszym ekranem to same prostokąty): „Znajdź swój rozmiar” jest ciemnym
+  pasem na całą szerokość okna, bez ramki i promienia, zdjęcie dochodzi do prawej krawędzi, a pas przechodzi wprost
+  w kontakt. Karty zastosowań i czerwona scena bez zmian.
