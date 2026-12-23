@@ -117,13 +117,14 @@ export interface Slownik {
     oraz: string;
     rozmiaryIDane: (nazwa: string) => ReactNode;
     zastosowaniaTytul: ReactNode;
-    /** Przycisk karty zastosowania: „Pokaż 3 bieżniki”. */
+    /** Przycisk wejścia według zastosowania: „Pokaż 3 bieżniki”. */
     pokazBiezniki: (ile: string) => string;
     /** Przyciski slidera bieżników (nazwy dla czytnika ekranu) i grupa „wariant bieżnika”. */
     slider: { poprzedni: string; nastepny: string; wariant: string };
     /** Wiersz pod przyciskami pierwszego ekranu. */
     importerWPolsce: (importer: string) => string;
-    zastosowania: Record<Zastosowanie, { alt: string; zdanie: string }>;
+    zastosowaniaAlt: string;
+    zastosowania: Record<Zastosowanie, string>;
     znajdzRozmiar: string;
     znajdzRozmiarTekst: ReactNode;
     obrecz: (cale: string) => string;

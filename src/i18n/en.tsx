@@ -142,15 +142,10 @@ export const en: Slownik = {
     pokazBiezniki: (ile) => `Show ${ile}`,
     slider: { poprzedni: "Previous tread pattern", nastepny: "Next tread pattern", wariant: "Tread variant" },
     importerWPolsce: (importer) => `Importer in Poland: ${importer}, Żary`,
+    zastosowaniaAlt: "Tractor unit with semi-trailer on an empty road at dusk (photo from the WellPlus catalogue)",
     zastosowania: {
-      regionalne: {
-        alt: "Tractor unit with semi-trailer on an empty road at dusk (photo from the WellPlus catalogue)",
-        zdanie: "For steer, drive and trailer axles.",
-      },
-      "on-off": {
-        alt: "Red tipper truck on a construction site, soil flying from under the wheels (photo from the WellPlus catalogue)",
-        zdanie: "On/off road, for roads and construction sites.",
-      },
+      regionalne: "For steer, drive and trailer axles.",
+      "on-off": "On/off road, for roads and construction sites.",
     },
     znajdzRozmiar: "Find your size",
     znajdzRozmiarTekst:

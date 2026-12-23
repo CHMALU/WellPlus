@@ -160,8 +160,8 @@ export function Glowna({ j }: { j: Jezyk }) {
           etykieta={g.modeleTytul}
           napisy={g.slider}
           grupy={ZASTOSOWANIA.map((z) => ({
-            id: t.kotwice.zastosowanie[z.klucz],
-            modele: MODELE.filter((m) => m.zastosowanie === z.klucz).map((m) => m.slug),
+            id: t.kotwice.zastosowanie[z],
+            modele: MODELE.filter((m) => m.zastosowanie === z).map((m) => m.slug),
           }))}
           modele={MODELE.map((m) => ({
             id: m.slug,
@@ -184,14 +184,15 @@ export function Glowna({ j }: { j: Jezyk }) {
 
       {/* Ciemny pas z rozmiarami na całą szerokość, zdjęcie z katalogu dochodzi do prawej krawędzi okna. Bez ramki
           i zaokrągleń (uwaga z 23.12: trzy takie same prostokąty pod rząd); przechodzi wprost w kontakt.
+          Wywrotka (koła, opony), nie ciągnik: ciągnik nocą jest już w pasie zastosowań wyżej.
           `sizes` większe niż pół okna: kadr jest wysoki, więc obraz skaluje się do wysokości pasa (ok. 2,6 × 900 px). */}
       <section aria-labelledby="rozmiary-tytul" className="relative mt-16 overflow-hidden bg-noc text-noc-tekst md:mt-24">
         <div className="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
           <Obraz
-            nazwa="trasa-noc"
+            nazwa="budowa-wywrotka"
             alt=""
             sizes="(min-width: 64rem) 144rem, 1px"
-            className="h-full w-full object-cover object-[15%_55%]"
+            className="h-full w-full object-cover object-[42%_50%]"
           />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-noc via-noc/40 to-transparent" />
         </div>

@@ -43,3 +43,7 @@ publikowanym na well-plus.pl).
 `scripts/szarosc.py` (od 12.12 wieczorem): czysta, neutralna szarość z lekko podniesionym kontrastem; czerwień marki
 tylko w interfejsie. Wcześniej `scripts/grafit.py` (fiolet → grafit, czerwień bez zmian): przegląd ocenił czerwoną
 kabinę na szarym tle jako „color splash”, a ciepły ton jako mętny. Oryginały są tutaj.
+
+**2026-12-23:** w `zasoby/obrazy/budowa-wywrotka.jpg` zamalowany fragment lustrzanego napisu („OЯ”) na chlapaczu; był
+widoczny w kadrze „Znajdź swój rozmiar” na głównej. Oryginał w `zdjecia/budowa-wywrotka-czerwona.jpg` bez zmian. `trasa-noc.jpg` usunięte z
+`zasoby/obrazy/` (nieużywane; oryginał: `zdjecia/trasa-noc-reflektory.jpg`).

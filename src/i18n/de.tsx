@@ -147,15 +147,10 @@ export const de: Slownik = {
     pokazBiezniki: (ile) => `${ile} anzeigen`,
     slider: { poprzedni: "Vorheriges Profil", nastepny: "Nächstes Profil", wariant: "Profilvariante" },
     importerWPolsce: (importer) => `Importeur in Polen: ${importer}, Żary`,
+    zastosowaniaAlt: "Sattelzug auf leerer Straße in der Abenddämmerung (Foto aus dem WellPlus-Katalog)",
     zastosowania: {
-      regionalne: {
-        alt: "Sattelzug auf leerer Straße in der Abenddämmerung (Foto aus dem WellPlus-Katalog)",
-        zdanie: "Für Lenk-, Antriebs- und Trailerachse.",
-      },
-      "on-off": {
-        alt: "Roter Kipper auf der Baustelle, unter den Rädern fliegt Erde (Foto aus dem WellPlus-Katalog)",
-        zdanie: "On/Off-Road, für Straße und Baustelle.",
-      },
+      regionalne: "Für Lenk-, Antriebs- und Trailerachse.",
+      "on-off": "On/Off-Road, für Straße und Baustelle.",
     },
     znajdzRozmiar: "Finden Sie Ihre Größe",
     znajdzRozmiarTekst:

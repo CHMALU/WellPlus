@@ -125,5 +125,11 @@ do importera, **pobrać** katalog.
   dobre, brakowało odgraniczenia od czerwonej sceny): kafle wróciły i leżą na pasie `tint-mocny` na całą szerokość okna,
   tytuł stoi obok nich (poniżej 1024 px nad nimi). Różowy, a nie noc: ciemne zdjęcia giną na ciemnym tle, a ciemny pas
   jest już niżej („Znajdź swój rozmiar”); zwykły `tint` prawie nie różni się od papieru. Rytm: różowy pas → czerwona
-  karta na papierze → ciemny pas. Stan: **propozycja**, wybiera Dawid. Odrzucone wersje w historii gałęzi
-  `zastosowania-tlo`: B (jedno zdjęcie z dwoma wejściami) i C (dwa duże napisy przy zdjęciach-pigułkach, bez tytułu).
+  karta na papierze → ciemny pas. To była wersja A z trzech; **Dawid wybrał B** (niżej), A i C zostały w historii gałęzi
+  `zastosowania-tlo` (`4e4a2a6`, `263abe0`).
+- 2026-12-23 (decyzja Dawida: wersja B): „Na trasę i na budowę” to jedno zdjęcie na całą szerokość okna, ciągnik po lewej,
+  tytuł i dwa wejścia na pustej drodze po prawej, rozdzielone linią, bez kafli (telefon: zdjęcie u góry, wejścia pod nim).
+  Zdjęcie od 1024 px ma 126 % szerokości okna, żeby naczepa kończyła się przed tekstem; przyciemnienie pod tekstem 75 %
+  (kontrast tekstu co najmniej 7:1). Pas „Znajdź swój rozmiar” miał prawie taki sam kadr (przód ciągnika nocą), więc
+  dostał wywrotkę na budowie: koła i opony obok zdania „Rozmiar jest na boku opony”, a przy okazji budowa, której brakuje
+  na zdjęciu wyżej. Rytm: zdjęcie trasy → czerwona karta na papierze → ciemny pas z budową.

@@ -140,15 +140,10 @@ export const pl: Slownik = {
     pokazBiezniki: (ile) => `Pokaż ${ile}`,
     slider: { poprzedni: "Poprzedni bieżnik", nastepny: "Następny bieżnik", wariant: "Wariant bieżnika" },
     importerWPolsce: (importer) => `Importer w\u00a0Polsce: ${importer} z\u00a0Żar`,
+    zastosowaniaAlt: "Ciągnik siodłowy z naczepą na pustej drodze o zmierzchu (zdjęcie z katalogu WellPlus)",
     zastosowania: {
-      regionalne: {
-        alt: "Ciągnik siodłowy z naczepą na pustej drodze o zmierzchu (zdjęcie z katalogu WellPlus)",
-        zdanie: "Na oś prowadzącą, napędową i\u00a0naczepę.",
-      },
-      "on-off": {
-        alt: "Czerwona wywrotka na budowie, spod kół leci ziemia (zdjęcie z katalogu WellPlus)",
-        zdanie: "On/off road, na drogi i\u00a0teren budowy.",
-      },
+      regionalne: "Na oś prowadzącą, napędową i\u00a0naczepę.",
+      "on-off": "On/off road, na drogi i\u00a0teren budowy.",
     },
     znajdzRozmiar: "Znajdź swój rozmiar",
     znajdzRozmiarTekst:
