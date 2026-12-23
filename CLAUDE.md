@@ -42,9 +42,9 @@ A report that something is fixed is not evidence: verify with a screenshot, a sc
 Wyjątki projektu (v3, `docs/design/kierunek.md`): charakter starej strony z 2023 zachowany na prośbę właściciela:
 ciepła biel z różowym tintem, Poppins (400 w nagłówkach, też tekst; Barlow w tabelach i danych), opona-brama z wyjeżdżającym
 ciągnikiem na pierwszym ekranie (warstwy z `scripts/portal.mjs`), opona na białej karcie z cieniem (cień tylko na kartach leżących na zdjęciu albo nad sekcją),
-slider bieżników na jednej czerwonej scenie, bez automatu (`SliderBieznikow`); nad nim dwie karty zastosowań (trasa,
-budowa), które wybierają w nim pierwszy bieżnik grupy. Promienie według ról: pigułka (przyciski, chipy), karta 28,
-pole 12, klasa 3; 0 tylko w tabelach. Ruch z umiarem, uwagi Dawida 12.12 i 22.12: wyjazd ciągnika przy wejściu (raz), przesunięcie
+slider bieżników na jednej czerwonej scenie, bez automatu (`SliderBieznikow`); nad nim pas dwóch zdjęć zastosowań (trasa,
+budowa) na całą szerokość okna, bez promieni; wybierają w nim pierwszy bieżnik grupy. Promienie według ról: pigułka (przyciski, chipy), karta 28,
+pole 12, klasa 3; 0 tylko w tabelach i pasach na całą szerokość okna. Ruch z umiarem, uwagi Dawida 12.12 i 22.12: wyjazd ciągnika przy wejściu (raz), przesunięcie
 taśmy z oponami, wejście sekcji przy przewijaniu (`.wejscie`, CSS), hover, przejścia podstron (React
 `<ViewTransition>` w `Strona`); bez automatów; wszystko wyłączone przy reduced motion. Nagłówek przyklejony
 (`--naglowek`, `scroll-padding-top`). Test ruchu: `scripts/ruch.mjs`.

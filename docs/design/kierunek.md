@@ -116,3 +116,8 @@ do importera, **pobrać** katalog.
 - 2026-12-23 (uwaga znajomego Dawida: sekcje poza pierwszym ekranem to same prostokąty): „Znajdź swój rozmiar” jest ciemnym
   pasem na całą szerokość okna, bez ramki i promienia, zdjęcie dochodzi do prawej krawędzi, a pas przechodzi wprost
   w kontakt. Karty zastosowań i czerwona scena bez zmian.
+- 2026-12-23 (uwaga Dawida i jego znajomego: karty zastosowań i czerwona scena to pod rząd dwa takie same zaokrąglone prostokąty):
+  „Na trasę i na budowę” jest pasem dwóch zdjęć od krawędzi do krawędzi okna, bez promieni i przerwy (telefon: jedno pod
+  drugim). Tekst trzyma krawędzie treści strony, wysokość 26–40 rem zależnie od okna, fokus białą ramką wewnątrz połówki
+  (czerwona ginęła na ciemnym zdjęciu). Pas wchodzi jako całość. Rytm strony: pas zdjęć → czerwona karta → ciemny pas.
+  Pas między kartami a bieżnikami odrzucony: zdjęcia wybierają bieżnik w scenie tuż pod nimi.

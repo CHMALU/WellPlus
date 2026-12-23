@@ -21,7 +21,7 @@ const liczbaRozmiarow = new Set(rozmiary.map((r) => r.rozmiar)).size;
 const unikalne = (o: string) =>
   [...new Set(rozmiary.filter((r) => obrecz(r.rozmiar) === o).map((r) => r.rozmiar))].sort();
 
-/** Karty zastosowań: zdjęcie z katalogu i kadr (ciężarówka po lewej stronie obu zdjęć). */
+/** Pas zastosowań: zdjęcie z katalogu i kadr (ciężarówka po lewej stronie obu zdjęć). */
 const ZASTOSOWANIA: { klucz: Zastosowanie; zdjecie: string; pozycja: string }[] = [
   { klucz: "regionalne", zdjecie: "trasa-zmierzch", pozycja: "object-[22%_50%]" },
   { klucz: "on-off", zdjecie: "budowa-wywrotka", pozycja: "object-[30%_60%]" },
@@ -151,31 +151,35 @@ export function Glowna({ j }: { j: Jezyk }) {
       </section>
 
       {/* Dwa wejścia według zastosowania: zdjęcia z katalogu z tekstem na nich; klik przewija do slidera i wybiera
-          pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Karta to jeden odnośnik (nazwa w h3, rozciągnięta).
-          Odstępy (uwagi Dawida): od pierwszego ekranu wyraźny, do bieżników mniejszy, bo karty do nich prowadzą. */}
-      <section aria-labelledby="zastosowania-tytul" className="mx-auto max-w-strona px-5 pt-16 md:px-8 md:pt-24">
-        <h2 id="zastosowania-tytul" className="text-naglowek">
+          pierwszy bieżnik grupy (kotwica z t.kotwice.zastosowanie). Połówka to jeden odnośnik (nazwa w h3, rozciągnięta).
+          Jeden pas od krawędzi do krawędzi okna, bez zaokrągleń i przerwy (uwaga z 23.12: karty i czerwona scena były
+          takimi samymi prostokątami). Tekst mieści się w połowie szerokości treści (38rem), więc trzyma jej krawędzie.
+          Odstępy (uwagi Dawida): od pierwszego ekranu wyraźny, do bieżników mniejszy, bo pas do nich prowadzi. */}
+      <section aria-labelledby="zastosowania-tytul" className="pt-16 md:pt-24">
+        <h2 id="zastosowania-tytul" className="mx-auto max-w-strona px-5 text-naglowek md:px-8">
           {g.zastosowaniaTytul}
         </h2>
-        <ul className="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6">
+        {/* Krótsze wejście niż w reszcie sekcji: na telefonie pas ma 640 px i pierwsza połówka byłaby długo przygaszona. */}
+        <ul className="wejscie mt-6 grid [animation-range:entry_0%_entry_35%]! md:mt-8 md:grid-cols-2">
           {ZASTOSOWANIA.map((z) => {
             const modele = MODELE.filter((m) => m.zastosowanie === z.klucz);
             return (
               <li
                 key={z.klucz}
-                className="wejscie group relative isolate flex min-h-[19rem] flex-col justify-end overflow-hidden rounded-karta bg-noc text-bialy outline-offset-4 outline-marka has-[a:focus-visible]:outline-2 md:min-h-[25rem]"
+                className="group relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden bg-noc text-bialy -outline-offset-8 outline-bialy has-[a:focus-visible]:outline-3 md:min-h-[clamp(26rem,36vw,40rem)]"
               >
+                {/* `sizes`: zdjęcie (2,57:1) wypełnia 78% wysokości, więc jest szersze niż połówka: ok. 2 × wysokość pasa. */}
                 <Obraz
                   nazwa={z.zdjecie}
                   alt={g.zastosowania[z.klucz].alt}
-                  sizes="(min-width: 76rem) 54rem, (min-width: 48rem) 75vw, 44rem"
+                  sizes="(min-width: 160rem) 53vw, (min-width: 111rem) 84rem, (min-width: 72rem) 76vw, (min-width: 48rem) 55rem, (min-width: 42rem) 50rem, 42rem"
                   className={`absolute inset-x-0 top-0 -z-20 h-[78%] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${z.pozycja}`}
                 />
                 <span
                   aria-hidden="true"
                   className="absolute inset-0 -z-10 bg-linear-to-t from-noc from-24% via-noc/70 via-45% to-transparent to-70%"
                 />
-                <div className="p-5 md:p-7">
+                <div className="w-full px-5 pt-5 pb-7 md:max-w-[38rem] md:px-8 md:pb-10 md:group-odd:self-end">
                   <h3 className="font-marka text-[1.5rem] leading-tight first-letter:uppercase md:text-[1.75rem]">
                     <a
                       href={`#${t.kotwice.zastosowanie[z.klucz]}`}
