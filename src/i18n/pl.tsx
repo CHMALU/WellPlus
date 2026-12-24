@@ -41,7 +41,7 @@ export const pl: Slownik = {
   },
   katalog: {
     opis: "Katalog producenta 2023 (PDF, po angielsku)",
-    krotko: "Katalog (PDF)",
+    krotko: "Katalog (PDF, po angielsku)",
     zrodlo: "Źródło danych:",
     wedlug: "Opis i\u00a0dane według",
     wedlugLink: "katalogu producenta 2023 (PDF)",

@@ -126,20 +126,23 @@ export function Glowna({ j }: { j: Jezyk }) {
                 oznaczone: MODELE.every((m) => m.mPlusS && m.pmsf),
               })}
             </p>
-            <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a
-                href={`#${t.kotwice.modele}`}
-                className="inline-flex min-h-13 items-center rounded-pigulka bg-marka px-8 font-marka font-medium text-bialy hover:-translate-y-0.5 hover:bg-marka-ciemna"
-              >
-                {g.dobierz}
-              </a>
-              <Link
-                href={lista}
-                className="font-marka font-medium underline decoration-marka decoration-2 underline-offset-[6px] hover:text-marka"
-              >
-                {g.wszystkieRozmiary}
-              </Link>
-            </p>
+            {/* Para przycisków równej szerokości: obok siebie, gdy mieści się w kolumnie, inaczej jeden pod drugim. */}
+            <div className="@container mt-8">
+              <p className="grid gap-3 sm:w-fit @min-[26.5rem]:grid-cols-2">
+                <a
+                  href={`#${t.kotwice.modele}`}
+                  className="inline-flex min-h-13 items-center justify-center rounded-pigulka bg-marka px-6 font-marka font-medium text-bialy hover:-translate-y-0.5 hover:bg-marka-ciemna"
+                >
+                  {g.dobierz}
+                </a>
+                <Link
+                  href={lista}
+                  className="inline-flex min-h-13 items-center justify-center rounded-pigulka border border-linia-mocna bg-bialy px-6 font-marka font-medium hover:-translate-y-0.5 hover:border-tekst"
+                >
+                  {g.wszystkieRozmiary}
+                </Link>
+              </p>
+            </div>
             <p className="mt-8 text-maly text-balance text-cichy">{g.importerWPolsce(typo(IMPORTER.nazwaWTekscie))}</p>
           </div>
         </div>
@@ -225,20 +228,23 @@ export function Glowna({ j }: { j: Jezyk }) {
                 </div>
               ))}
             </div>
-            <p className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Link
-                href={lista}
-                className="inline-flex min-h-12 items-center rounded-pigulka bg-bialy px-7 font-marka font-medium text-noc hover:bg-tint"
-              >
-                {g.tabelaWszystkich}
-              </Link>
-              <a
-                href={KATALOG_PDF.href}
-                className="font-marka font-medium text-bialy underline decoration-marka decoration-2 underline-offset-[6px]"
-              >
-                {t.katalog.opis}
-              </a>
-            </p>
+            {/* Ta sama para co na pierwszym ekranie; krótka nazwa katalogu, żeby oba przyciski miały równą szerokość. */}
+            <div className="@container mt-10">
+              <p className="grid gap-3 sm:w-fit @min-[38rem]:grid-cols-2">
+                <Link
+                  href={lista}
+                  className="inline-flex min-h-12 items-center justify-center rounded-pigulka bg-bialy px-4 font-marka font-medium text-noc hover:bg-tint sm:px-7"
+                >
+                  {g.tabelaWszystkich}
+                </Link>
+                <a
+                  href={KATALOG_PDF.href}
+                  className="inline-flex min-h-12 items-center justify-center rounded-pigulka border border-bialy px-4 font-marka font-medium text-bialy hover:bg-bialy hover:text-noc sm:px-7"
+                >
+                  {t.katalog.krotko}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </section>

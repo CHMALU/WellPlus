@@ -133,3 +133,6 @@ do importera, **pobrać** katalog.
   (kontrast tekstu co najmniej 7:1). Pas „Znajdź swój rozmiar” miał prawie taki sam kadr (przód ciągnika nocą), więc
   dostał wywrotkę na budowie: koła i opony obok zdania „Rozmiar jest na boku opony”, a przy okazji budowa, której brakuje
   na zdjęciu wyżej. Rytm: zdjęcie trasy → czerwona karta na papierze → ciemny pas z budową.
+- 2026-12-24 (uwaga Dawida: przycisk i podkreślony link pod nim wyglądały nierówno): dwa wejścia obok siebie to zawsze
+  para przycisków tej samej szerokości i wysokości, główny wypełniony, drugi obrysowany (pierwszy ekran, „Znajdź swój
+  rozmiar”); obok siebie, gdy mieszczą się w kolumnie, inaczej jeden pod drugim, na telefonie na całą szerokość.
